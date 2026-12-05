@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./kokpit-ikon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141b2e" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Kokpit · Canlı önizleme (örnek veriler)</title>
+    <style>#onizleme-serit{color:#cbd5e1;text-align:center;background:#0a0f1f;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;padding:8px 14px;font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex}#onizleme-serit b{color:#ff9f1c;font-weight:600}#onizleme-serit a{color:#f5f7fb;text-underline-offset:3px;white-space:nowrap;font-weight:600;text-decoration:underline}.grid>*{min-width:0}.overflow-x-auto{position:relative}#onizleme-serit button{color:#94a3b8;font:inherit;text-underline-offset:3px;cursor:pointer;white-space:nowrap;background:0 0;border:0;padding:0;text-decoration:underline}</style>
+    <script type="module" crossorigin src="./assets/D5I-DPlS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/BMqQx6pq.css">
+  </head>
+  <body>
+    <div id="onizleme-serit" role="note">
+      <span><b>Örnek kurulum.</b> Bir üretim firması için kurulmuş Kokpit. Firma adı ve tüm veriler örnektir, yaptığınız değişiklikler yalnızca bu tarayıcıda kalır.</span>
+      <button type="button" id="onizleme-sifirla">Baştan başlat</button>
+      <a href="https://wa.me/905316707724?text=Merhaba%2C%20Kokpit%20demosu%20istiyorum." target="_blank" rel="noopener">Firmama kurulsun →</a>
+    </div>
+    <script>
+      // medyaajani.com/kokpit.html içindeki pencerede açıldıysa şeridi gizle (orada zaten yazıyor).
+      if (window.self !== window.top) document.getElementById('onizleme-serit').remove()
+      else document.getElementById('onizleme-sifirla').onclick = function () {
+        Object.keys(localStorage).filter(function (k) { return k.indexOf('kokpit-onizleme:') === 0 }).forEach(function (k) { localStorage.removeItem(k) })
+        location.href = location.pathname
+      }
+    </script>
+    <div id="root"></div>
+  </body>
+</html>

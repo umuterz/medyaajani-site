@@ -366,6 +366,29 @@ body.kokpit .ag ul a{color:var(--ks)}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--e),transform .9s var(--e)}
 .js .rv.gor{opacity:1;transform:none}
 
+/* Kokpit canlı önizleme */
+.onizle{background:var(--kabin);border:1px solid var(--kc);border-radius:20px;padding:16px 16px 12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.onizle .panel-ust{margin-bottom:12px;padding:0 4px}
+.onizle-ekran{position:relative;height:min(80vh,760px);min-height:520px;border-radius:12px;overflow:hidden;background:var(--gece);border:1px solid var(--kc)}
+.onizle-ekran iframe{display:block;width:100%;height:100%;border:0;background:#f3f1ec}
+.onizle-kapak{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(45% 55% at 50% 45%,rgba(255,159,28,.16),transparent 70%),linear-gradient(rgba(38,48,74,.45) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(38,48,74,.45) 1px,transparent 1px) 0 0/44px 44px,var(--gece)}
+.onizle-kapak img{width:64px;height:64px}
+.onizle-kapak b{font:700 clamp(26px,2.6vw,36px)/1.1 Sora,var(--t);letter-spacing:-.04em}
+.onizle-kapak p{color:var(--ks);max-width:34ch;margin-bottom:6px}
+.onizle-alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 4px 0;font:500 12px var(--mono);color:var(--ks)}
+.onizle-alt p{margin-right:auto}
+.onizle-alt a,.onizle-alt button{color:var(--kar);font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.onizle-alt a:hover,.onizle-alt button:hover{color:var(--amber)}
+.onizle [hidden]{display:none!important}
+.onizle-ipucu{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0}
+.onizle-ipucu li{border:1px solid var(--kc);border-radius:14px;padding:16px 18px;color:var(--ks);font-size:14.5px;line-height:1.55}
+.onizle-ipucu b{display:block;font:500 12px var(--mono);color:var(--amber);margin-bottom:8px}
+@media (max-width:760px){
+  .onizle{padding:12px 12px 10px}
+  .onizle-ekran{height:auto;min-height:0}
+  .onizle-kapak{position:static;padding:44px 20px}
+  .onizle-ipucu{grid-template-columns:1fr}
+}
 @media (max-width:1080px){
   .dizin{grid-template-columns:1fr 1fr}.grup:nth-child(3){padding-left:0;border-left:0}.grup:nth-child(n+3){border-top:1px solid #D9D2C3}.grup.yaz{margin:24px 0 0 24px}
   .kitle,.k-kim{grid-template-columns:1fr 1fr}

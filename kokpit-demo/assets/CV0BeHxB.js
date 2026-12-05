@@ -1,0 +1,1 @@
+import{J as e,U as t,Y as n,g as r,s as i}from"./D5I-DPlS.js";var a=n(e(),1);function o(){let{user:e}=i(),{mutate:n}=r(`log`);return(0,a.useCallback)(r=>n({id:t(),t:new Date().toISOString(),kim:e?.ad??`Sistem`,rol:e?.role??``,ne:r}),[n,e])}export{o as t};

@@ -35,7 +35,7 @@
     const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const p = n => String(n).padStart(2, '0'); const bas = performance.now(); let i = 0;
     const kare = t => {
-      const g = t - bas, s = Math.floor(g / 1000), fr = Math.floor((g % 1000) / 40);
+      const g = Math.max(0, t - bas), s = Math.floor(g / 1000), fr = Math.floor((g % 1000) / 40);
       tc.textContent = `00:${p(Math.floor(s / 60))}:${p(s % 60)}:${p(fr)}`;
       const yeni = Math.floor(g / SURE) % sh.length;
       if (yeni !== i) { sh[i].classList.remove('aktif'); i = yeni; sh[i].classList.add('aktif'); sad.textContent = adlar[i]; ek.dataset.s = i; }
@@ -43,5 +43,22 @@
       if (!az) requestAnimationFrame(kare);
     };
     requestAnimationFrame(kare);
+  }
+
+  // Kokpit canlı önizleme: geniş ekranda sayfanın içinde açılır, telefonda tam sayfa (bağlantı) kalır
+  const oz = document.querySelector('.onizle');
+  if (oz) {
+    const fr = oz.querySelector('iframe'), kapak = oz.querySelector('.onizle-kapak'), sif = oz.querySelector('.onizle-sifirla');
+    const genis = matchMedia('(min-width: 761px)');
+    oz.querySelector('[data-onizle]').addEventListener('click', e => {
+      if (!genis.matches) return;
+      e.preventDefault();
+      fr.src = 'kokpit-demo/'; fr.hidden = false; kapak.hidden = true; sif.hidden = false;
+    });
+    sif.addEventListener('click', () => {
+      Object.keys(localStorage).filter(k => k.startsWith('kokpit-onizleme:')).forEach(k => localStorage.removeItem(k));
+      Object.keys(sessionStorage).filter(k => k.startsWith('kokpit-onizleme:')).forEach(k => sessionStorage.removeItem(k));
+      fr.src = 'kokpit-demo/?' + Date.now();
+    });
   }
 }
