@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dörtbaş Tadilat · Anahtar teslim ev tadilatı · Örnek tadilat firması sitesi</title>
+<meta name="description" content="Medya Ajanı örnek tasarımı: inşaat ve tadilat firması sitesi. Hizmetler, önce-sonra, projeler, bütçe hesaplayıcı, ücretsiz keşif formu.">
+<meta name="robots" content="noindex">
+<meta name="ornek-ad" content="İnşaat / tadilat firması">
+<meta name="theme-color" content="#1F2421">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+:root{--koyu:#1F2421;--koyu2:#2B312D;--siva:#F6F3EE;--beyaz:#fff;--yesil:#2F5D50;--yesil2:#3C7363;--pirinc:#C8963E;--pirinc2:#D9A955;--gri:#6A6F69;--cizgi:#E2DDD3;
+  --h:Sora,Inter,system-ui,sans-serif;--sans:Inter,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--siva);color:var(--koyu);font:400 16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+.kap{max-width:1220px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.035em;line-height:1.06}
+.etiket{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;color:var(--yesil);text-transform:uppercase;letter-spacing:.08em}
+.etiket::before{content:"";width:22px;height:2px;background:var(--pirinc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:999px;font:600 15.5px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn-y{background:var(--yesil);color:#fff}
+.btn-y:hover{background:var(--yesil2)}
+.btn-p{background:var(--pirinc);color:var(--koyu)}
+.btn-p:hover{background:var(--pirinc2)}
+.btn-c{border-color:var(--koyu);color:var(--koyu)}
+.btn-c:hover{background:var(--koyu);color:#fff}
+
+/* Üst */
+.ust{position:sticky;top:0;z-index:30;background:rgba(246,243,238,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
+.ust .kap{display:flex;align-items:center;gap:22px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo svg{width:34px;height:34px}
+.logo b{font:700 19px/1 var(--h);letter-spacing:-.03em}
+.logo small{display:block;font-size:11px;color:var(--gri);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.menu{display:flex;gap:2px;margin-left:auto}
+.menu a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.menu a:hover{background:#ECE7DD}
+.tel{font-weight:700;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.tel svg{width:18px;height:18px;color:var(--yesil)}
+.ust .btn{padding:12px 18px;font-size:14.5px}
+.ac{display:none;background:none;border:1.5px solid var(--cizgi);border-radius:10px;width:42px;height:42px;cursor:pointer;color:var(--koyu);flex:none}
+.ac svg{width:22px;height:22px;margin:auto}
+
+/* Hero */
+.hero{padding:clamp(40px,5vw,72px) 0 clamp(56px,7vw,96px)}
+.hero .kap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(42px,5.4vw,74px);margin:18px 0 20px}
+.hero h1 em{font-style:normal;color:var(--yesil)}
+.hero p.alt{font-size:clamp(17px,1.4vw,19px);color:#4B514C;max-width:46ch}
+.bt{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.guven{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-weight:500;font-size:15px}
+.guven li{display:flex;align-items:center;gap:8px}
+.guven svg{width:20px;height:20px;color:var(--yesil);flex:none}
+.hero-foto{position:relative}
+.hero-foto img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:28px}
+.hero-kart{position:absolute;left:-26px;bottom:28px;background:var(--beyaz);border-radius:18px;padding:16px 18px;box-shadow:0 24px 50px -20px rgba(31,36,33,.35);max-width:270px}
+.hero-kart small{display:block;font-size:12.5px;color:var(--gri);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.hero-kart b{display:block;font:700 17px/1.3 var(--h);letter-spacing:-.02em;margin:4px 0 10px}
+.hero-kart .cubuk{height:8px;border-radius:99px;background:#ECE7DD;overflow:hidden}
+.hero-kart .cubuk i{display:block;height:100%;width:100%;background:var(--yesil);border-radius:99px}
+.hero-kart span{display:flex;justify-content:space-between;font-size:13px;color:var(--gri);margin-top:8px}
+.hero-puan{position:absolute;right:18px;top:18px;background:var(--koyu);color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.35}
+.hero-puan b{display:block;font:700 22px/1 var(--h);color:var(--pirinc2)}
+
+/* Bölümler */
+.bolum{padding:clamp(68px,8vw,112px) 0}
+.bas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px 56px;align-items:end;margin-bottom:44px}
+.bas h2{font-size:clamp(34px,4.2vw,56px);margin-top:14px}
+.bas p{color:var(--gri)}
+.koyu{background:var(--koyu);color:#F1EEE8}
+.koyu .bas p{color:#AEB3AD}
+.koyu .etiket{color:var(--pirinc2)}
+.beyaz{background:var(--beyaz)}
+
+/* Hizmetler */
+.hizmetler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hiz{display:flex;flex-direction:column;background:var(--beyaz);border-radius:22px;overflow:hidden;border:1px solid var(--cizgi)}
+.hiz img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hiz .ic{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hiz h3{font-size:23px}
+.hiz p{color:var(--gri);font-size:15.5px}
+.hiz .kapsam{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
+.hiz .kapsam span{font-size:13px;font-weight:500;background:var(--siva);border:1px solid var(--cizgi);border-radius:999px;padding:5px 10px}
+.hiz .sure{font-size:13.5px;font-weight:600;color:var(--yesil)}
+
+/* Önce / sonra */
+.ks{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/8;background:#333;user-select:none;touch-action:pan-y}
+.ks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ks .once{clip-path:inset(0 calc(100% - var(--k,50%)) 0 0)}
+.ks .cizgi{position:absolute;top:0;bottom:0;left:var(--k,50%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.ks .tut{position:absolute;top:50%;left:var(--k,50%);transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--koyu);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35);pointer-events:none}
+.ks .tut svg{width:26px;height:26px}
+.ks input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ks .yazi{position:absolute;top:16px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:rgba(31,36,33,.8);color:#fff;padding:7px 12px;border-radius:999px;pointer-events:none}
+.ks .yazi.o{left:16px}.ks .yazi.s{right:16px;background:var(--pirinc);color:var(--koyu)}
+.ks-alt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#AEB3AD}
+
+/* Projeler */
+.projeler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.proje img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
+.proje .ilce{font-size:13px;font-weight:600;color:var(--yesil);text-transform:uppercase;letter-spacing:.08em;margin-top:16px}
+.proje h3{font-size:22px;margin:6px 0 10px}
+.proje dl{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--cizgi);padding-top:12px}
+.proje dt{font-size:12.5px;color:var(--gri)}
+.proje dd{font:700 17px var(--h);letter-spacing:-.02em}
+.proje p{color:var(--gri);font-size:15px;margin-top:10px}
+
+/* Süreç */
+.surec{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:a}
+.surec li{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:20px;padding:24px;position:relative;counter-increment:a}
+.surec li::before{content:"0" counter(a);font:700 15px var(--h);color:var(--pirinc);display:block;margin-bottom:12px}
+.surec h3{font-size:21px;margin-bottom:6px}
+.surec p{color:var(--gri);font-size:15px}
+.surec .sure{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;background:var(--siva);border-radius:999px;padding:4px 10px}
+.surec li.foto{padding:0;overflow:hidden;border:0}
+.surec li.foto::before{display:none}
+.surec li.foto img{width:100%;height:100%;object-fit:cover;min-height:220px}
+
+/* Hesaplayıcı */
+.hesap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px}
+.hesap-g{background:var(--koyu2);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;gap:22px}
+.hesap-g fieldset{border:0;display:grid;gap:10px}
+.hesap-g legend{font-weight:600;font-size:14.5px;color:#D8D4CC;margin-bottom:10px}
+.secenek{display:flex;flex-wrap:wrap;gap:8px}
+.secenek label{cursor:pointer}
+.secenek label{position:relative}
+.secenek input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.secenek span{display:inline-block;padding:10px 16px;border-radius:999px;border:1.5px solid #46504A;font-weight:500;font-size:15px;color:#E5E1DA}
+.secenek input:checked+span{background:var(--pirinc);border-color:var(--pirinc);color:var(--koyu);font-weight:600}
+.secenek input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.m2{display:flex;align-items:center;gap:16px}
+.m2 input[type=range]{flex:1;accent-color:var(--pirinc)}
+.m2 output{font:700 22px var(--h);min-width:84px;text-align:right}
+.hesap-s{background:var(--pirinc);color:var(--koyu);border-radius:24px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column}
+.hesap-s small{font-weight:600;font-size:14px}
+.hesap-s .aralik{font:700 clamp(32px,3.6vw,46px)/1.05 var(--h);letter-spacing:-.035em;margin:10px 0 16px}
+.hesap-s ul{list-style:none;display:grid;gap:6px;font-size:15px}
+.hesap-s li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(31,36,33,.18);padding-bottom:6px}
+.hesap-s .not{font-size:13px;margin-top:auto;padding-top:18px;opacity:.85}
+.hesap-s .btn{margin-top:16px;background:var(--koyu);color:#fff}
+
+/* Neden biz */
+.neden{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.neden div{border-top:2px solid var(--koyu);padding-top:18px}
+.neden svg{width:30px;height:30px;color:var(--yesil);margin-bottom:12px}
+.neden h3{font-size:20px;margin-bottom:6px}
+.neden p{color:var(--gri);font-size:15px}
+
+/* SSS */
+.sss-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.sss-g img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%}
+details{border-bottom:1px solid var(--cizgi)}
+details:first-child{border-top:1px solid var(--cizgi)}
+summary{cursor:pointer;list-style:none;font:600 18.5px/1.35 var(--h);letter-spacing:-.02em;padding:20px 48px 20px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:22px;width:24px;height:24px;border-radius:50%;background:var(--siva) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 7v10M7 12h10' stroke='%232F5D50' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat;border:1px solid var(--cizgi)}
+details[open] summary::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12h10' stroke='%232F5D50' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+details p{color:var(--gri);padding:0 0 22px}
+
+/* Keşif formu */
+.kesif{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px)}
+.kesif-bilgi h2{font-size:clamp(34px,4.2vw,56px);margin:14px 0 16px}
+.kesif-bilgi p{color:#AEB3AD}
+.kesif-bilgi ol{list-style:none;display:grid;gap:14px;margin-top:26px;counter-reset:k}
+.kesif-bilgi li{display:grid;grid-template-columns:36px 1fr;gap:12px;counter-increment:k;color:#D8D4CC;font-size:15.5px}
+.kesif-bilgi li::before{content:counter(k);width:32px;height:32px;border-radius:50%;background:var(--pirinc);color:var(--koyu);display:grid;place-items:center;font:700 14px var(--h)}
+form{background:var(--beyaz);color:var(--koyu);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form h3{grid-column:1/-1;font-size:24px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:400 16px var(--sans);padding:12px 14px;border-radius:12px;border:1.5px solid var(--cizgi);background:var(--siva);color:var(--koyu);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--yesil);outline-offset:1px}
+input[type=file]{padding:10px}
+.tam{grid-column:1/-1}
+.isler{grid-column:1/-1;border:0;display:flex;flex-wrap:wrap;gap:8px}
+.isler legend{font-size:14px;font-weight:600;margin-bottom:8px;width:100%}
+.isler label{display:block}
+.isler label{position:relative}
+.isler input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.isler span{display:inline-block;padding:9px 14px;border-radius:999px;border:1.5px solid var(--cizgi);font-weight:500;font-size:14.5px;cursor:pointer;background:var(--siva)}
+.isler input:checked+span{background:var(--yesil);border-color:var(--yesil);color:#fff}
+.isler input:focus-visible+span{outline:2px solid var(--pirinc);outline-offset:2px}
+.onay{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13.5px;color:var(--gri)}
+.onay input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--yesil)}
+.hata{grid-column:1/-1;color:#B3261E;font-size:14px}
+.hata:empty{display:none}
+form .btn{grid-column:1/-1}
+.mesaj{grid-column:1/-1;background:#EAF2EE;border:1px solid #BFD8CD;border-radius:14px;padding:16px;font-size:14.5px}
+.mesaj[hidden]{display:none}
+.mesaj pre{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#fff;border-radius:10px;padding:12px;margin:10px 0;border:1px solid #D7E6DE}
+
+/* İletişim */
+.iletisim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.iletisim>div{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:20px;padding:24px}
+.iletisim h3{font-size:19px;margin-bottom:10px}
+.iletisim p,.iletisim li{color:var(--gri);font-size:15.5px}
+.iletisim b{color:var(--koyu)}
+.bolge{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.bolge li{font-size:13.5px;font-weight:500;background:var(--siva);border-radius:999px;padding:5px 10px;color:var(--koyu)}
+
+footer{background:var(--koyu);color:#AEB3AD;padding:56px 0 40px;font-size:14.5px}
+.alt-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font:600 15px var(--h);margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.dip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #39403B;margin-top:36px;padding-top:20px;font-size:13px}
+.mobil-bar{display:none}
+
+@media (max-width:1100px){
+  .menu{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--siva);border-bottom:1px solid var(--cizgi);padding:8px clamp(20px,4vw,44px) 18px}
+  .menu.acik{display:flex}
+  .menu a{font-size:18px;padding:14px 4px;border-bottom:1px solid var(--cizgi);border-radius:0}
+  .ac{display:block}
+  .tel{margin-left:auto}
+}
+@media (max-width:960px){
+  .hero .kap,.bas,.hesap,.sss-g,.kesif{grid-template-columns:1fr}
+  .hizmetler,.projeler{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .surec,.neden{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .iletisim{grid-template-columns:1fr 1fr}
+  .hero-kart{left:14px}
+  .sss-g img{aspect-ratio:16/9}
+  .ks{aspect-ratio:4/3}
+  .alt-g{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .ust .btn,.tel span{display:none}
+  .tel{width:42px;height:42px;border:1.5px solid var(--cizgi);border-radius:10px;justify-content:center}
+  .logo small{display:none}
+  .hizmetler,.projeler,.surec,.neden,.iletisim,form,.alt-g{grid-template-columns:1fr}
+  .hero-kart{position:static;margin:-40px 14px 0;max-width:none;position:relative}
+  .hero-puan{right:12px;top:12px}
+  .proje img{aspect-ratio:4/3}
+  .mobil-bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;background:var(--koyu);border-radius:18px;padding:8px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+  .mobil-bar a{display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 6px;border-radius:12px}
+  .mobil-bar a:last-child{background:var(--pirinc);color:var(--koyu)}
+  .mobil-bar svg{width:18px;height:18px}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <div class="kap">
+    <a class="logo" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2F5D50"/><path d="M9 25V15l8-6 8 6v10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 25v-6h6v6" fill="none" stroke="#C8963E" stroke-width="2.4" stroke-linejoin="round"/></svg><span><b>Dörtbaş</b><small>Tadilat · Dekorasyon</small></span></a>
+    <nav class="menu" id="menu" aria-label="Menü"><a href="#hizmetler">Hizmetler</a><a href="#once-sonra">Önce / sonra</a><a href="#projeler">Projeler</a><a href="#surec">Süreç</a><a href="#butce">Bütçe</a><a href="#sss">SSS</a></nav>
+    <a class="tel" href="#iletisim" aria-label="Telefon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0 (000) 000 00 00</span></a>
+    <a class="btn btn-y" href="#kesif">Ücretsiz keşif</a>
+    <button class="ac" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero"><div class="kap">
+  <div>
+    <span class="etiket">Anadolu Yakası · 2012'den beri</span>
+    <h1>Eviniz yenilensin, <em>siz yorulmayın.</em></h1>
+    <p class="alt">Mutfak, banyo ve komple daire tadilatını tek ekiple yapıyoruz. Keşifte net fiyatı ve teslim tarihini yazılı veriyor, söz verdiğimiz günde anahtarı teslim ediyoruz.</p>
+    <div class="bt"><a class="btn btn-y" href="#kesif">Ücretsiz keşif isteyin</a><a class="btn btn-c" href="#projeler">Projelere bakın</a></div>
+    <ul class="guven">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 14l2 2 4-4"/></svg>Yazılı sözleşme</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Sabit teslim tarihi</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>2 yıl işçilik garantisi</li>
+    </ul>
+  </div>
+  <div class="hero-foto">
+    <img src="img/hero.jpg" alt="Açık ahşap dolaplı, adalı ve aydınlık yenilenmiş mutfak" width="1400" height="933" fetchpriority="high">
+    <div class="hero-puan"><b>38 gün</b>son teslim edilen<br>komple daire</div>
+    <div class="hero-kart">
+      <small>Devam eden iş</small>
+      <b>Ataşehir · 2+1 banyo ve mutfak</b>
+      <div class="cubuk"><i id="ilerleme" style="width:0"></i></div>
+      <span><em style="font-style:normal">Seramik aşaması</em><em style="font-style:normal" id="yuzde">%0</em></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="bolum beyaz" id="hizmetler"><div class="kap">
+  <div class="bas"><div><span class="etiket">Hizmetler</span><h2>Tek oda da olur, bütün ev de.</h2></div><p>Her iş için ayrı usta aramanıza gerek yok. Söküm, tesisat, alçı, seramik, boya ve montaj aynı ekipte, aynı takvimde ilerler.</p></div>
+  <div class="hizmetler">
+    <article class="hiz"><img src="img/mutfak.jpg" alt="Beyaz dolaplı, siyah tezgâh arası seramikli modern mutfak" width="1400" height="933" loading="lazy"><div class="ic"><span class="sure">Ortalama 12–18 iş günü</span><h3>Mutfak yenileme</h3><p>Ölçüye özel dolap, tezgâh, tezgâh arası, tesisat ve aydınlatma. Ankastre cihazların montajı dahil.</p><div class="kapsam"><span>Dolap</span><span>Tezgâh</span><span>Tesisat</span><span>Aydınlatma</span></div></div></article>
+    <article class="hiz"><img src="img/banyo2.jpg" alt="Mermer desenli seramik ve çift lavabolu yenilenmiş banyo" width="1400" height="933" loading="lazy"><div class="ic"><span class="sure">Ortalama 8–12 iş günü</span><h3>Banyo yenileme</h3><p>Su yalıtımı, gömme rezervuar, duşakabin ve seramik. Yalıtım testi yapılmadan seramiğe geçilmez.</p><div class="kapsam"><span>Su yalıtımı</span><span>Seramik</span><span>Vitrifiye</span><span>Duşakabin</span></div></div></article>
+    <article class="hiz"><img src="img/salon.jpg" alt="Geniş pencereli, sade ve modern yenilenmiş salon" width="1400" height="933" loading="lazy"><div class="ic"><span class="sure">Ortalama 30–45 iş günü</span><h3>Komple daire</h3><p>Boş ya da eşyalı dairede baştan sona tadilat. Elektrik ve su tesisatı yenileme, kapı, zemin ve boya dahil.</p><div class="kapsam"><span>Tesisat</span><span>Kapı</span><span>Zemin</span><span>Boya</span></div></div></article>
+    <article class="hiz"><img src="img/boya.jpg" alt="Beyaz duvarı boyayan boya ustası" width="1400" height="933" loading="lazy"><div class="ic"><span class="sure">Ortalama 3–6 iş günü</span><h3>Boya ve alçı</h3><p>Saten alçı, kartonpiyer ve iç cephe boyası. Eşyaları koruma altına alıp her akşam temiz bırakıyoruz.</p><div class="kapsam"><span>Saten alçı</span><span>Kartonpiyer</span><span>İç boya</span></div></div></article>
+    <article class="hiz"><img src="img/zemin.jpg" alt="Duvara beyaz seramik döşeyen usta eli" width="1400" height="933" loading="lazy"><div class="ic"><span class="sure">Ortalama 4–8 iş günü</span><h3>Zemin ve seramik</h3><p>Parke, laminat, büyük ebat porselen ve seramik döşeme. Şap ve tesviye kontrolüyle başlıyoruz.</p><div class="kapsam"><span>Parke</span><span>Porselen</span><span>Şap</span></div></div></article>
+    <article class="hiz"><img src="img/alet.jpg" alt="Masada duran matkap, metre ve el aletleri" width="1400" height="933" loading="lazy"><div class="ic"><span class="sure">Aynı gün ya da ertesi gün</span><h3>Küçük onarımlar</h3><p>Kapı ayarı, priz, musluk, silikon, derz yenileme. Taşınma ve kiraya verme öncesi hızlı bakım.</p><div class="kapsam"><span>Elektrik</span><span>Tesisat</span><span>Montaj</span></div></div></article>
+  </div>
+</div></section>
+
+<section class="bolum koyu" id="once-sonra"><div class="kap">
+  <div class="bas"><div><span class="etiket">Önce / sonra</span><h2>Kaba inşaattan oturulacak eve.</h2></div><p>Çubuğu sağa sola kaydırın. Komple tadilatta söküm sonrası boş daire ile teslim günü arasındaki fark.</p></div>
+  <div class="ks" id="ks" style="--k:50%">
+    <img class="sonra" src="img/salon.jpg" alt="Tadilat sonrası: aydınlık ve yeni zeminli salon" width="1400" height="933" loading="lazy">
+    <img class="once" src="img/kaba.jpg" alt="Tadilat öncesi: sıvaları dökülmüş boş oda" width="1400" height="933" loading="lazy">
+    <span class="yazi o">Önce</span><span class="yazi s">Sonra</span>
+    <span class="cizgi"></span>
+    <span class="tut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Önce ve sonra görüntüsünü karşılaştır">
+  </div>
+  <div class="ks-alt"><span>Kadıköy · 3+1 · 115 m² · komple tadilat</span><span>Görseller temsilidir</span></div>
+</div></section>
+
+<section class="bolum" id="projeler"><div class="kap">
+  <div class="bas"><div><span class="etiket">Son projeler</span><h2>Teslim ettiğimiz işlerden.</h2></div><p>Her projede keşifte verdiğimiz tarihle teslim tarihini yan yana yazıyoruz.</p></div>
+  <div class="projeler">
+    <article class="proje"><img src="img/hero.jpg" alt="Ahşap dolaplı ve adalı mutfak" width="1400" height="933" loading="lazy"><p class="ilce">Kadıköy · Moda</p><h3>Bahçe katında açık mutfak</h3><dl><div><dt>Alan</dt><dd>24 m²</dd></div><div><dt>Söz verilen</dt><dd>18 gün</dd></div><div><dt>Teslim</dt><dd>17 gün</dd></div></dl><p>Mutfakla salon arasındaki duvar kaldırıldı, ada ve gömme davlumbaz eklendi.</p></article>
+    <article class="proje"><img src="img/banyo.jpg" alt="Küvetli ve pencereli beyaz banyo" width="1400" height="933" loading="lazy"><p class="ilce">Ataşehir · Barbaros</p><h3>Küvetli ebeveyn banyosu</h3><dl><div><dt>Alan</dt><dd>7 m²</dd></div><div><dt>Söz verilen</dt><dd>12 gün</dd></div><div><dt>Teslim</dt><dd>12 gün</dd></div></dl><p>Duş teknesi yerine ayaklı küvet, duvar tipi lavabo ve gömme rezervuar.</p></article>
+    <article class="proje"><img src="img/salon.jpg" alt="Büyük pencereli modern salon" width="1400" height="933" loading="lazy"><p class="ilce">Üsküdar · Altunizade</p><h3>3+1 komple daire</h3><dl><div><dt>Alan</dt><dd>115 m²</dd></div><div><dt>Söz verilen</dt><dd>40 gün</dd></div><div><dt>Teslim</dt><dd>38 gün</dd></div></dl><p>Tesisat, kapılar, zemin, mutfak ve iki banyo. Aile tadilat boyunca başka evde kaldı.</p></article>
+  </div>
+</div></section>
+
+<section class="bolum beyaz" id="surec"><div class="kap">
+  <div class="bas"><div><span class="etiket">Süreç</span><h2>Bir tadilat nasıl ilerler?</h2></div><p>Her aşamanın sonunda size fotoğraf gönderiyor, bir sonraki aşamaya onayınızla geçiyoruz.</p></div>
+  <ol class="surec">
+    <li><h3>Ücretsiz keşif</h3><p>Evinize gelir, ölçü alır, tesisatı ve duvarları kontrol ederiz. İsteklerinizi dinleriz.</p><span class="sure">1 saat</span></li>
+    <li><h3>Teklif ve çizim</h3><p>Kalem kalem fiyat, malzeme listesi ve mutfak-banyo için 3D çizim hazırlarız.</p><span class="sure">2–3 gün</span></li>
+    <li><h3>Sözleşme</h3><p>Fiyat, ödeme planı ve teslim tarihi sözleşmeye yazılır. Gecikmenin karşılığı da.</p><span class="sure">1 gün</span></li>
+    <li class="foto"><img src="img/sokum.jpg" alt="Söküm sonrası destek dikmeleriyle boş daire" width="1400" height="933" loading="lazy"></li>
+    <li><h3>Söküm ve kaba işler</h3><p>Komşulara bilgi notu asılır, moloz her gün çıkarılır. Tesisat ve alçı bu aşamada yapılır.</p><span class="sure">İşin 1/3'ü</span></li>
+    <li><h3>İnce işler ve teslim</h3><p>Seramik, boya, montaj ve detaylı temizlik. Teslimde birlikte kontrol listesini imzalarız.</p><span class="sure">2 yıl garanti</span></li>
+  </ol>
+</div></section>
+
+<section class="bolum koyu" id="butce"><div class="kap">
+  <div class="bas"><div><span class="etiket">Bütçe</span><h2>Kabaca ne tutar?</h2></div><p>Keşiften önce aklınızda bir rakam olsun diye. Kesin fiyat, evinizi gördükten sonra kalem kalem çıkar.</p></div>
+  <div class="hesap">
+    <div class="hesap-g">
+      <fieldset><legend>Ne yaptırmak istiyorsunuz?</legend><div class="secenek" id="tur">
+        <label><input type="radio" name="tur" value="banyo" checked><span>Banyo</span></label>
+        <label><input type="radio" name="tur" value="mutfak"><span>Mutfak</span></label>
+        <label><input type="radio" name="tur" value="daire"><span>Komple daire</span></label>
+      </div></fieldset>
+      <fieldset><legend>Alan</legend><div class="m2"><input type="range" id="m2" min="3" max="200" value="6" aria-label="Metrekare"><output id="m2-yaz">6 m²</output></div></fieldset>
+      <fieldset><legend>Malzeme seviyesi</legend><div class="secenek" id="seviye">
+        <label><input type="radio" name="seviye" value="0"><span>Ekonomik</span></label>
+        <label><input type="radio" name="seviye" value="1" checked><span>Standart</span></label>
+        <label><input type="radio" name="seviye" value="2"><span>Üst segment</span></label>
+      </div></fieldset>
+    </div>
+    <div class="hesap-s" aria-live="polite">
+      <small>Tahmini bütçe aralığı</small>
+      <div class="aralik" id="aralik">₺0</div>
+      <ul><li><span>Tahmini süre</span><b id="sure">–</b></li><li><span>İşçilik ve malzeme</span><b>Dahil</b></li><li><span>Keşif</span><b>Ücretsiz</b></li></ul>
+      <p class="not">Örnek birim fiyatlarla hesaplanır, KDV hariçtir. Gerçek sitede firmanın güncel fiyatları kullanılır.</p>
+      <a class="btn" href="#kesif">Net fiyat için keşif isteyin</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="bolum" id="neden"><div class="kap">
+  <div class="bas"><div><span class="etiket">Neden Dörtbaş</span><h2>Tadilatın en zor kısmı ustayı bulmak değil, işi bitirmek.</h2></div><p></p></div>
+  <div class="neden">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Takvime bağlı</h3><p>Teslim tarihi sözleşmede yazılı. Gecikirsek her gün için indirim uygularız.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7-2.6"/></svg><h3>Kendi ekibimiz</h3><p>Seramikten elektriğe kadrolu ustalarla çalışıyoruz; işi taşerona devretmiyoruz.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M8 5l1.5-2h5L16 5"/></svg><h3>Her gün fotoğraf</h3><p>İş yerine gelemeseniz de WhatsApp grubundan günü gününe takip edersiniz.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg><h3>Temiz şantiye</h3><p>Ortak alanlar korunur, moloz her akşam çıkar, apartman yönetimine bilgi verilir.</p></div>
+  </div>
+</div></section>
+
+<section class="bolum beyaz" id="sss"><div class="kap sss-g">
+  <img src="img/usta.jpg" alt="Gönye testereyle ahşap kesen usta" width="1400" height="933" loading="lazy">
+  <div>
+    <span class="etiket">Sık sorulanlar</span>
+    <h2 style="font-size:clamp(34px,4.2vw,56px);margin:14px 0 26px">Keşiften önce merak edilenler</h2>
+    <details><summary>Evde otururken tadilat yapılabilir mi?</summary><p>Boya, tek banyo ya da mutfak gibi işlerde evet; çalıştığımız odayı kapatıp tozu sınırlıyoruz. Komple daire tadilatında evin boş olmasını öneriyoruz.</p></details>
+    <details><summary>Apartman yönetiminden izin almak gerekiyor mu?</summary><p>Taşıyıcı sisteme dokunmayan iç tadilatlarda izin gerekmez ama yönetime bilgi verilir. Çalışma saatlerine uyar, ortak alanları koruruz. Bilgi notunu biz hazırlıyoruz.</p></details>
+    <details><summary>Ödeme nasıl yapılıyor?</summary><p>Sözleşmede başlangıç, ara aşama ve teslim olmak üzere üç parçalı ödeme planı yazılır. Teslimde kontrol listesi imzalanmadan son ödeme alınmaz.</p></details>
+    <details><summary>Malzemeyi ben seçebilir miyim?</summary><p>Elbette. Seramik, dolap kapağı ve armatür için birlikte showroom'a gidiyoruz ya da sizin aldığınız malzemeyle çalışıyoruz.</p></details>
+    <details><summary>Garanti neleri kapsıyor?</summary><p>İşçilikte 2 yıl garanti veriyoruz: su yalıtımı, seramik derzleri, tesisat bağlantıları ve montajlar dahil. Malzemeler üretici garantisindedir.</p></details>
+    <details><summary>Keşif gerçekten ücretsiz mi?</summary><p>Evet. Keşif ve teklif ücretsizdir, sizi bağlamaz. Hizmet bölgemiz dışındaysanız önce telefonda konuşuruz.</p></details>
+  </div>
+</div></section>
+
+<section class="bolum koyu" id="kesif"><div class="kap kesif">
+  <div class="kesif-bilgi">
+    <span class="etiket">Ücretsiz keşif</span>
+    <h2>Evinizi görelim, net konuşalım.</h2>
+    <p>Formu doldurun, en geç bir iş günü içinde arayıp keşif saatini birlikte belirleyelim.</p>
+    <ol>
+      <li>Varsa evin birkaç fotoğrafını ekleyin; keşfe hazırlıklı geliriz.</li>
+      <li>Keşif yaklaşık bir saat sürer, ölçü ve kontrol yapılır.</li>
+      <li>2–3 gün içinde kalem kalem teklifi WhatsApp'tan ve e-postayla alırsınız.</li>
+    </ol>
+  </div>
+  <form id="form" novalidate>
+    <h3>Keşif talebi</h3>
+    <label>Ad soyad<input name="ad" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required></label>
+    <fieldset class="isler"><legend>Hangi işler?</legend>
+      <label><input type="checkbox" name="is" value="Mutfak"><span>Mutfak</span></label>
+      <label><input type="checkbox" name="is" value="Banyo"><span>Banyo</span></label>
+      <label><input type="checkbox" name="is" value="Komple daire"><span>Komple daire</span></label>
+      <label><input type="checkbox" name="is" value="Boya-alçı"><span>Boya-alçı</span></label>
+      <label><input type="checkbox" name="is" value="Zemin"><span>Zemin</span></label>
+      <label><input type="checkbox" name="is" value="Küçük onarım"><span>Küçük onarım</span></label>
+    </fieldset>
+    <label>İlçe<select name="ilce"><option value="">Seçin</option><option>Ataşehir</option><option>Kadıköy</option><option>Kartal</option><option>Maltepe</option><option>Pendik</option><option>Ümraniye</option><option>Üsküdar</option><option>Diğer</option></select></label>
+    <label>Ne zaman başlamak istersiniz?<select name="zaman"><option>Bu ay içinde</option><option>1–3 ay içinde</option><option>Sadece fiyat almak istiyorum</option></select></label>
+    <label class="tam">Fotoğraf (isteğe bağlı)<input name="foto" type="file" accept="image/*" multiple></label>
+    <label class="tam">Not<textarea name="not" rows="3" placeholder="Örn. banyo 6 m², küvet yerine duş istiyoruz"></textarea></label>
+    <label class="onay tam"><input type="checkbox" name="onay">Keşif için aranmayı ve bilgilerimin bu amaçla kullanılmasını kabul ediyorum.</label>
+    <p class="hata" id="hata" role="alert"></p>
+    <button class="btn btn-y" type="submit">Keşif talebini hazırla</button>
+    <div class="mesaj" id="mesaj" hidden aria-live="polite">
+      <b>WhatsApp mesajınız hazır (örnek)</b>
+      <pre id="mesaj-metin"></pre>
+      Gerçek sitede bu mesaj firmanın WhatsApp hattına tek dokunuşla gider. Burada hiçbir bilgi gönderilmedi.
+    </div>
+  </form>
+</div></section>
+
+<section class="bolum" id="iletisim"><div class="kap">
+  <div class="bas"><div><span class="etiket">İletişim</span><h2>Ofisimize uğrayın.</h2></div><p>Malzeme numunelerini ofiste görebilirsiniz. Gelmeden önce aramanız yeterli.</p></div>
+  <div class="iletisim">
+    <div><h3>Ofis ve showroom</h3><p>Örnek Mah. Usta Sok. No: 4<br>Ataşehir / İstanbul</p><p style="margin-top:10px"><b>Hafta içi</b> 09:00 – 19:00<br><b>Cumartesi</b> 10:00 – 16:00</p></div>
+    <div><h3>Telefon ve WhatsApp</h3><p><b>0 (000) 000 00 00</b></p><p>bilgi@dortbastadilat.example</p><p style="margin-top:10px">Acil su kaçağı ve tesisat arızasında mesai dışında da WhatsApp'tan yazın.</p></div>
+    <div><h3>Hizmet bölgesi</h3><ul class="bolge"><li>Ataşehir</li><li>Kadıköy</li><li>Üsküdar</li><li>Ümraniye</li><li>Maltepe</li><li>Kartal</li><li>Pendik</li><li>Çekmeköy</li></ul><p style="margin-top:10px">Avrupa Yakası'nda komple daire işleri için keşfe geliyoruz.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="kap">
+  <div class="alt-g">
+    <div><b style="color:#fff;font:700 20px var(--h)">Dörtbaş</b><p style="margin-top:8px;max-width:36ch">Mutfak, banyo ve komple daire tadilatı. Yazılı sözleşme, sabit teslim tarihi, 2 yıl işçilik garantisi.</p></div>
+    <div><h4>Hizmetler</h4><ul><li>Mutfak yenileme</li><li>Banyo yenileme</li><li>Komple daire</li><li>Boya ve alçı</li></ul></div>
+    <div><h4>İletişim</h4><ul><li>0 (000) 000 00 00</li><li>bilgi@dortbastadilat.example</li><li>Ataşehir / İstanbul</li></ul></div>
+  </div>
+  <div class="dip"><span>© Dörtbaş Tadilat</span><span>KVKK aydınlatma metni · Çerez politikası</span></div>
+</div></footer>
+
+<nav class="mobil-bar" aria-label="Hızlı iletişim">
+  <a href="#iletisim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ara</a>
+  <a href="#iletisim"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Z"/></svg>WhatsApp</a>
+  <a href="#kesif">Ücretsiz keşif</a>
+</nav>
+
+<script>
+(function () {
+  var kisa = function (n) {
+    if (n >= 1e6) return '₺' + (Math.round(n / 1e4) / 100).toLocaleString('tr-TR') + ' milyon';
+    return '₺' + (Math.round(n / 5000) * 5) + ' bin';
+  };
+
+  // Mobil menü
+  var ac = document.querySelector('.ac'), menu = document.getElementById('menu');
+  ac.addEventListener('click', function () { var a = menu.classList.toggle('acik'); ac.setAttribute('aria-expanded', a); });
+  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') { menu.classList.remove('acik'); ac.setAttribute('aria-expanded', 'false'); } });
+
+  // Hero: devam eden iş çubuğu
+  var il = document.getElementById('ilerleme'), yz = document.getElementById('yuzde');
+  setTimeout(function () { il.style.transition = 'width 1.6s cubic-bezier(.22,1,.36,1)'; il.style.width = '64%'; }, 300);
+  var y = 0, t = setInterval(function () { y += 2; yz.textContent = '%' + y; if (y >= 64) clearInterval(t); }, 40);
+
+  // Önce / sonra
+  var ks = document.getElementById('ks');
+  ks.querySelector('input').addEventListener('input', function (e) { ks.style.setProperty('--k', e.target.value + '%'); });
+
+  // Bütçe hesaplayıcı (örnek birim fiyatlar, ₺/m²)
+  var FIYAT = { banyo: [24000, 36000, 55000], mutfak: [20000, 31000, 48000], daire: [6500, 10000, 16000] };
+  var SINIR = { banyo: [3, 15, 6], mutfak: [5, 30, 10], daire: [40, 200, 100] };
+  var SURE = { banyo: function (m) { return Math.round(7 + m * .6) + ' iş günü'; }, mutfak: function (m) { return Math.round(10 + m * .5) + ' iş günü'; }, daire: function (m) { return Math.round(18 + m * .2) + ' iş günü'; } };
+  var m2 = document.getElementById('m2'), m2y = document.getElementById('m2-yaz'), sonTur = 'banyo';
+  function hesap() {
+    var tur = document.querySelector('[name=tur]:checked').value, sv = +document.querySelector('[name=seviye]:checked').value;
+    if (tur !== sonTur) { m2.min = SINIR[tur][0]; m2.max = SINIR[tur][1]; m2.value = SINIR[tur][2]; sonTur = tur; }
+    var m = +m2.value, orta = FIYAT[tur][sv] * m;
+    m2y.textContent = m + ' m²';
+    document.getElementById('aralik').textContent = kisa(orta * .88) + ' – ' + kisa(orta * 1.12);
+    document.getElementById('sure').textContent = SURE[tur](m);
+  }
+  document.querySelectorAll('[name=tur],[name=seviye]').forEach(function (r) { r.addEventListener('change', hesap); });
+  m2.addEventListener('input', hesap); hesap();
+
+  // Keşif formu: WhatsApp mesajı hazırlar, hiçbir yere göndermez
+  var form = document.getElementById('form'), hata = document.getElementById('hata');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var isler = [].map.call(form.querySelectorAll('[name=is]:checked'), function (c) { return c.value; });
+    if (!form.ad.value.trim() || form.tel.value.replace(/\D/g, '').length < 10) { hata.textContent = 'Ad soyad ve geçerli bir telefon numarası gerekli.'; (form.ad.value.trim() ? form.tel : form.ad).focus(); return; }
+    if (!isler.length) { hata.textContent = 'En az bir iş seçin.'; return; }
+    if (!form.onay.checked) { hata.textContent = 'Devam etmek için onay kutusunu işaretleyin.'; form.onay.focus(); return; }
+    hata.textContent = '';
+    var f = form.foto.files.length;
+    document.getElementById('mesaj-metin').textContent =
+      'Merhaba, ücretsiz keşif istiyorum.\n' +
+      'Ad: ' + form.ad.value.trim() + '\nTelefon: ' + form.tel.value.trim() +
+      '\nİşler: ' + isler.join(', ') +
+      (form.ilce.value ? '\nİlçe: ' + form.ilce.value : '') +
+      '\nZaman: ' + form.zaman.value +
+      (f ? '\nFotoğraf: ' + f + ' adet' : '') +
+      (form.not.value.trim() ? '\nNot: ' + form.not.value.trim() : '');
+    document.getElementById('mesaj').hidden = false;
+  });
+})();
+</script>
+<script src="../ortak/serit.js"></script>
+</body>
+</html>

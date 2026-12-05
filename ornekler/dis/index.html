@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nane Ağız ve Diş Sağlığı Polikliniği · Örnek diş kliniği sitesi</title>
+<meta name="description" content="Medya Ajanı örnek tasarımı: diş kliniği sitesi. Tedaviler, ilk muayene, hekimler, klinik, sterilizasyon, randevu talebi. Sağlık mevzuatına uygun bilgilendirici dil.">
+<meta name="robots" content="noindex">
+<meta name="ornek-ad" content="Diş kliniği">
+<meta name="theme-color" content="#0F4C4A">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+:root{--petrol:#0F4C4A;--petrol2:#16605D;--nane:#E3F2EC;--nane2:#CDE8DE;--krem:#FAF8F4;--beyaz:#fff;--metin:#17302E;--gri:#5E716E;--cizgi:#DCE7E2;--mercan:#F07F5E;
+  --h:Sora,Inter,system-ui,sans-serif;--sans:Inter,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--krem);color:var(--metin);font:400 16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+.kap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.035em;line-height:1.08}
+.ust-yazi{font-weight:600;font-size:13.5px;color:var(--petrol2);letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:14px;font:600 15.5px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.btn-p{background:var(--petrol);color:#fff}
+.btn-p:hover{background:var(--petrol2)}
+.btn-c{border-color:var(--cizgi);background:var(--beyaz);color:var(--metin)}
+.btn-c:hover{border-color:var(--petrol)}
+.btn svg{width:18px;height:18px}
+
+/* Üst */
+.duyuru{background:var(--petrol);color:#D7EEE6;font-size:13.5px;text-align:center;padding:8px 16px}
+.duyuru b{color:#fff}
+.ust{position:sticky;top:0;z-index:30;background:rgba(250,248,244,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
+.ust .kap{display:flex;align-items:center;gap:22px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo svg{width:38px;height:38px}
+.logo b{display:block;font:700 20px/1 var(--h);letter-spacing:-.03em;color:var(--petrol)}
+.logo small{display:block;font-size:11px;color:var(--gri);margin-top:3px;letter-spacing:.02em}
+.menu{display:flex;gap:2px;margin-left:auto}
+.menu a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:10px;white-space:nowrap}
+.menu a:hover{background:var(--nane)}
+.ust .btn{padding:12px 18px;font-size:14.5px}
+.ac{display:none;background:none;border:1.5px solid var(--cizgi);border-radius:10px;width:42px;height:42px;cursor:pointer;color:var(--metin);flex:none}
+.ac svg{width:22px;height:22px;margin:auto}
+
+/* Hero */
+.hero{padding:clamp(40px,5vw,72px) 0 clamp(56px,6vw,88px)}
+.hero .kap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,5vw,66px);margin:16px 0 18px;color:var(--petrol)}
+.hero p.alt{font-size:clamp(17px,1.4vw,19px);color:#3E5552;max-width:46ch}
+.bt{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.bilgi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:520px}
+.bilgi div{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.bilgi svg{width:22px;height:22px;color:var(--petrol2);flex:none;margin-top:2px}
+.bilgi b{display:block;font-size:14.5px}
+.bilgi span{display:block;font-size:13.5px;color:var(--gri)}
+.hero-foto{position:relative}
+.hero-foto img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:32px 32px 32px 120px}
+.durum{position:absolute;right:18px;top:18px;background:var(--beyaz);border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 12px 30px -14px rgba(15,76,74,.4)}
+.durum i{width:9px;height:9px;border-radius:50%;background:#2BAA73;box-shadow:0 0 0 4px rgba(43,170,115,.18)}
+.durum.kapali i{background:#C7533A;box-shadow:0 0 0 4px rgba(199,83,58,.18)}
+
+/* Bölümler */
+.bolum{padding:clamp(68px,8vw,108px) 0}
+.bas{max-width:720px;margin-bottom:42px}
+.bas h2{font-size:clamp(32px,4vw,52px);margin:12px 0 14px;color:var(--petrol)}
+.bas p{color:var(--gri)}
+.nane-bant{background:var(--nane)}
+.beyaz{background:var(--beyaz)}
+.petrol{background:var(--petrol);color:#E4F1EC}
+.petrol .bas h2{color:#fff}
+.petrol .bas p{color:#B4D3CA}
+.petrol .ust-yazi{color:#9ED9C3}
+
+/* Tedaviler */
+.ted-g{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+.ted-liste{display:grid;gap:6px;position:sticky;top:96px}
+.ted-liste button{text-align:left;font:600 15.5px var(--sans);color:var(--metin);background:none;border:1px solid transparent;border-radius:12px;padding:13px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.ted-liste button:hover{background:var(--beyaz)}
+.ted-liste button[aria-selected=true]{background:var(--petrol);color:#fff}
+.ted-liste button span{font-size:12.5px;font-weight:500;opacity:.7}
+.ted-panel{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:24px;overflow:hidden}
+.ted-panel[hidden]{display:none}
+.ted-panel img{width:100%;aspect-ratio:16/7;object-fit:cover}
+.ted-ic{padding:clamp(22px,3vw,34px)}
+.ted-ic h3{font-size:clamp(26px,2.6vw,34px);color:var(--petrol)}
+.ted-ic>p{color:#3E5552;margin:10px 0 20px;max-width:62ch}
+.ted-ozet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.ted-ozet div{background:var(--krem);border-radius:14px;padding:14px 16px}
+.ted-ozet small{display:block;font-size:12.5px;color:var(--gri);font-weight:600}
+.ted-ozet b{display:block;font:700 17px var(--h);letter-spacing:-.02em;margin-top:2px}
+.ted-iki{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ted-iki h4{font-size:15px;margin-bottom:8px}
+.ted-iki ul{list-style:none;display:grid;gap:7px;font-size:15px;color:#3E5552}
+.ted-iki li{display:flex;gap:8px}
+.ted-iki li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mercan);flex:none;margin-top:9px}
+.ted-not{font-size:13.5px;color:var(--gri);margin-top:20px;padding-top:16px;border-top:1px solid var(--cizgi)}
+
+/* İlk muayene */
+.adimlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.adim img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.adim b{display:inline-block;font:700 13px var(--h);color:var(--petrol2);background:var(--nane);border-radius:999px;padding:4px 10px;margin:16px 0 8px}
+.adim h3{font-size:20px;margin-bottom:6px}
+.adim p{color:var(--gri);font-size:15px}
+.getir{margin-top:36px;background:var(--beyaz);border:1px solid var(--cizgi);border-radius:20px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:12px 24px;align-items:center}
+.getir h3{font-size:18px}
+.getir ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.getir li{font-size:14px;font-weight:500;background:var(--nane);border-radius:999px;padding:6px 12px}
+
+/* Hekimler */
+.hekimler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hekim{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:24px;overflow:hidden}
+.hekim img{width:100%;aspect-ratio:4/4.2;object-fit:cover;object-position:50% 25%}
+.hekim .ic{padding:20px 22px 22px}
+.hekim small{font-size:13px;font-weight:600;color:var(--petrol2)}
+.hekim h3{font-size:21px;margin:4px 0 8px}
+.hekim p{color:var(--gri);font-size:15px}
+.hekim ul{list-style:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--cizgi);display:grid;gap:4px;font-size:13.5px;color:var(--gri)}
+
+/* Klinik */
+.klinik{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:12px}
+.klinik figure{position:relative;border-radius:20px;overflow:hidden}
+.klinik figure:first-child{grid-column:span 2;grid-row:span 2}
+.klinik img{width:100%;height:100%;object-fit:cover}
+.klinik figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:var(--metin);font-size:13px;font-weight:600;padding:6px 10px;border-radius:10px}
+.steril{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:56px}
+.steril img{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.steril h3{font-size:clamp(26px,2.8vw,36px);color:var(--petrol);margin:10px 0 14px}
+.steril>div>p{color:var(--gri)}
+.steril ul{list-style:none;display:grid;gap:12px;margin-top:20px}
+.steril li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15.5px}
+.steril li svg{width:24px;height:24px;color:var(--petrol2)}
+
+/* Ödeme ve hasta bilgileri */
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.uc>div{border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:24px}
+.uc svg{width:28px;height:28px;color:#9ED9C3;margin-bottom:12px}
+.uc h3{font-size:20px;color:#fff;margin-bottom:8px}
+.uc p{color:#B4D3CA;font-size:15px}
+
+/* SSS */
+.sss{max-width:860px}
+details{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:16px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;font:600 17.5px/1.4 var(--h);letter-spacing:-.02em;padding:18px 56px 18px 22px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:14px;font:400 26px/1 var(--sans);color:var(--petrol2)}
+details[open] summary::after{content:"–"}
+details p{color:var(--gri);padding:0 22px 20px}
+
+/* Randevu */
+.randevu{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.randevu-bilgi h2{font-size:clamp(32px,4vw,52px);color:var(--petrol);margin:12px 0 14px}
+.randevu-bilgi p{color:var(--gri)}
+.saatler{list-style:none;margin-top:24px;background:var(--beyaz);border:1px solid var(--cizgi);border-radius:18px;padding:8px 18px}
+.saatler li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--cizgi);font-size:15px}
+.saatler li:last-child{border-bottom:0}
+.saatler li.bugun{font-weight:700;color:var(--petrol)}
+.saatler li.bugun span:first-child::after{content:" · bugün";font-weight:500;color:var(--mercan)}
+form{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:24px;padding:clamp(22px,3vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form h3{grid-column:1/-1;font-size:23px;color:var(--petrol)}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:400 16px var(--sans);padding:12px 14px;border-radius:12px;border:1.5px solid var(--cizgi);background:var(--krem);color:var(--metin);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--petrol2);outline-offset:1px}
+.tam{grid-column:1/-1}
+.zaman{grid-column:1/-1;border:0}
+.zaman legend{font-size:14px;font-weight:600;margin-bottom:8px}
+.zaman div{display:flex;flex-wrap:wrap;gap:8px}
+.zaman label{display:block;position:relative}
+.zaman input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.zaman span{display:inline-block;padding:9px 14px;border-radius:12px;border:1.5px solid var(--cizgi);font-weight:500;font-size:14.5px;cursor:pointer;background:var(--krem)}
+.zaman input:checked+span{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.zaman input:focus-visible+span{outline:2px solid var(--mercan);outline-offset:2px}
+.onay{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13.5px;color:var(--gri)}
+.onay input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--petrol)}
+.hata{grid-column:1/-1;color:#B3261E;font-size:14px}
+.hata:empty{display:none}
+form .btn{grid-column:1/-1}
+.mesaj{grid-column:1/-1;background:var(--nane);border-radius:14px;padding:16px;font-size:14.5px}
+.mesaj[hidden]{display:none}
+.mesaj pre{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#fff;border-radius:10px;padding:12px;margin:10px 0}
+
+/* İletişim */
+.iletisim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px}
+.kanallar{display:grid;gap:12px}
+.kanallar div{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:40px 1fr;gap:4px 14px;align-items:start}
+.kanallar svg{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--nane);color:var(--petrol);grid-row:span 2}
+.kanallar b{font-size:16px}
+.kanallar span{font-size:14.5px;color:var(--gri)}
+.harita{position:relative;border-radius:24px;overflow:hidden;min-height:360px;background:#E7EEEA;border:1px solid var(--cizgi)}
+.harita svg{position:absolute;inset:0;width:100%;height:100%}
+.harita .kart{position:absolute;left:16px;right:16px;bottom:16px;background:var(--beyaz);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font-size:14.5px;box-shadow:0 12px 30px -14px rgba(15,76,74,.35)}
+.harita .kart a{font-weight:600;color:var(--petrol);text-decoration:none}
+
+footer{background:#0B3735;color:#A9C8BF;padding:56px 0 36px;font-size:14.5px}
+.alt-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font:600 15px var(--h);margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px}
+.yasal{border-top:1px solid #1C4F4B;margin-top:34px;padding-top:18px;font-size:13px;display:grid;gap:6px}
+.mobil-bar{display:none}
+
+@media (max-width:1100px){
+  .menu{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--krem);border-bottom:1px solid var(--cizgi);padding:8px clamp(20px,4vw,44px) 18px}
+  .menu.acik{display:flex}
+  .menu a{font-size:18px;padding:14px 4px;border-bottom:1px solid var(--cizgi);border-radius:0}
+  .ac{display:block}
+  .ust .btn{margin-left:auto}
+}
+@media (max-width:960px){
+  .hero .kap,.ted-g,.steril,.randevu,.iletisim{grid-template-columns:1fr}
+  .ted-liste{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:thin}
+  .ted-liste button{flex:none;border-color:var(--cizgi);background:var(--beyaz)}
+  .ted-liste button span{display:none}
+  .adimlar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hekimler,.uc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .klinik{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}
+  .alt-g{grid-template-columns:1fr 1fr}
+  .hero-foto img{aspect-ratio:4/3;border-radius:28px 28px 28px 80px}
+}
+@media (max-width:620px){
+  .ust .btn{display:none}
+  .ac{margin-left:auto}
+  .logo small{display:none}
+  .bilgi,.ted-ozet,.ted-iki,.adimlar,.hekimler,.uc,form,.alt-g{grid-template-columns:1fr}
+  .getir{grid-template-columns:1fr}
+  .ted-panel img{aspect-ratio:16/10}
+  .mobil-bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;background:var(--petrol);border-radius:18px;padding:8px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+  .mobil-bar a{display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 6px;border-radius:12px}
+  .mobil-bar a:last-child{background:#fff;color:var(--petrol)}
+  .mobil-bar svg{width:18px;height:18px}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="duyuru"><b>Diş ağrınız mı var?</b> Hafta içi aynı gün muayene için sabah 10:00'a kadar arayın.</p>
+<header class="ust">
+  <div class="kap">
+    <a class="logo" href="#"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#0F4C4A"/><path d="M19 11c-2-2.2-6.5-2-7.5 1.5-1 3.4.6 6 1.2 9.5.5 3 1 6 2.6 6 1.5 0 1.6-4.5 3.7-4.5s2.2 4.5 3.7 4.5c1.6 0 2.1-3 2.6-6 .6-3.5 2.2-6.1 1.2-9.5C25.5 9 21 8.8 19 11Z" fill="#fff"/><path d="M23 13.5c1.6.3 2.4 1.4 2.4 2.8" stroke="#9ED9C3" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span><b>Nane</b><small>Ağız ve Diş Sağlığı Polikliniği</small></span></a>
+    <nav class="menu" id="menu" aria-label="Menü"><a href="#tedaviler">Tedaviler</a><a href="#ilk-muayene">İlk muayene</a><a href="#hekimler">Hekimlerimiz</a><a href="#klinik">Klinik</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a></nav>
+    <a class="btn btn-p" href="#randevu">Randevu talebi</a>
+    <button class="ac" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero"><div class="kap">
+  <div>
+    <span class="ust-yazi">Nişantaşı · Ağız ve diş sağlığı</span>
+    <h1>Önce anlatırız, kararı birlikte veririz.</h1>
+    <p class="alt">Muayeneden sonra röntgeninizi ekranda birlikte inceliyor, tedavi seçeneklerini sade bir dille anlatıyoruz. Sorularınızın hepsine yanıt almadan tedaviye başlamıyoruz.</p>
+    <div class="bt"><a class="btn btn-p" href="#randevu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Randevu talebi</a><a class="btn btn-c" href="#tedaviler">Tedavileri inceleyin</a></div>
+    <div class="bilgi">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Hafta içi 09:00 – 20:00</b><span>Cumartesi 10:00 – 16:00</span></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Osmanbey metrosuna 4 dk</b><span>Anlaşmalı otopark</span></span></div>
+    </div>
+  </div>
+  <div class="hero-foto">
+    <img src="img/hero.jpg" alt="Diş hekimi, koltukta oturan hastasıyla konuşuyor" width="1400" height="933" fetchpriority="high">
+    <span class="durum" id="durum"><i></i><span>Şu an açığız</span></span>
+  </div>
+</div></section>
+
+<section class="bolum nane-bant" id="tedaviler"><div class="kap">
+  <div class="bas"><span class="ust-yazi">Tedaviler</span><h2>Klinikte uygulanan tedaviler</h2><p>Hangi tedavinin size uygun olduğu muayene ve röntgenden sonra belli olur. Burada her tedavinin ne olduğunu, nasıl ilerlediğini ve ne kadar sürdüğünü kısaca anlattık.</p></div>
+  <div class="ted-g">
+    <div class="ted-liste" role="tablist" aria-label="Tedaviler">
+      <button role="tab" aria-selected="true" aria-controls="t-implant" id="b-implant">İmplant <span>Eksik diş</span></button>
+      <button role="tab" aria-selected="false" aria-controls="t-orto" id="b-orto">Ortodonti <span>Çapraşıklık</span></button>
+      <button role="tab" aria-selected="false" aria-controls="t-kanal" id="b-kanal">Kanal tedavisi <span>Ağrı</span></button>
+      <button role="tab" aria-selected="false" aria-controls="t-dolgu" id="b-dolgu">Dolgu <span>Çürük</span></button>
+      <button role="tab" aria-selected="false" aria-controls="t-dis-eti" id="b-dis-eti">Diş eti <span>Kanama</span></button>
+      <button role="tab" aria-selected="false" aria-controls="t-protez" id="b-protez">Kaplama ve köprü <span>Kırık diş</span></button>
+      <button role="tab" aria-selected="false" aria-controls="t-cocuk" id="b-cocuk">Çocuk diş hekimliği <span>0–14 yaş</span></button>
+      <button role="tab" aria-selected="false" aria-controls="t-cekim" id="b-cekim">Gömülü diş <span>20'lik</span></button>
+    </div>
+    <div>
+      <article class="ted-panel" role="tabpanel" id="t-implant" aria-labelledby="b-implant">
+        <img src="img/tablet.jpg" alt="Hekim, tablet ekranındaki üç boyutlu diş taramasını gösteriyor" width="1400" height="933" loading="lazy">
+        <div class="ted-ic"><h3>İmplant tedavisi</h3><p>Eksik dişin yerine çene kemiğine titanyum bir vida yerleştirilir. Kemikle kaynaştıktan sonra üzerine kron takılır; komşu dişlere dokunmadan eksik tamamlanır.</p>
+          <div class="ted-ozet"><div><small>Seans</small><b>3–4 seans</b></div><div><small>Toplam süre</small><b>2–4 ay</b></div><div><small>Uyuşturma</small><b>Lokal anestezi</b></div></div>
+          <div class="ted-iki"><div><h4>Kimler için?</h4><ul><li>Tek ya da birden fazla dişi eksik olanlar</li><li>Hareketli protezden rahatsız olanlar</li><li>Kemik yapısı yeterli olanlar (tomografiyle bakılır)</li></ul></div><div><h4>Nasıl ilerler?</h4><ul><li>Muayene ve 3 boyutlu tomografi</li><li>İmplantın yerleştirilmesi</li><li>Kaynaşma süresi, geçici diş</li><li>Ölçü ve kalıcı kronun takılması</li></ul></div></div>
+          <p class="ted-not">Süreler kemik yapısına ve genel sağlık durumuna göre değişir. Kesin plan muayeneden sonra yapılır.</p></div>
+      </article>
+      <article class="ted-panel" role="tabpanel" id="t-orto" aria-labelledby="b-orto" hidden>
+        <img src="img/gulus.jpg" alt="Gülümseyen genç kadın" width="1400" height="933" loading="lazy">
+        <div class="ted-ic"><h3>Ortodonti ve şeffaf plak</h3><p>Çapraşık, aralıklı ya da öne itilmiş dişler braketlerle veya şeffaf plaklarla yavaş yavaş yerine getirilir. Hangisinin uygun olduğuna ortodonti uzmanı karar verir.</p>
+          <div class="ted-ozet"><div><small>Kontrol</small><b>4–8 haftada bir</b></div><div><small>Toplam süre</small><b>6–24 ay</b></div><div><small>Yaş</small><b>Her yaşta</b></div></div>
+          <div class="ted-iki"><div><h4>Seçenekler</h4><ul><li>Metal ya da seramik braket</li><li>Şeffaf plak (çıkarılabilir)</li><li>Tedavi sonrası pekiştirme teli</li></ul></div><div><h4>Nasıl ilerler?</h4><ul><li>Ölçü, fotoğraf ve sefalometrik röntgen</li><li>Dijital tedavi planı</li><li>Düzenli kontroller</li><li>Pekiştirme dönemi</li></ul></div></div>
+          <p class="ted-not">Şeffaf plağın günde en az 22 saat takılması gerekir; aksi halde süre uzar.</p></div>
+      </article>
+      <article class="ted-panel" role="tabpanel" id="t-kanal" aria-labelledby="b-kanal" hidden>
+        <img src="img/rontgen.jpg" alt="Dişleri ve çene kemiğini gösteren panoramik röntgen" width="1400" height="933" loading="lazy">
+        <div class="ted-ic"><h3>Kanal tedavisi</h3><p>Çürük dişin sinirine ulaştığında iltihaplı doku temizlenir, kanallar şekillendirilip doldurulur. Amaç dişi çekmeden ağzınızda tutmaktır.</p>
+          <div class="ted-ozet"><div><small>Seans</small><b>1–2 seans</b></div><div><small>Seans süresi</small><b>45–90 dk</b></div><div><small>Uyuşturma</small><b>Lokal anestezi</b></div></div>
+          <div class="ted-iki"><div><h4>Belirtiler</h4><ul><li>Sıcak-soğukta geçmeyen sızı</li><li>Gece uyandıran zonklama</li><li>Dişin üstünde şişlik ya da apse</li></ul></div><div><h4>Sonrasında</h4><ul><li>Birkaç gün hafif hassasiyet olabilir</li><li>Arka dişlerde kaplama önerilir</li><li>6 ay sonra kontrol röntgeni</li></ul></div></div>
+          <p class="ted-not">Ağrınız varsa aynı gün muayene için sabah arayın; acil hastalara gün içinde yer açıyoruz.</p></div>
+      </article>
+      <article class="ted-panel" role="tabpanel" id="t-dolgu" aria-labelledby="b-dolgu" hidden>
+        <img src="img/muayene.jpg" alt="Hekim, koltuktaki hastanın dişlerini muayene ediyor" width="1400" height="933" loading="lazy">
+        <div class="ted-ic"><h3>Dolgu</h3><p>Çürük temizlenir, boşluk diş renginde kompozit malzemeyle doldurulur. Erken yakalanan çürük tek seansta, ağrısız tedavi edilir.</p>
+          <div class="ted-ozet"><div><small>Seans</small><b>Tek seans</b></div><div><small>Seans süresi</small><b>30–60 dk</b></div><div><small>Malzeme</small><b>Diş renginde</b></div></div>
+          <div class="ted-iki"><div><h4>Ne zaman gerekir?</h4><ul><li>Dişte siyah nokta ya da delik</li><li>Tatlıyla gelen kısa sızı</li><li>Kırılmış eski dolgu</li></ul></div><div><h4>Sonrasında</h4><ul><li>Hemen yemek yiyebilirsiniz</li><li>Kontrolde cila yapılır</li><li>6 ayda bir kontrol önerilir</li></ul></div></div>
+          <p class="ted-not">Derin çürüklerde dolgu yerine kanal tedavisi gerekebilir; bunu röntgen gösterir.</p></div>
+      </article>
+      <article class="ted-panel" role="tabpanel" id="t-dis-eti" aria-labelledby="b-dis-eti" hidden>
+        <img src="img/oda2.jpg" alt="Klinikteki tedavi koltuğu ve ünit" width="1400" height="933" loading="lazy">
+        <div class="ted-ic"><h3>Diş eti tedavisi</h3><p>Fırçalarken kanayan, çekilen ya da şişen diş etleri tedavi edilmezse dişlerde sallanmaya yol açabilir. Diş taşı temizliği ve derin temizlikle başlanır.</p>
+          <div class="ted-ozet"><div><small>Seans</small><b>1–4 seans</b></div><div><small>Kontrol</small><b>3–6 ayda bir</b></div><div><small>Uzman</small><b>Periodontolog</b></div></div>
+          <div class="ted-iki"><div><h4>Belirtiler</h4><ul><li>Fırçalarken kanama</li><li>Ağız kokusu</li><li>Uzamış görünen dişler</li></ul></div><div><h4>Tedavi</h4><ul><li>Diş taşı temizliği</li><li>Kök yüzeyi düzleştirme</li><li>Gerekirse diş eti cerrahisi</li></ul></div></div>
+          <p class="ted-not">Sigara ve diyabet diş eti hastalığını hızlandırır; tedavi planında bunları da konuşuruz.</p></div>
+      </article>
+      <article class="ted-panel" role="tabpanel" id="t-protez" aria-labelledby="b-protez" hidden>
+        <img src="img/steril.jpg" alt="Tepside dizili steril diş hekimliği aletleri" width="1400" height="933" loading="lazy">
+        <div class="ted-ic"><h3>Kaplama ve köprü</h3><p>Çok yıpranmış, kırılmış ya da kanal tedavisi görmüş dişler zirkonyum veya porselen kaplamayla korunur. Köprü, eksik dişi komşu dişlerden destek alarak tamamlar.</p>
+          <div class="ted-ozet"><div><small>Seans</small><b>2–3 seans</b></div><div><small>Toplam süre</small><b>1–2 hafta</b></div><div><small>Ölçü</small><b>Dijital tarama</b></div></div>
+          <div class="ted-iki"><div><h4>Ne zaman gerekir?</h4><ul><li>Büyük dolgulu ya da kırık diş</li><li>Kanal tedavisi sonrası arka diş</li><li>Tek diş eksikliği (köprü)</li></ul></div><div><h4>Nasıl ilerler?</h4><ul><li>Dişin hazırlanması, dijital ölçü</li><li>Geçici kaplama</li><li>Prova ve kalıcı yapıştırma</li></ul></div></div>
+          <p class="ted-not">Renk seçimi gün ışığında, yanınızdakiyle birlikte yapılır.</p></div>
+      </article>
+      <article class="ted-panel" role="tabpanel" id="t-cocuk" aria-labelledby="b-cocuk" hidden>
+        <img src="img/bekleme.jpg" alt="Turkuaz koltuklu aydınlık bekleme salonu" width="1400" height="933" loading="lazy">
+        <div class="ted-ic"><h3>Çocuk diş hekimliği</h3><p>İlk muayene ilk diş çıktığında ya da en geç bir yaşında önerilir. Çocuğunuz önce koltuğu ve aletleri tanır; tedaviye ancak hazır olduğunda geçilir.</p>
+          <div class="ted-ozet"><div><small>Yaş</small><b>0–14</b></div><div><small>Kontrol</small><b>6 ayda bir</b></div><div><small>Uzman</small><b>Pedodontist</b></div></div>
+          <div class="ted-iki"><div><h4>Koruyucu uygulamalar</h4><ul><li>Fissür örtücü</li><li>Flor uygulaması</li><li>Yer tutucu</li></ul></div><div><h4>İlk ziyarette</h4><ul><li>Tanışma ve koltuğa alışma</li><li>Fırçalama alışkanlığı</li><li>Beslenme önerileri</li></ul></div></div>
+          <p class="ted-not">Ebeveyn tedavi boyunca odada kalabilir.</p></div>
+      </article>
+      <article class="ted-panel" role="tabpanel" id="t-cekim" aria-labelledby="b-cekim" hidden>
+        <img src="img/oda.jpg" alt="Klinikteki ikinci tedavi odası" width="1400" height="933" loading="lazy">
+        <div class="ted-ic"><h3>Gömülü diş ve çekim</h3><p>Yer bulamayıp kemik içinde kalan yirmi yaş dişleri ağrı, şişlik ya da komşu dişte çürüğe neden olabilir. Panoramik röntgenle konumu belirlenip planlanır.</p>
+          <div class="ted-ozet"><div><small>Seans</small><b>Tek seans</b></div><div><small>Süre</small><b>20–60 dk</b></div><div><small>Dikiş alma</small><b>7 gün sonra</b></div></div>
+          <div class="ted-iki"><div><h4>Belirtiler</h4><ul><li>Arka dişlerde tekrarlayan şişlik</li><li>Ağız açmada güçlük</li><li>Komşu dişte çürük</li></ul></div><div><h4>Sonrasında</h4><ul><li>İlk gün soğuk kompres</li><li>İki gün sıcak içecek yok</li><li>Yazılı bakım talimatı verilir</li></ul></div></div>
+          <p class="ted-not">Her gömülü diş çekilmek zorunda değildir; sorun yaratmıyorsa takip edilebilir.</p></div>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section class="bolum" id="ilk-muayene"><div class="kap">
+  <div class="bas"><span class="ust-yazi">İlk muayene</span><h2>İlk ziyaretiniz nasıl geçer?</h2><p>İlk muayene yaklaşık 40 dakika sürer. Tedaviye başlamak zorunda değilsiniz; planı evde düşünüp sonra karar verebilirsiniz.</p></div>
+  <div class="adimlar">
+    <div class="adim"><img src="img/resepsiyon.jpg" alt="Aydınlık klinik karşılama alanı" width="1400" height="933" loading="lazy"><b>1 · Karşılama</b><h3>Kısa form</h3><p>Sağlık geçmişiniz ve kullandığınız ilaçlar için kısa bir form doldurursunuz.</p></div>
+    <div class="adim"><img src="img/muayene.jpg" alt="Hekim, koltuktaki hastayı muayene ediyor" width="1400" height="933" loading="lazy"><b>2 · Muayene</b><h3>Tanışma</h3><p>Şikâyetinizi dinler, dişlerinizi ve diş etinizi tek tek kontrol ederiz.</p></div>
+    <div class="adim"><img src="img/rontgen.jpg" alt="Panoramik diş röntgeni" width="1400" height="933" loading="lazy"><b>3 · Röntgen</b><h3>Dijital röntgen</h3><p>Gerekirse düşük dozlu panoramik röntgen çekilir, sonuç birkaç saniyede ekrana gelir.</p></div>
+    <div class="adim"><img src="img/tablet.jpg" alt="Hekim, tablet ekranında tarama sonucunu gösteriyor" width="1400" height="933" loading="lazy"><b>4 · Plan</b><h3>Yazılı plan</h3><p>Seçenekleri, seans sayısını ve süreyi anlatır, planı yazılı olarak verir ya da e-postayla göndeririz.</p></div>
+  </div>
+  <div class="getir"><h3>Gelirken yanınıza alın</h3><ul><li>Kimlik</li><li>Kullandığınız ilaçların listesi</li><li>Varsa eski röntgenleriniz</li><li>Özel sağlık sigortası kartı</li></ul></div>
+</div></section>
+
+<section class="bolum beyaz" id="hekimler"><div class="kap">
+  <div class="bas"><span class="ust-yazi">Hekimlerimiz</span><h2>Dosyanız baştan sona aynı hekimde.</h2><p>Her hekimimiz kendi uzmanlık alanındaki tedavileri yapar. Gerekirse aynı gün içinde diğer hekimimize danışılır.</p></div>
+  <div class="hekimler">
+    <article class="hekim"><img src="img/hekim2.jpg" alt="Klinikte, elinde aletlerle gülümseyen hekim" width="1400" height="933" loading="lazy"><div class="ic"><small>Mesul müdür · Ağız, Diş ve Çene Cerrahisi Uzmanı</small><h3>Uzm. Dt. Kerem Aksoy</h3><p>İmplant, gömülü diş ve çene cerrahisi.</p><ul><li>Örnek Üniversitesi Diş Hekimliği Fakültesi</li><li>Uzmanlık: Ağız, Diş ve Çene Cerrahisi</li></ul></div></article>
+    <article class="hekim"><img src="img/muayene.jpg" alt="Maskeli ve bonelli hekim, hastayı muayene ediyor" width="1400" height="933" loading="lazy"><div class="ic"><small>Ortodonti Uzmanı</small><h3>Uzm. Dt. Elif Sarı</h3><p>Braket ve şeffaf plak tedavisi, çocuklarda erken dönem ortodonti.</p><ul><li>Örnek Üniversitesi Diş Hekimliği Fakültesi</li><li>Uzmanlık: Ortodonti</li></ul></div></article>
+    <article class="hekim"><img src="img/hero.jpg" alt="Hastasıyla konuşan hekim" width="1400" height="933" loading="lazy" style="object-position:20% 30%"><div class="ic"><small>Diş Hekimi</small><h3>Dt. Can Yurt</h3><p>Dolgu, kanal tedavisi, kaplama ve koruyucu diş hekimliği.</p><ul><li>Örnek Üniversitesi Diş Hekimliği Fakültesi</li><li>Endodonti alanında sertifika programı</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="bolum" id="klinik"><div class="kap">
+  <div class="bas"><span class="ust-yazi">Klinik</span><h2>Ferah, sakin ve temiz.</h2><p>İki tedavi odası, dijital röntgen ünitesi, sterilizasyon odası ve çocuklar için ayrı bir oyun köşesi.</p></div>
+  <div class="klinik">
+    <figure><img src="img/oda2.jpg" alt="Duvarında tablo olan tedavi odası" width="1400" height="933" loading="lazy"><figcaption>Tedavi odası 1</figcaption></figure>
+    <figure><img src="img/bekleme.jpg" alt="Bekleme salonu" width="1400" height="933" loading="lazy"><figcaption>Bekleme salonu</figcaption></figure>
+    <figure><img src="img/resepsiyon.jpg" alt="Karşılama alanı" width="1400" height="933" loading="lazy"><figcaption>Karşılama</figcaption></figure>
+    <figure><img src="img/oda.jpg" alt="İkinci tedavi odası" width="1400" height="933" loading="lazy"><figcaption>Tedavi odası 2</figcaption></figure>
+    <figure><img src="img/steril.jpg" alt="Steril aletler" width="1400" height="933" loading="lazy"><figcaption>Sterilizasyon</figcaption></figure>
+  </div>
+  <div class="steril">
+    <img src="img/steril.jpg" alt="Paketlenmeden önce dizilmiş steril aletler" width="1400" height="933" loading="lazy">
+    <div>
+      <span class="ust-yazi">Sterilizasyon</span>
+      <h3>Her hastaya ayrı paket.</h3>
+      <p>Aletler her kullanımdan sonra yıkanır, paketlenir ve B sınıfı otoklavda sterilize edilir. Paket sizin önünüzde açılır.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>B sınıfı otoklav ve günlük test kaydı</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Tek kullanımlık örtü, bardak, eldiven ve iğne</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Hastalar arasında ünit ve yüzey dezenfeksiyonu</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Ayrı ve kapalı sterilizasyon odası</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="bolum petrol" id="bilgi"><div class="kap">
+  <div class="bas"><span class="ust-yazi">Hasta bilgileri</span><h2>Randevudan önce bilmeniz gerekenler</h2></div>
+  <div class="uc">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>Ödeme</h3><p>Nakit, banka kartı ve kredi kartı. Uzun tedavilerde ödemeyi seanslara bölebilirsiniz.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><h3>Özel sağlık sigortası</h3><p>Anlaşmalı olduğumuz sigorta şirketlerini telefonda sorabilirsiniz; provizyonu muayene günü alıyoruz.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><h3>Randevu değişikliği</h3><p>Gelemeyecekseniz en az 24 saat önce haber verin; o saati bekleyen başka bir hastaya verelim.</p></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="sss"><div class="kap">
+  <div class="bas"><span class="ust-yazi">Sık sorulanlar</span><h2>Aklınıza takılanlar</h2></div>
+  <div class="sss">
+    <details><summary>İlk muayene ne kadar sürer?</summary><p>Yaklaşık 40 dakika. Röntgen gerekirse 10 dakika daha ekleyin. Aynı gün tedaviye başlamak zorunda değilsiniz.</p></details>
+    <details><summary>Tedavi sırasında ağrı hisseder miyim?</summary><p>Tedavilerin çoğu lokal anesteziyle yapılır; işlem sırasında ağrı hissetmezsiniz. Kaygınız varsa önceden söyleyin, adım adım anlatarak ilerleriz.</p></details>
+    <details><summary>Fiyat bilgisi alabilir miyim?</summary><p>Tedavi ücreti dişin durumuna ve seçilen yönteme göre değiştiği için muayeneden önce net fiyat veremiyoruz. Muayeneden sonra yazılı tedavi planıyla birlikte ücreti de bildiriyoruz.</p></details>
+    <details><summary>Hamileyken diş tedavisi olur mu?</summary><p>Acil tedaviler ve diş taşı temizliği yapılabilir; tercihen ikinci üç ayda. Röntgen ve ilaç gerekiyorsa kadın doğum hekiminizle birlikte karar veririz.</p></details>
+    <details><summary>Çocuğumu kaç yaşında getirmeliyim?</summary><p>İlk dişi çıktığında ya da en geç bir yaşında. Erken tanışma, ileride diş hekimi korkusunu önler.</p></details>
+    <details><summary>Acil durumda ne yapmalıyım?</summary><p>Hafta içi sabah 10:00'a kadar ararsanız aynı gün muayeneye alıyoruz. Mesai dışında şiddetli şişlik ve ateş varsa en yakın acil servise başvurun.</p></details>
+  </div>
+</div></section>
+
+<section class="bolum beyaz" id="randevu"><div class="kap randevu">
+  <div class="randevu-bilgi">
+    <span class="ust-yazi">Randevu</span>
+    <h2>Size uygun saati bulalım.</h2>
+    <p>Formu doldurun, klinik asistanımız sizi arayıp boş saatleri söylesin. Randevu, telefonda onaylandığında kesinleşir.</p>
+    <ul class="saatler" id="saatler">
+      <li data-g="1"><span>Pazartesi</span><span>09:00 – 20:00</span></li>
+      <li data-g="2"><span>Salı</span><span>09:00 – 20:00</span></li>
+      <li data-g="3"><span>Çarşamba</span><span>09:00 – 20:00</span></li>
+      <li data-g="4"><span>Perşembe</span><span>09:00 – 20:00</span></li>
+      <li data-g="5"><span>Cuma</span><span>09:00 – 20:00</span></li>
+      <li data-g="6"><span>Cumartesi</span><span>10:00 – 16:00</span></li>
+      <li data-g="0"><span>Pazar</span><span>Kapalı</span></li>
+    </ul>
+  </div>
+  <form id="form" novalidate>
+    <h3>Randevu talebi</h3>
+    <label>Ad soyad<input name="ad" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required></label>
+    <label class="tam">Konu<select name="konu"><option>İlk muayene / kontrol</option><option>Diş ağrısı</option><option>İmplant</option><option>Ortodonti</option><option>Kanal tedavisi</option><option>Diş eti</option><option>Kaplama ve köprü</option><option>Çocuk diş hekimliği</option><option>Gömülü diş</option></select></label>
+    <fieldset class="zaman"><legend>Size uygun zaman</legend><div>
+      <label><input type="radio" name="zaman" value="Hafta içi sabah" checked><span>Hafta içi sabah</span></label>
+      <label><input type="radio" name="zaman" value="Hafta içi öğleden sonra"><span>Öğleden sonra</span></label>
+      <label><input type="radio" name="zaman" value="Hafta içi akşam (18:00 sonrası)"><span>Akşam</span></label>
+      <label><input type="radio" name="zaman" value="Cumartesi"><span>Cumartesi</span></label>
+    </div></fieldset>
+    <label class="tam">Not (isteğe bağlı)<textarea name="not" rows="3" placeholder="Örn. sol alt dişimde iki gündür ağrı var"></textarea></label>
+    <label class="onay tam"><input type="checkbox" name="onay">Randevu için aranmayı ve paylaştığım sağlık bilgisinin bu amaçla işlenmesini açık rızamla kabul ediyorum.</label>
+    <p class="hata" id="hata" role="alert"></p>
+    <button class="btn btn-p" type="submit">Randevu talebini hazırla</button>
+    <div class="mesaj" id="mesaj" hidden aria-live="polite">
+      <b>WhatsApp mesajınız hazır (örnek)</b>
+      <pre id="mesaj-metin"></pre>
+      Gerçek sitede bu mesaj kliniğin WhatsApp hattına tek dokunuşla gider. Burada hiçbir bilgi gönderilmedi.
+    </div>
+  </form>
+</div></section>
+
+<section class="bolum" id="iletisim"><div class="kap">
+  <div class="bas"><span class="ust-yazi">İletişim</span><h2>Bize ulaşın</h2></div>
+  <div class="iletisim">
+    <div class="kanallar">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Adres</b><span>Örnek Cad. No: 21 Kat: 3, Nişantaşı / İstanbul</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Telefon ve WhatsApp</b><span>0 (000) 000 00 00</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><b>E-posta</b><span>bilgi@nanedis.example</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="8" rx="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M6 11l2-5h8l2 5"/></svg><b>Ulaşım ve otopark</b><span>Osmanbey metrosuna 4 dakika. Binanın karşısındaki otoparkta 2 saat ücretsiz.</span></div>
+    </div>
+    <div class="harita">
+      <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="380" fill="#E7EEEA"/>
+        <g fill="#D7E3DD"><rect x="20" y="20" width="170" height="100" rx="8"/><rect x="215" y="20" width="160" height="100" rx="8"/><rect x="400" y="20" width="180" height="100" rx="8"/><rect x="20" y="150" width="170" height="90" rx="8"/><rect x="400" y="150" width="180" height="90" rx="8"/><rect x="20" y="270" width="170" height="90" rx="8"/><rect x="215" y="270" width="160" height="90" rx="8"/><rect x="400" y="270" width="180" height="90" rx="8"/></g>
+        <rect x="215" y="150" width="160" height="90" rx="8" fill="#CDE8DE"/>
+        <g stroke="#fff" stroke-width="16"><path d="M0 135h600M0 255h600M202 0v380M388 0v380"/></g>
+        <circle cx="560" cy="135" r="11" fill="#0F4C4A"/><text x="552" y="140" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">M</text>
+        <path d="M295 196c0-13 11-23 23-23" fill="none"/>
+        <circle cx="295" cy="190" r="16" fill="#F07F5E"/><circle cx="295" cy="190" r="6" fill="#fff"/>
+      </svg>
+      <div class="kart"><span><b>Nane Diş</b> · Nişantaşı</span><a href="#iletisim">Yol tarifi al →</a></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="kap">
+  <div class="alt-g">
+    <div><b style="color:#fff;font:700 20px var(--h)">Nane</b><p style="margin-top:8px;max-width:38ch">Ağız ve Diş Sağlığı Polikliniği. Nişantaşı, İstanbul.</p></div>
+    <div><h4>Klinik</h4><ul><li>Tedaviler</li><li>İlk muayene</li><li>Hekimlerimiz</li><li>Sterilizasyon</li></ul></div>
+    <div><h4>İletişim</h4><ul><li>0 (000) 000 00 00</li><li>bilgi@nanedis.example</li><li>Hafta içi 09:00 – 20:00</li></ul></div>
+  </div>
+  <div class="yasal">
+    <span>Mesul müdür: Uzm. Dt. Kerem Aksoy · Ruhsat tarihi ve sayısı: örnek</span>
+    <span>Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; muayenenin yerini tutmaz. Tanı ve tedavi için hekiminize başvurun.</span>
+    <span>KVKK aydınlatma metni · Hasta hakları · Çerez politikası</span>
+  </div>
+</div></footer>
+
+<nav class="mobil-bar" aria-label="Hızlı iletişim">
+  <a href="#iletisim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ara</a>
+  <a href="#iletisim"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Z"/></svg>WhatsApp</a>
+  <a href="#randevu">Randevu talebi</a>
+</nav>
+
+<script>
+(function () {
+  // Mobil menü
+  var ac = document.querySelector('.ac'), menu = document.getElementById('menu');
+  ac.addEventListener('click', function () { var a = menu.classList.toggle('acik'); ac.setAttribute('aria-expanded', a); });
+  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') { menu.classList.remove('acik'); ac.setAttribute('aria-expanded', 'false'); } });
+
+  // Açık / kapalı ve bugünün satırı
+  var SAAT = { 0: null, 1: [9, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [10, 16] };
+  var n = new Date(), g = n.getDay(), s = n.getHours() + n.getMinutes() / 60, a = SAAT[g];
+  var acik = a && s >= a[0] && s < a[1];
+  if (/[?&]kapak\b/.test(location.search)) { acik = true; a = [9, 20]; } // kapak görseli hep 'açık' göstersin
+  var d = document.getElementById('durum');
+  d.classList.toggle('kapali', !acik);
+  d.querySelector('span').textContent = acik ? 'Şu an açığız · ' + a[1] + ':00\'a kadar' : 'Şu an kapalıyız';
+  var bugun = document.querySelector('#saatler [data-g="' + g + '"]'); if (bugun) bugun.classList.add('bugun');
+
+  // Tedavi sekmeleri
+  var sekmeler = [].slice.call(document.querySelectorAll('[role=tab]'));
+  function sec(b, odak) {
+    sekmeler.forEach(function (x) {
+      var on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (odak) b.focus();
+    if (window.innerWidth <= 960) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }
+  sekmeler.forEach(function (b, i) {
+    b.tabIndex = i ? -1 : 0;
+    b.addEventListener('click', function () { sec(b); });
+    b.addEventListener('keydown', function (e) {
+      var k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); sec(sekmeler[(i + k + sekmeler.length) % sekmeler.length], true); }
+    });
+  });
+
+  // Randevu formu: WhatsApp mesajı hazırlar, hiçbir yere göndermez
+  var form = document.getElementById('form'), hata = document.getElementById('hata');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.ad.value.trim() || form.tel.value.replace(/\D/g, '').length < 10) { hata.textContent = 'Ad soyad ve geçerli bir telefon numarası gerekli.'; (form.ad.value.trim() ? form.tel : form.ad).focus(); return; }
+    if (!form.onay.checked) { hata.textContent = 'Devam etmek için onay kutusunu işaretleyin.'; form.onay.focus(); return; }
+    hata.textContent = '';
+    document.getElementById('mesaj-metin').textContent =
+      'Merhaba, randevu almak istiyorum.\nAd: ' + form.ad.value.trim() + '\nTelefon: ' + form.tel.value.trim() +
+      '\nKonu: ' + form.konu.value + '\nUygun zaman: ' + form.querySelector('[name=zaman]:checked').value +
+      (form.not.value.trim() ? '\nNot: ' + form.not.value.trim() : '');
+    document.getElementById('mesaj').hidden = false;
+  });
+})();
+</script>
+<script src="../ortak/serit.js"></script>
+</body>
+</html>

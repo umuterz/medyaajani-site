@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ateşkule Metal · Örnek sanayi firması sitesi</title>
-<meta name="description" content="Medya Ajanı örnek tasarımı: sanayi ve üretim firması kurumsal sitesi. Hizmetler, ürün kataloğu ve teklif formu.">
+<title>Ateşkule Metal · Sac işleme ve kaynaklı imalat · Örnek sanayi firması sitesi</title>
+<meta name="description" content="Medya Ajanı örnek tasarımı: sanayi ve üretim firması kurumsal sitesi. Hizmetler, makine parkı, ürün kataloğu, kalite, teklif formu, TR/EN.">
 <meta name="robots" content="noindex">
 <meta name="ornek-ad" content="Sanayi / üretim firması">
 <meta name="theme-color" content="#0F1B26">
 <link rel="stylesheet" href="../../fontlar/fontlar.css">
+<link rel="preload" as="image" href="img/lazer.jpg">
 <style>
 :root{--lacivert:#0F1B26;--lacivert2:#18293A;--cizgi:#2A3D50;--kagit:#F1F0EC;--beyaz:#fff;--gri:#5B6670;--acik-gri:#D9D8D2;--sari:#F5B700;--sari2:#FFCB2E;
   --sans:Inter,system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
@@ -17,61 +18,119 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--kagit);color:var(--lacivert);font:400 16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,svg{display:block}
-.kap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
-h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.02}
+img{max-width:100%;height:auto}
+.kap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.04}
 .mono{font:500 12.5px var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:6px;font:700 15px/1 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .btn-s{background:var(--sari);color:var(--lacivert)}
 .btn-s:hover{background:var(--sari2)}
-.btn-c{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-c{border-color:rgba(255,255,255,.4);color:#fff}
 .btn-c:hover{border-color:#fff}
 .btn-l{background:var(--lacivert);color:#fff}
 .btn-l:hover{background:var(--lacivert2)}
 
-/* Üst */
+/* Üst bar ve menü */
+.ince{background:#0A131B;color:#8FA0B0;font-size:13px}
+.ince .kap{display:flex;justify-content:space-between;gap:16px;height:36px;align-items:center}
+.ince a{text-decoration:none}
+.ince a:hover{color:#fff}
+.ince span+span{margin-left:18px}
 .ust{position:sticky;top:0;z-index:20;background:var(--lacivert);color:#fff;border-bottom:1px solid var(--cizgi)}
-.ust .kap{display:flex;align-items:center;gap:24px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo svg{width:30px;height:30px}
+.ust .kap{display:flex;align-items:center;gap:20px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo svg{width:32px;height:32px}
 .logo b{font:800 17px/1 var(--sans);letter-spacing:.14em}
 .logo b span{color:var(--sari)}
-.ust nav{display:flex;gap:2px;margin-left:auto}
-.ust nav a{text-decoration:none;font-weight:500;font-size:14.5px;padding:8px 12px;border-radius:6px;color:#C9D3DC}
-.ust nav a:hover{background:var(--lacivert2);color:#fff}
-.liste-btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--sans);color:#fff;text-decoration:none;padding:9px 14px;border:1.5px solid var(--cizgi);border-radius:6px}
+.logo small{display:block;font:500 10px var(--mono);letter-spacing:.12em;color:#8FA0B0;margin-top:4px}
+.menu{display:flex;gap:2px;margin-left:auto}
+.menu a{text-decoration:none;font-weight:500;font-size:14.5px;padding:8px 11px;border-radius:6px;color:#C9D3DC;white-space:nowrap}
+.menu a:hover{background:var(--lacivert2);color:#fff}
+.dil{display:flex;border:1.5px solid var(--cizgi);border-radius:6px;overflow:hidden;flex:none}
+.dil button{font:600 12.5px var(--mono);background:none;border:0;color:#8FA0B0;padding:7px 9px;cursor:pointer}
+.dil button[aria-pressed=true]{background:var(--cizgi);color:#fff}
+.liste-btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--sans);color:#fff;text-decoration:none;padding:9px 12px;border:1.5px solid var(--cizgi);border-radius:6px;flex:none}
 .liste-btn b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:4px;background:var(--sari);color:var(--lacivert);font:700 12.5px var(--mono)}
+.ac{display:none;background:none;border:1.5px solid var(--cizgi);border-radius:6px;color:#fff;width:42px;height:42px;cursor:pointer;flex:none}
+.ac svg{width:22px;height:22px;margin:auto}
 
 /* Hero */
-.hero{background:var(--lacivert);color:#fff;position:relative;overflow:hidden;padding:clamp(56px,7vw,100px) 0 clamp(64px,8vw,110px)}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
-.hero .kap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero{position:relative;color:#fff;background:var(--lacivert);overflow:hidden}
+.hero>img{position:absolute;top:0;bottom:0;left:38%;width:62%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--lacivert) 0%,var(--lacivert) 38%,rgba(15,27,38,.55) 58%,rgba(15,27,38,.1) 100%)}
+.hero .kap{position:relative;z-index:2;padding-top:clamp(72px,9vw,130px);padding-bottom:clamp(56px,7vw,96px)}
 .hero .mono{color:var(--sari)}
-.hero h1{font-size:clamp(42px,5.6vw,76px);margin-top:18px}
-.hero p{color:#B9C5D0;font-size:clamp(17px,1.4vw,19px);max-width:44ch;margin-top:22px}
+.hero h1{font-size:clamp(42px,5.8vw,82px);margin-top:18px;max-width:14ch}
+.hero p.alt{color:#C9D3DC;font-size:clamp(17px,1.4vw,19.5px);max-width:46ch;margin-top:22px}
 .bt{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.yetenek{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
-.yetenek span{font:500 12.5px var(--mono);color:#C9D3DC;border:1px solid var(--cizgi);padding:7px 10px;border-radius:4px;background:rgba(15,27,38,.6)}
-.cizim{border:1px solid var(--cizgi);border-radius:8px;background:rgba(24,41,58,.55);padding:18px}
-.cizim svg{width:100%;height:auto}
-.cizim .alt{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--cizgi);margin-top:12px;padding-top:10px;font:500 11.5px var(--mono);color:#8FA0B0}
+.rakam{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.18);margin-top:clamp(48px,6vw,80px)}
+.rakam div{padding:22px 20px 0 0}
+.rakam div+div{padding-left:20px;border-left:1px solid rgba(255,255,255,.18)}
+.rakam b{display:block;font:800 clamp(28px,3vw,40px)/1 var(--sans);letter-spacing:-.03em}
+.rakam span{display:block;color:#AFBBC6;font-size:14px;margin-top:8px}
 
 /* Bölümler */
-.bolum{padding:clamp(64px,8vw,104px) 0}
-.bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:40px}
-.bas .mono{color:var(--gri)}
-.bas h2{font-size:clamp(34px,4vw,54px);margin-top:10px}
+.bolum{padding:clamp(68px,8vw,112px) 0}
+.bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:44px}
+.bas .mono{color:#9A7400}
+.bas h2{font-size:clamp(34px,4.2vw,56px);margin-top:10px}
 .bas p{color:var(--gri)}
+.koyu{background:var(--lacivert);color:#fff}
+.koyu .bas .mono{color:var(--sari)}
+.koyu .bas p{color:#B9C5D0}
+.beyaz{background:var(--beyaz);border-block:1px solid var(--acik-gri)}
 
-.hizmet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--lacivert)}
-.hizmet>div{padding:24px 22px 26px 0}
-.hizmet>div+div{padding-left:22px;border-left:1px solid var(--acik-gri)}
-.hizmet .mono{color:#B08400}
-.hizmet h3{font-size:22px;margin:10px 0 8px}
-.hizmet p{color:var(--gri);font-size:15px}
-.hizmet .ozellik{font:500 12.5px var(--mono);color:var(--lacivert);margin-top:14px;padding-top:10px;border-top:1px dashed var(--acik-gri)}
+/* Hakkımızda */
+.hak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hak-foto{position:relative}
+.hak-foto img{border-radius:8px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.hak-foto .etiket{position:absolute;left:-18px;bottom:28px;background:var(--sari);color:var(--lacivert);padding:16px 18px;border-radius:6px;font-weight:700;line-height:1.25;max-width:220px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.hak-foto .etiket b{display:block;font:800 34px/1 var(--sans);letter-spacing:-.03em}
+.hak h2{font-size:clamp(32px,3.8vw,50px);margin:10px 0 20px}
+.hak .mono{color:#9A7400}
+.hak p+p{margin-top:14px}
+.hak p{color:#3C4852}
+.ilke{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--acik-gri)}
+.ilke li{font-size:15px;color:var(--gri)}
+.ilke b{display:block;color:var(--lacivert);font-size:16px;margin-bottom:2px}
+
+/* Hizmetler */
+.hizmetler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hiz{background:var(--beyaz);border:1px solid var(--acik-gri);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.hiz img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .6s}
+.hiz figure{overflow:hidden}
+.hiz:hover img{transform:scale(1.04)}
+.hiz .ic{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hiz .mono{color:#9A7400}
+.hiz h3{font-size:22px}
+.hiz p{color:var(--gri);font-size:15px}
+.hiz ul{list-style:none;margin-top:auto;padding-top:12px;border-top:1px dashed var(--acik-gri);display:grid;gap:4px}
+.hiz li{font:500 12.5px var(--mono);color:var(--lacivert)}
+.hiz li::before{content:"› ";color:#9A7400}
+
+/* Makine parkı */
+.tablo-kap{border:1px solid var(--cizgi);border-radius:8px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--cizgi);vertical-align:top}
+th{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--sari);background:var(--lacivert2)}
+td:first-child{font-weight:700;color:#fff}
+td{color:#C9D3DC}
+td.adet{font:600 14px var(--mono);color:var(--sari);text-align:right;width:70px}
+tr:last-child td{border-bottom:0}
+.malzeme{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.malzeme div{border:1px solid var(--cizgi);border-radius:8px;padding:16px 18px}
+.malzeme small{display:block;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#8FA0B0}
+.malzeme b{display:block;font-size:17px;margin-top:6px}
+
+/* Sektörler */
+.sektor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--lacivert)}
+.sektor div{padding:22px 22px 24px 0;border-bottom:1px solid var(--acik-gri)}
+.sektor div:not(:nth-child(3n+1)){padding-left:22px;border-left:1px solid var(--acik-gri)}
+.sektor h3{font-size:20px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.sektor h3 svg{width:24px;height:24px;flex:none}
+.sektor p{color:var(--gri);font-size:15px}
 
 /* Katalog */
-.katalog{background:var(--beyaz);border-block:1px solid var(--acik-gri)}
 .filtre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .filtre button{font:600 14px var(--sans);padding:9px 14px;border-radius:6px;border:1.5px solid var(--acik-gri);background:var(--beyaz);color:var(--lacivert);cursor:pointer}
 .filtre button[aria-pressed=true]{background:var(--lacivert);border-color:var(--lacivert);color:#fff}
@@ -88,19 +147,40 @@ h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.02}
 .urun dd{font-weight:600}
 .urun .btn{margin-top:auto;padding:12px 14px;font-size:14px}
 .urun .btn[aria-pressed=true]{background:var(--sari);color:var(--lacivert)}
+.katalog-not{margin-top:22px;font-size:14.5px;color:var(--gri)}
+.katalog-not a{font-weight:600;color:var(--lacivert)}
+
+/* Kalite */
+.kalite{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.kalite img{border-radius:8px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.kalite h2{font-size:clamp(32px,3.8vw,50px);margin:10px 0 18px}
+.kalite .mono{color:#9A7400}
+.kalite>div>p{color:var(--gri)}
+.kontrol{list-style:none;display:grid;gap:0;margin-top:26px;border-top:1px solid var(--acik-gri)}
+.kontrol li{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--acik-gri)}
+.kontrol li>span{grid-row:span 2;width:32px;height:32px;border-radius:4px;background:var(--lacivert);color:var(--sari);display:grid;place-items:center;font:700 13px var(--mono)}
+.kontrol b{font-size:17px}
+.kontrol p{color:var(--gri);font-size:15px}
 
 /* Süreç */
-.surec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:a}
-.surec div{background:var(--beyaz);border:1px solid var(--acik-gri);border-radius:8px;padding:22px}
-.surec b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:4px;background:var(--lacivert);color:var(--sari);font:700 14px var(--mono)}
+.surec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.surec div{background:var(--lacivert2);border:1px solid var(--cizgi);border-radius:8px;padding:22px}
+.surec b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:4px;background:var(--sari);color:var(--lacivert);font:700 14px var(--mono)}
 .surec h3{font-size:20px;margin:14px 0 6px}
-.surec p{color:var(--gri);font-size:15px}
+.surec p{color:#B9C5D0;font-size:15px}
+.surec small{display:block;font:500 12px var(--mono);color:var(--sari);margin-top:12px}
+
+/* Galeri */
+.galeri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px}
+.galeri figure{position:relative;overflow:hidden;border-radius:8px;background:var(--acik-gri)}
+.galeri figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.galeri figure:nth-child(4){grid-column:span 2}
+.galeri img{width:100%;height:100%;object-fit:cover}
+.galeri figcaption{position:absolute;left:10px;bottom:10px;font:500 12px var(--mono);background:rgba(10,19,27,.82);color:#fff;padding:6px 9px;border-radius:4px}
 
 /* Teklif */
-.teklif{background:var(--lacivert);color:#fff}
-.teklif .bas .mono{color:var(--sari)}
-.teklif .bas p{color:#B9C5D0}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--lacivert2);border:1px solid var(--cizgi);border-radius:10px;padding:clamp(20px,3vw,32px)}
+.teklif-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
 label{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:#C9D3DC}
 input,select,textarea{font:400 16px var(--sans);padding:12px 13px;border-radius:6px;border:1.5px solid var(--cizgi);background:var(--lacivert);color:#fff;width:100%}
 input::file-selector-button{font:600 13.5px var(--sans);background:var(--cizgi);color:#fff;border:0;border-radius:4px;padding:7px 10px;margin-right:10px;cursor:pointer}
@@ -115,163 +195,355 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sari);outline-of
 .sonuc[hidden]{display:none}
 .hata{grid-column:1/-1;color:#FFB4A0;font-size:14px}
 .hata:empty{display:none}
+.yan{display:grid;gap:14px}
+.yan div{border:1px solid var(--cizgi);border-radius:8px;padding:20px}
+.yan h3{font-size:18px;margin-bottom:10px}
+.yan ul{list-style:none;display:grid;gap:8px;font-size:14.5px;color:#B9C5D0}
+.yan li::before{content:"— ";color:var(--sari)}
+.yan a.btn{width:100%;margin-top:12px}
 
-footer{background:#0A131B;color:#8FA0B0;font-size:14px;padding:34px 0 40px}
-footer .kap{display:flex;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
-footer b{color:#fff}
+/* SSS */
+.sss{max-width:880px}
+details{border-bottom:1px solid var(--acik-gri)}
+details:first-child{border-top:2px solid var(--lacivert)}
+summary{cursor:pointer;list-style:none;font:700 18px/1.4 var(--sans);letter-spacing:-.01em;padding:20px 44px 20px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:15px;font:500 26px/1 var(--mono);color:#9A7400}
+details[open] summary::after{content:"–"}
+details p{color:var(--gri);padding:0 0 22px;max-width:70ch}
 
+/* İletişim */
+.iletisim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.kanal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kanal div{background:var(--beyaz);border:1px solid var(--acik-gri);border-radius:8px;padding:18px 20px}
+.kanal small{display:block;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gri)}
+.kanal b{display:block;margin-top:6px;font-size:16px}
+.kanal span{display:block;color:var(--gri);font-size:14px}
+.kanal .gen{grid-column:1/-1}
+.harita{border-radius:8px;overflow:hidden;border:1px solid var(--acik-gri);background:#E6E4DC;min-height:340px;position:relative}
+.harita svg{width:100%;height:100%;position:absolute;inset:0}
+.harita .adres{position:absolute;left:16px;bottom:16px;right:16px;background:var(--lacivert);color:#fff;border-radius:6px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:14.5px}
+.harita .adres a{color:var(--sari);font-weight:600;text-decoration:none}
+
+footer{background:#0A131B;color:#8FA0B0;font-size:14px;padding:56px 0 40px}
+.alt-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-size:14px;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.dip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--cizgi);margin-top:36px;padding-top:20px;font-size:13px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}
+.wa svg{width:28px;height:28px}
+
+@media (max-width:1100px){
+  .menu{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--lacivert);border-bottom:1px solid var(--cizgi);padding:8px clamp(20px,4vw,44px) 18px}
+  .menu.acik{display:flex}
+  .menu a{font-size:18px;padding:14px 4px;border-bottom:1px solid var(--cizgi);border-radius:0}
+  .ac{display:block}
+  .dil{margin-left:auto}
+}
 @media (max-width:980px){
-  .ust nav{display:none}
-  .liste-btn{margin-left:auto}
-  .hero .kap,.bas{grid-template-columns:1fr}
-  .hizmet{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hizmet>div:nth-child(3){padding-left:0;border-left:0}
-  .hizmet>div:nth-child(n+3){border-top:1px solid var(--acik-gri)}
-  .urunler{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .surec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero>img{left:0;width:100%}
+  .hero::before{background:linear-gradient(90deg,rgba(10,19,27,.94),rgba(10,19,27,.7))}
+  .bas,.hak,.kalite,.teklif-g,.iletisim{grid-template-columns:1fr}
+  .hizmetler,.urunler{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .surec,.malzeme{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sektor{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sektor div:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .sektor div:nth-child(even){padding-left:22px;border-left:1px solid var(--acik-gri)}
+  .rakam{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rakam div:nth-child(3){padding-left:0;border-left:0}
+  .rakam div:nth-child(n+3){padding-top:18px}
+  .galeri{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:180px}
+  .galeri figure:nth-child(4){grid-column:auto}
+  .alt-g{grid-template-columns:1fr 1fr}
+  .hak-foto img{aspect-ratio:4/3}
+  .hak-foto .etiket{left:14px}
+  .kalite img{aspect-ratio:16/10}
+  .ince span:nth-child(2){display:none}
 }
 @media (max-width:600px){
-  .logo b{font-size:14.5px;letter-spacing:.1em}
-  .ust .kap{gap:12px}
+  .ince{display:none}
+  .logo{gap:8px}
+  .logo svg{width:28px;height:28px}
+  .logo b{font-size:13px;letter-spacing:.08em}
+  .logo small{display:none}
+  .ust .kap{gap:8px}
+  .liste-btn{padding:8px}
   .liste-btn span{display:none}
-  .hizmet{grid-template-columns:1fr}
-  .hizmet>div,.hizmet>div+div{padding-left:0;border-left:0}
-  .hizmet>div+div{border-top:1px solid var(--acik-gri)}
-  .urunler,.surec,form{grid-template-columns:1fr}
+  .dil button{padding:6px 7px}
+  .ac{width:40px;height:40px}
+  .hero::before{background:rgba(10,19,27,.8)}
+  .hizmetler,.urunler,.surec,form,.kanal,.malzeme,.ilke{grid-template-columns:1fr}
+  .sektor{grid-template-columns:1fr}
+  .sektor div:nth-child(even){padding-left:0;border-left:0}
+  .alt-g{grid-template-columns:1fr}
+  .galeri{grid-auto-rows:150px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hiz img{transition:none}}
 </style>
 </head>
 <body>
+<div class="ince"><div class="kap">
+  <div><span data-en="Weekdays 08:00 – 18:00 · Saturday 08:00 – 13:00">Hafta içi 08:00 – 18:00 · Cumartesi 08:00 – 13:00</span><span>teklif@ateskulemetal.example</span></div>
+  <a href="#iletisim">0 (000) 000 00 00</a>
+</div></div>
 <header class="ust">
   <div class="kap">
-    <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="none" stroke="#F5B700" stroke-width="2.4"/><path d="M11 21 16 9l5 12M12.8 17h6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>ATEŞKULE <span>METAL</span></b></a>
-    <nav aria-label="Menü"><a href="#hizmetler">Hizmetler</a><a href="#urunler">Ürünler</a><a href="#surec">Süreç</a><a href="#teklif">Teklif</a></nav>
-    <a class="liste-btn" href="#teklif" aria-live="polite"><span>Teklif listesi</span><b id="sayac">0</b></a>
+    <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="none" stroke="#F5B700" stroke-width="2.4"/><path d="M11 21 16 9l5 12M12.8 17h6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>ATEŞKULE <span>METAL</span></b><small data-en="SHEET METAL · FABRICATION">SAC İŞLEME · İMALAT</small></span></a>
+    <nav class="menu" id="menu" aria-label="Menü">
+      <a href="#hakkimizda" data-en="About">Hakkımızda</a><a href="#hizmetler" data-en="Services">Hizmetler</a><a href="#makine" data-en="Machinery">Makine parkı</a><a href="#urunler" data-en="Products">Ürünler</a><a href="#kalite" data-en="Quality">Kalite</a><a href="#iletisim" data-en="Contact">İletişim</a>
+    </nav>
+    <div class="dil" role="group" aria-label="Dil / Language"><button type="button" data-dil="tr" aria-pressed="true">TR</button><button type="button" data-dil="en" aria-pressed="false">EN</button></div>
+    <a class="liste-btn" href="#teklif" aria-live="polite"><span data-en="Quote list">Teklif listesi</span><b id="sayac">0</b></a>
+    <button class="ac" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
 
 <main>
-<section class="hero"><div class="kap">
+<section class="hero">
+  <img src="img/lazer.jpg" alt="Lazer kesim kafası çelik sacı keserken" width="1400" height="933" fetchpriority="high">
+  <div class="kap">
+    <p class="mono" data-en="Laser cutting · Press brake · Welding · Powder coating">Lazer kesim · Abkant · Kaynak · Toz boya</p>
+    <h1 data-en="Send your drawing. We ship the part.">Çiziminizi gönderin, parçanız sevkiyata hazır olsun.</h1>
+    <p class="alt" data-en="From laser cutting to powder coating under one roof. Contract manufacturing of sheet metal parts for machinery, construction and energy, from a single prototype to series production.">Lazer kesimden toz boyaya kadar tek çatı altında. Makine, yapı ve enerji sektörüne tek parça numuneden seri üretime fason sac parça üretiyoruz.</p>
+    <div class="bt"><a class="btn btn-s" href="#teklif" data-en="Request a quote">Teklif isteyin</a><a class="btn btn-c" href="#makine" data-en="See our machinery">Makine parkını görün</a></div>
+    <div class="rakam">
+      <div><b>2008</b><span data-en="in sheet metal since">yılından beri sac işlemede</span></div>
+      <div><b>4.800 m²</b><span data-en="covered production area">kapalı üretim alanı</span></div>
+      <div><b>65</b><span data-en="people on our team">kişilik ekip</span></div>
+      <div><b>120 ton</b><span data-en="sheet processed per week">haftalık sac işleme kapasitesi</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" id="hakkimizda"><div class="kap hak">
+  <div class="hak-foto">
+    <img src="img/usta.jpg" alt="Koruyucu gözlüklü usta, bükülmüş sac parçayı kontrol ediyor" width="1400" height="933" loading="lazy">
+    <div class="etiket"><b>3</b><span data-en="generations, one workshop">kuşak, aynı atölye</span></div>
+  </div>
   <div>
-    <p class="mono">Sac işleme · Kaynaklı imalat · Toz boya</p>
-    <h1>Çiziminizi gönderin, parçanız sevkiyata hazır olsun.</h1>
-    <p>Lazer kesimden boyaya kadar tek çatı altında. Tek parça numuneden seri üretime, makine ve yapı sektörüne parça üretiyoruz.</p>
-    <div class="bt"><a class="btn btn-s" href="#teklif">Teklif iste</a><a class="btn btn-c" href="#urunler">Ürün kataloğu</a></div>
-    <div class="yetenek"><span>Tabla 3000 × 1500 mm</span><span>Sac 0,8 – 20 mm</span><span>DKP · Paslanmaz · Alüminyum</span></div>
-  </div>
-  <div class="cizim">
-    <svg viewBox="0 0 520 360" role="img" aria-label="Sac bir elektrik pano kasasının teknik çizimi">
-      <g fill="none" stroke="#C9D3DC" stroke-width="2.2" stroke-linejoin="round">
-        <path d="M120 250 260 320 420 240 280 170z" fill="rgba(245,183,0,.08)"/>
-        <path d="M120 250V120l140 70v130"/>
-        <path d="M260 190 420 110v130"/>
-        <path d="M120 120 280 40l140 70"/>
-        <path d="M280 40v130" stroke-dasharray="6 6" opacity=".5"/>
-      </g>
-      <g fill="none" stroke="#F5B700" stroke-width="2.2">
-        <ellipse cx="190" cy="200" rx="16" ry="11" transform="rotate(27 190 200)"/>
-        <ellipse cx="340" cy="190" rx="16" ry="11" transform="rotate(-27 340 190)"/>
-        <ellipse cx="340" cy="250" rx="16" ry="11" transform="rotate(-27 340 250)"/>
-      </g>
-      <g stroke="#8FA0B0" stroke-width="1.4" fill="#8FA0B0" font-family="JetBrains Mono, monospace" font-size="13">
-        <path d="M96 250V120M90 250h12M90 120h12"/>
-        <text x="40" y="190" stroke="none">130</text>
-        <path d="M126 280 266 350M124 274l4 12M264 344l4 12"/>
-        <text x="160" y="342" stroke="none">160</text>
-        <path d="M274 350 434 270M272 344l4 12M432 264l4 12"/>
-        <text x="370" y="330" stroke="none">180</text>
-      </g>
-      <g font-family="JetBrains Mono, monospace" font-size="12" fill="#F5B700"><text x="364" y="160">Ø12 ×3</text></g>
-    </svg>
-    <div class="alt"><span>AT-410 · Elektrik pano kasası</span><span>DKP 1,5 mm · Toz boya</span><span>Ölçek 1:2</span></div>
+    <p class="mono" data-en="About us">Hakkımızda</p>
+    <h2 data-en="A family workshop grown into a factory.">Küçük bir atölyeden fabrikaya.</h2>
+    <p data-en="Ateşkule started in 2008 as a 300 m² welding workshop. Today we work from our own 4,800 m² plant in the organized industrial zone with laser, press brake, welding and powder coating lines.">Ateşkule, 2008'de 300 m²'lik bir kaynak atölyesi olarak başladı. Bugün organize sanayideki 4.800 m²'lik kendi tesisimizde lazer, abkant, kaynak ve toz boya hatlarıyla çalışıyoruz.</p>
+    <p data-en="Most of our customers are machine builders who send us parts every month. We keep their drawings, fixtures and approved samples on file, so a repeat order starts the same day.">Müşterilerimizin çoğu her ay parça gönderen makine üreticileri. Çizimlerini, fikstürlerini ve onaylı numunelerini arşivde tutuyoruz; tekrar eden sipariş aynı gün üretime girer.</p>
+    <ul class="ilke">
+      <li><b data-en="One contact person">Tek muhatap</b><span data-en="Your project manager follows the order from quote to delivery.">Teklif aşamasından teslimata kadar aynı proje sorumlusu.</span></li>
+      <li><b data-en="Written lead time">Yazılı termin</b><span data-en="Delivery date is written on the quote and kept.">Teslim tarihi teklifte yazılı, takvime bağlı.</span></li>
+      <li><b data-en="Photo updates">Fotoğraflı bilgi</b><span data-en="We send photos of the first part and of packing.">İlk parça ve paketleme fotoğrafları size gelir.</span></li>
+      <li><b data-en="Drawing archive">Çizim arşivi</b><span data-en="Revisions and approved samples are stored.">Revizyonlar ve onaylı numuneler saklanır.</span></li>
+    </ul>
   </div>
 </div></section>
 
-<section class="bolum" id="hizmetler"><div class="kap">
-  <div class="bas"><div><p class="mono">Hizmetler</p><h2>Ham sacdan boyalı parçaya.</h2></div><p>Her adımı kendi atölyemizde yapıyoruz. Parçanız fabrikalar arasında dolaşmadan, tek muhatapla ilerler.</p></div>
-  <div class="hizmet">
-    <div><span class="mono">01</span><h3>Lazer kesim</h3><p>Fiber lazerle hassas ve çapaksız kesim. DXF ya da DWG çiziminizden doğrudan üretim.</p><p class="ozellik">±0,1 mm tolerans</p></div>
-    <div><span class="mono">02</span><h3>Abkant büküm</h3><p>CNC abkant presle tekrarlanabilir büküm. Seri üretimde her parça aynı ölçüde.</p><p class="ozellik">4 metreye kadar büküm boyu</p></div>
-    <div><span class="mono">03</span><h3>Kaynaklı imalat</h3><p>MIG, TIG ve punta kaynağı. Fikstürle seri üretim, şasi ve konstrüksiyon işleri.</p><p class="ozellik">Çelik · Paslanmaz · Alüminyum</p></div>
-    <div><span class="mono">04</span><h3>Toz boya</h3><p>Kumlama ve fosfat ön işlem sonrası elektrostatik toz boya. RAL kartelasından renk seçimi.</p><p class="ozellik">Fırın 6 × 2 × 2 m</p></div>
+<section class="bolum beyaz" id="hizmetler"><div class="kap">
+  <div class="bas"><div><p class="mono" data-en="Services">Hizmetler</p><h2 data-en="From raw sheet to a painted part.">Ham sacdan boyalı parçaya.</h2></div><p data-en="Every step is done in our own plant. Your part does not travel between subcontractors and you deal with a single team.">Her adımı kendi tesisimizde yapıyoruz. Parçanız fabrikalar arasında dolaşmaz, tek ekiple muhatap olursunuz.</p></div>
+  <div class="hizmetler">
+    <article class="hiz"><figure><img src="img/hero.jpg" alt="Fiber lazerle kesilen sactan sıçrayan kıvılcımlar" width="1400" height="933" loading="lazy"></figure><div class="ic"><span class="mono">01</span><h3 data-en="Fiber laser cutting">Fiber lazer kesim</h3><p data-en="Burr-free, precise cutting straight from your DXF or DWG file. Nesting optimised to reduce scrap.">DXF ya da DWG dosyanızdan doğrudan, çapaksız ve hassas kesim. Fire payını düşüren yerleşim planı.</p><ul><li data-en="Table 3000 × 1500 mm">Tabla 3000 × 1500 mm</li><li data-en="Mild steel up to 20 mm">DKP 20 mm'ye kadar</li><li data-en="±0.1 mm tolerance">±0,1 mm tolerans</li></ul></div></article>
+    <article class="hiz"><figure><img src="img/bukme.jpg" alt="Abkant preste eldivenli elle sac büküm" width="1400" height="933" loading="lazy"></figure><div class="ic"><span class="mono">02</span><h3 data-en="CNC press brake bending">CNC abkant büküm</h3><p data-en="Repeatable bends with back-gauge control. Every part in a series comes out the same.">Arka dayamalı CNC abkant presle tekrarlanabilir büküm. Seride her parça aynı ölçüde çıkar.</p><ul><li data-en="Up to 220 tons">220 tona kadar</li><li data-en="Bend length 4100 mm">4100 mm büküm boyu</li><li data-en="Special tooling in stock">Özel kalıplar stokta</li></ul></div></article>
+    <article class="hiz"><figure><img src="img/kaynak.jpg" alt="Maskeli kaynakçı, çelik konstrüksiyonda MIG kaynağı yapıyor" width="1400" height="933" loading="lazy"></figure><div class="ic"><span class="mono">03</span><h3 data-en="Welded fabrication">Kaynaklı imalat</h3><p data-en="MIG/MAG, TIG and spot welding. Fixture-based series production, chassis and frames.">MIG/MAG, TIG ve punta kaynağı. Fikstürle seri üretim, şasi ve konstrüksiyon işleri.</p><ul><li data-en="Robotic welding cell">Kaynak robotu hücresi</li><li data-en="Steel · Stainless · Aluminium">Çelik · Paslanmaz · Alüminyum</li><li data-en="Certified welders">Sertifikalı kaynakçılar</li></ul></div></article>
+    <article class="hiz"><figure><img src="img/boya.jpg" alt="Toz boya kabininde boyanan uzun metal parça" width="1400" height="933" loading="lazy"></figure><div class="ic"><span class="mono">04</span><h3 data-en="Powder coating">Toz boya</h3><p data-en="Sand blasting and phosphate pre-treatment, then electrostatic powder coating. Any RAL colour.">Kumlama ve fosfat ön işlem, ardından elektrostatik toz boya. RAL kartelasından istediğiniz renk.</p><ul><li data-en="Oven 7 × 2 × 2 m">Fırın 7 × 2 × 2 m</li><li data-en="60–80 µm film thickness">60–80 µm film kalınlığı</li><li data-en="Thickness report on request">İstenirse kalınlık raporu</li></ul></div></article>
+    <article class="hiz"><figure><img src="img/taslama.jpg" alt="Kaynak sonrası taşlama yapılan çelik parça ve kıvılcımlar" width="1400" height="933" loading="lazy"></figure><div class="ic"><span class="mono">05</span><h3 data-en="Grinding and finishing">Taşlama ve yüzey</h3><p data-en="Weld grinding, deburring, brushed and satin stainless finishes before coating or assembly.">Kaynak taşlama, çapak alma, paslanmazda fırçalı ve saten yüzey. Boya ya da montaj öncesi hazırlık.</p><ul><li data-en="Brushed stainless">Fırçalı paslanmaz</li><li data-en="Deburring machine">Çapak alma makinesi</li><li data-en="Edge rounding">Kenar yuvarlatma</li></ul></div></article>
+    <article class="hiz"><figure><img src="img/depo.jpg" alt="Üretim alanı ve sevkiyata hazırlanan malzemelerin üstten görünümü" width="1400" height="933" loading="lazy"></figure><div class="ic"><span class="mono">06</span><h3 data-en="Assembly and shipping">Montaj ve sevkiyat</h3><p data-en="Hardware insertion, sub-assembly and labelled, palletised packing. Delivered with our own trucks.">Somun-saplama çakma, alt montaj ve etiketli paletli paketleme. Kendi araçlarımızla teslim.</p><ul><li data-en="PEM hardware insertion">PEM somun çakma</li><li data-en="Barcode labels">Barkodlu etiket</li><li data-en="Own delivery trucks">Kendi sevkiyat aracımız</li></ul></div></article>
   </div>
 </div></section>
 
-<section class="bolum katalog" id="urunler"><div class="kap">
-  <div class="bas"><div><p class="mono">Ürün kataloğu</p><h2>Standart parçalar</h2></div><p>Ölçüleri sabit, stoktan ya da kısa sürede üretilen parçalar. İhtiyacınız olanı listeye ekleyin, teklif formuna kendiliğinden gelsin.</p></div>
+<section class="bolum koyu" id="makine"><div class="kap">
+  <div class="bas"><div><p class="mono" data-en="Machinery">Makine parkı</p><h2 data-en="What we can produce, in numbers.">Neyi üretebildiğimiz, rakamlarla.</h2></div><p data-en="Check whether your part fits our capacity before sending a drawing. Unsure? Send it anyway, we will tell you.">Çizim göndermeden önce parçanızın kapasitemize uyup uymadığına bakın. Emin değilseniz yine de gönderin, söyleriz.</p></div>
+  <div class="tablo-kap">
+    <table>
+      <thead><tr><th data-en="Machine">Makine</th><th data-en="Capacity">Kapasite</th><th data-en="Notes">Not</th><th style="text-align:right" data-en="Qty">Adet</th></tr></thead>
+      <tbody>
+        <tr><td data-en="Fiber laser 6 kW">Fiber lazer 6 kW</td><td data-en="3000 × 1500 mm · mild steel 20 mm · stainless 12 mm · aluminium 10 mm">3000 × 1500 mm · DKP 20 mm · paslanmaz 12 mm · alüminyum 10 mm</td><td data-en="Automatic loading">Otomatik yükleme</td><td class="adet">2</td></tr>
+        <tr><td data-en="CNC press brake 135 t">CNC abkant 135 ton</td><td data-en="Bend length 3100 mm">3100 mm büküm boyu</td><td data-en="6-axis back gauge">6 eksen arka dayama</td><td class="adet">2</td></tr>
+        <tr><td data-en="CNC press brake 220 t">CNC abkant 220 ton</td><td data-en="Bend length 4100 mm">4100 mm büküm boyu</td><td data-en="Long parts and thick plate">Uzun parça ve kalın sac</td><td class="adet">1</td></tr>
+        <tr><td data-en="Robotic welding cell">Kaynak robotu</td><td data-en="2 stations, positioner">2 istasyon, pozisyoner</td><td data-en="Series production">Seri üretim</td><td class="adet">1</td></tr>
+        <tr><td data-en="MIG/MAG and TIG welding">MIG/MAG ve TIG kaynak</td><td data-en="Steel, stainless, aluminium">Çelik, paslanmaz, alüminyum</td><td data-en="Certified welders">Sertifikalı kaynakçı</td><td class="adet">16</td></tr>
+        <tr><td data-en="Powder coating line">Toz boya hattı</td><td data-en="Oven 7 × 2 × 2 m · conveyor">Fırın 7 × 2 × 2 m · konveyörlü</td><td data-en="Phosphate pre-treatment">Fosfat ön işlem</td><td class="adet">1</td></tr>
+        <tr><td data-en="Sand blasting booth">Kumlama kabini</td><td>6 × 3 × 3 m</td><td>Sa 2½</td><td class="adet">1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="malzeme">
+    <div><small data-en="Materials">Malzeme</small><b data-en="Mild steel, galvanised, stainless, aluminium">DKP, galvaniz, paslanmaz, alüminyum</b></div>
+    <div><small data-en="Thickness">Kalınlık</small><b>0,8 – 20 mm</b></div>
+    <div><small data-en="Batch size">Parti</small><b data-en="1 prototype to 10,000 pcs">1 numuneden 10.000 adede</b></div>
+    <div><small data-en="Typical lead time">Ortalama termin</small><b data-en="7–15 working days">7–15 iş günü</b></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="sektorler"><div class="kap">
+  <div class="bas"><div><p class="mono" data-en="Industries">Sektörler</p><h2 data-en="Who we make parts for.">Kimler için üretiyoruz?</h2></div><p data-en="Same machines, different needs. Tolerances, finishes and packing are agreed separately for every industry.">Aynı tezgâhlar, farklı ihtiyaçlar. Tolerans, yüzey ve paketleme her sektör için ayrı konuşulur.</p></div>
+  <div class="sektor">
+    <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#9A7400" stroke-width="1.8"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span data-en="Machine builders">Makine imalatı</span></h3><p data-en="Guards, frames, covers and brackets for production machines.">Üretim makineleri için koruma kapakları, şaseler, braketler.</p></div>
+    <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#9A7400" stroke-width="1.8"><path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7"/></svg><span data-en="Construction and façade">Yapı ve cephe</span></h3><p data-en="Façade sub-structures, railings, stair stringers and metal cladding.">Cephe alt konstrüksiyonu, korkuluk, merdiven ve kaplama parçaları.</p></div>
+    <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#9A7400" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span data-en="Energy and panels">Enerji ve pano</span></h3><p data-en="Electrical cabinets, cable trays and solar mounting parts.">Elektrik pano kasaları, kablo kanalları, güneş paneli taşıyıcıları.</p></div>
+    <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#9A7400" stroke-width="1.8"><circle cx="7" cy="17" r="3"/><circle cx="18" cy="17" r="2"/><path d="M4 14V8h7l3 6h6M11 8V5"/></svg><span data-en="Agricultural machinery">Tarım makineleri</span></h3><p data-en="Hoppers, chassis parts and guards, painted to OEM colour.">Bunker, şasi parçaları ve muhafazalar, üretici rengine boyalı.</p></div>
+    <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#9A7400" stroke-width="1.8"><path d="M4 21V3M20 21V3M4 8h16M4 14h16"/></svg><span data-en="Storage and furniture">Depolama ve mobilya</span></h3><p data-en="Rack uprights, shelves, metal furniture components.">Raf ayakları, raf tablaları, metal mobilya bileşenleri.</p></div>
+    <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#9A7400" stroke-width="1.8"><rect x="2" y="9" width="20" height="8" rx="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M6 9l2-4h8l2 4"/></svg><span data-en="Automotive suppliers">Otomotiv yan sanayi</span></h3><p data-en="Brackets, reinforcements and trailer parts.">Bağlantı braketleri, takviye parçaları, römork aksamı.</p></div>
+  </div>
+</div></section>
+
+<section class="bolum beyaz" id="urunler"><div class="kap">
+  <div class="bas"><div><p class="mono" data-en="Product catalogue">Ürün kataloğu</p><h2 data-en="Standard parts">Standart parçalar</h2></div><p data-en="Parts with fixed dimensions, from stock or short lead time. Add what you need to the list and it will appear in the quote form.">Ölçüleri sabit, stoktan ya da kısa sürede üretilen parçalar. İhtiyacınız olanı listeye ekleyin, teklif formuna kendiliğinden gelsin.</p></div>
   <div class="filtre" role="group" aria-label="Kategori">
-    <button aria-pressed="true" data-k="hepsi">Hepsi</button>
-    <button aria-pressed="false" data-k="konsol">Konsol ve braket</button>
-    <button aria-pressed="false" data-k="kasa">Kasa ve pano</button>
-    <button aria-pressed="false" data-k="raf">Raf ve taşıyıcı</button>
+    <button aria-pressed="true" data-k="hepsi" data-en="All">Hepsi</button>
+    <button aria-pressed="false" data-k="konsol" data-en="Brackets">Konsol ve braket</button>
+    <button aria-pressed="false" data-k="kasa" data-en="Cabinets and covers">Kasa ve pano</button>
+    <button aria-pressed="false" data-k="raf" data-en="Racks and trays">Raf ve taşıyıcı</button>
   </div>
-  <div class="urunler" id="urunler-liste">
+  <div class="urunler">
     <article class="urun" data-k="konsol">
       <div class="gorsel"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M20 70V14h14v42h66v14z" fill="#D9D8D2" stroke="#0F1B26" stroke-width="2.5" stroke-linejoin="round"/><circle cx="27" cy="26" r="3.5" fill="#fff" stroke="#0F1B26" stroke-width="2"/><circle cx="85" cy="63" r="3.5" fill="#fff" stroke="#0F1B26" stroke-width="2"/></svg></div>
-      <div class="ic"><span class="kod">AT-214</span><h3>L bağlantı braketi</h3><dl><dt>Malzeme</dt><dd>DKP 4 mm</dd><dt>Yüzey</dt><dd>Toz boya, RAL 9005</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-214 L bağlantı braketi">Teklif listesine ekle</button></div>
+      <div class="ic"><span class="kod">AT-214</span><h3 data-en="L mounting bracket">L bağlantı braketi</h3><dl><dt data-en="Material">Malzeme</dt><dd data-en="Mild steel 4 mm">DKP 4 mm</dd><dt data-en="Finish">Yüzey</dt><dd data-en="Powder coat, RAL 9005">Toz boya, RAL 9005</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-214 L bağlantı braketi">Teklif listesine ekle</button></div>
     </article>
     <article class="urun" data-k="konsol">
       <div class="gorsel"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M18 12h16v56H18zM34 20l58 40H34z" fill="#D9D8D2" stroke="#0F1B26" stroke-width="2.5" stroke-linejoin="round"/><circle cx="26" cy="22" r="3" fill="#fff" stroke="#0F1B26" stroke-width="2"/><circle cx="26" cy="58" r="3" fill="#fff" stroke="#0F1B26" stroke-width="2"/></svg></div>
-      <div class="ic"><span class="kod">AT-230</span><h3>Takviyeli duvar konsolu</h3><dl><dt>Malzeme</dt><dd>DKP 5 mm</dd><dt>Yüzey</dt><dd>Sıcak daldırma galvaniz</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-230 Takviyeli duvar konsolu">Teklif listesine ekle</button></div>
+      <div class="ic"><span class="kod">AT-230</span><h3 data-en="Reinforced wall console">Takviyeli duvar konsolu</h3><dl><dt data-en="Material">Malzeme</dt><dd data-en="Mild steel 5 mm">DKP 5 mm</dd><dt data-en="Finish">Yüzey</dt><dd data-en="Hot-dip galvanised">Sıcak daldırma galvaniz</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-230 Takviyeli duvar konsolu">Teklif listesine ekle</button></div>
     </article>
     <article class="urun" data-k="kasa">
       <div class="gorsel"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="30" y="8" width="60" height="64" rx="3" fill="#D9D8D2" stroke="#0F1B26" stroke-width="2.5"/><rect x="38" y="16" width="44" height="48" rx="2" fill="none" stroke="#0F1B26" stroke-width="1.6"/><path d="M76 38v6" stroke="#0F1B26" stroke-width="3" stroke-linecap="round"/></svg></div>
-      <div class="ic"><span class="kod">AT-410</span><h3>Elektrik pano kasası</h3><dl><dt>Malzeme</dt><dd>DKP 1,5 mm</dd><dt>Yüzey</dt><dd>Toz boya, RAL 7035</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-410 Elektrik pano kasası">Teklif listesine ekle</button></div>
+      <div class="ic"><span class="kod">AT-410</span><h3 data-en="Electrical enclosure">Elektrik pano kasası</h3><dl><dt data-en="Material">Malzeme</dt><dd data-en="Mild steel 1.5 mm">DKP 1,5 mm</dd><dt data-en="Finish">Yüzey</dt><dd data-en="Powder coat, RAL 7035">Toz boya, RAL 7035</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-410 Elektrik pano kasası">Teklif listesine ekle</button></div>
     </article>
     <article class="urun" data-k="kasa">
       <div class="gorsel"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M20 30 60 14l40 16v34L60 74 20 64z" fill="#D9D8D2" stroke="#0F1B26" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 30l40 16 40-16M60 46v28" fill="none" stroke="#0F1B26" stroke-width="2"/></svg></div>
-      <div class="ic"><span class="kod">AT-425</span><h3>Makine koruma kapağı</h3><dl><dt>Malzeme</dt><dd>Paslanmaz 1,2 mm</dd><dt>Yüzey</dt><dd>Fırçalı</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-425 Makine koruma kapağı">Teklif listesine ekle</button></div>
+      <div class="ic"><span class="kod">AT-425</span><h3 data-en="Machine guard cover">Makine koruma kapağı</h3><dl><dt data-en="Material">Malzeme</dt><dd data-en="Stainless 1.2 mm">Paslanmaz 1,2 mm</dd><dt data-en="Finish">Yüzey</dt><dd data-en="Brushed">Fırçalı</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-425 Makine koruma kapağı">Teklif listesine ekle</button></div>
     </article>
     <article class="urun" data-k="raf">
       <div class="gorsel"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M22 8v66M98 8v66" stroke="#0F1B26" stroke-width="4" stroke-linecap="round"/><path d="M22 24h76M22 46h76M22 68h76" stroke="#0F1B26" stroke-width="7" stroke-linecap="square" opacity=".25"/><path d="M22 24h76M22 46h76M22 68h76" stroke="#0F1B26" stroke-width="2.5"/></svg></div>
-      <div class="ic"><span class="kod">AT-610</span><h3>Ağır yük raf ayağı</h3><dl><dt>Malzeme</dt><dd>Profil 2 mm</dd><dt>Yüzey</dt><dd>Toz boya, RAL 5010</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-610 Ağır yük raf ayağı">Teklif listesine ekle</button></div>
+      <div class="ic"><span class="kod">AT-610</span><h3 data-en="Heavy-duty rack upright">Ağır yük raf ayağı</h3><dl><dt data-en="Material">Malzeme</dt><dd data-en="Profile 2 mm">Profil 2 mm</dd><dt data-en="Finish">Yüzey</dt><dd data-en="Powder coat, RAL 5010">Toz boya, RAL 5010</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-610 Ağır yük raf ayağı">Teklif listesine ekle</button></div>
     </article>
     <article class="urun" data-k="raf">
       <div class="gorsel"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M12 40h96" stroke="#0F1B26" stroke-width="3"/><path d="M14 40v14h92V40" fill="#D9D8D2" stroke="#0F1B26" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 54v12M90 54v12" stroke="#0F1B26" stroke-width="2.5"/><circle cx="40" cy="47" r="2.5" fill="#0F1B26"/><circle cx="60" cy="47" r="2.5" fill="#0F1B26"/><circle cx="80" cy="47" r="2.5" fill="#0F1B26"/></svg></div>
-      <div class="ic"><span class="kod">AT-640</span><h3>Kablo taşıma kanalı</h3><dl><dt>Malzeme</dt><dd>Galvaniz 1 mm</dd><dt>Boy</dt><dd>3000 mm</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-640 Kablo taşıma kanalı">Teklif listesine ekle</button></div>
+      <div class="ic"><span class="kod">AT-640</span><h3 data-en="Cable tray">Kablo taşıma kanalı</h3><dl><dt data-en="Material">Malzeme</dt><dd data-en="Galvanised 1 mm">Galvaniz 1 mm</dd><dt data-en="Length">Boy</dt><dd>3000 mm</dd></dl><button class="btn btn-l" aria-pressed="false" data-ad="AT-640 Kablo taşıma kanalı">Teklif listesine ekle</button></div>
     </article>
   </div>
+  <p class="katalog-not" data-en="Need a part that is not in the catalogue? &lt;a href=&quot;#teklif&quot;&gt;Send us your drawing&lt;/a&gt;, most of our work is custom.">Katalogda olmayan bir parça mı? <a href="#teklif">Çiziminizi gönderin</a>, işlerimizin çoğu zaten özel üretim.</p>
 </div></section>
 
-<section class="bolum" id="surec"><div class="kap">
-  <div class="bas"><div><p class="mono">Süreç</p><h2>Siparişten sevkiyata dört adım.</h2></div><p>Hangi adımda olduğunuzu her zaman bilirsiniz. Üretim sırasında fotoğraflı durum bilgisi gönderiyoruz.</p></div>
-  <div class="surec">
-    <div><b>01</b><h3>Çizim</h3><p>DXF, DWG, STEP ya da ölçülü bir PDF gönderin. Çiziminiz yoksa numuneden ölçü alırız.</p></div>
-    <div><b>02</b><h3>Teklif</h3><p>Malzeme, adet ve yüzey netleşince fiyatı ve termin tarihini yazılı veririz.</p></div>
-    <div><b>03</b><h3>Üretim</h3><p>İlk parçayı ölçüp onayınıza sunar, sonra seriye geçeriz.</p></div>
-    <div><b>04</b><h3>Sevkiyat</h3><p>Paletli ve korumalı paketleme. Kendi aracımızla ya da anlaşmalı nakliyeyle teslim.</p></div>
+<section class="bolum" id="kalite"><div class="kap kalite">
+  <img src="img/kalite.jpg" alt="Baretli ve gözlüklü kalite sorumlusu parçayı ölçüyor" width="1400" height="933" loading="lazy">
+  <div>
+    <p class="mono" data-en="Quality">Kalite</p>
+    <h2 data-en="Measured before it leaves.">Çıkmadan önce ölçülür.</h2>
+    <p data-en="We work under an ISO 9001 quality management system. Every order goes through the same four checks.">ISO 9001 kalite yönetim sistemiyle çalışıyoruz. Her sipariş aynı dört kontrolden geçer.</p>
+    <ul class="kontrol">
+      <li><span>01</span><b data-en="Material certificate">Malzeme sertifikası</b><p data-en="Sheet comes with an EN 10204 3.1 certificate, kept on file per batch.">Sac, EN 10204 3.1 sertifikasıyla gelir; parti bazında arşivlenir.</p></li>
+      <li><span>02</span><b data-en="First article approval">İlk parça onayı</b><p data-en="The first part is measured and photographed; the series starts after your approval.">İlk parça ölçülür ve fotoğraflanır, seri sizin onayınızla başlar.</p></li>
+      <li><span>03</span><b data-en="In-process checks">Proses içi kontrol</b><p data-en="Random measurements at bending and welding, recorded on the job card.">Büküm ve kaynakta rastgele ölçüm, iş emri kartına kaydedilir.</p></li>
+      <li><span>04</span><b data-en="Final inspection report">Son kontrol raporu</b><p data-en="Dimensions and coating thickness are reported with the shipment on request.">İstenirse ölçü ve boya kalınlığı raporu sevkiyatla birlikte gelir.</p></li>
+    </ul>
   </div>
 </div></section>
 
-<section class="bolum teklif" id="teklif"><div class="kap">
-  <div class="bas"><div><p class="mono">Teklif</p><h2>Teklif isteyin</h2></div><p>Formu doldurun, çiziminizi ekleyin. Katalogdan seçtiğiniz parçalar aşağıda listelenir.</p></div>
-  <form id="teklif-form" novalidate>
-    <label>Firma<input name="firma" autocomplete="organization" required></label>
-    <label>Ad soyad<input name="ad" autocomplete="name" required></label>
-    <label>Telefon<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
-    <label>E-posta<input name="eposta" type="email" autocomplete="email"></label>
-    <label>Malzeme<select name="malzeme"><option>DKP sac</option><option>Paslanmaz</option><option>Alüminyum</option><option>Galvaniz</option><option>Emin değilim</option></select></label>
-    <label>Adet<input name="adet" type="number" min="1" inputmode="numeric" placeholder="Örn. 250"></label>
-    <div class="secili" id="secili">Katalogdan seçili parça yok.</div>
-    <label class="tam">Çizim dosyası<input name="dosya" type="file" accept=".dxf,.dwg,.step,.stp,.pdf"></label>
-    <label class="tam">Açıklama<textarea name="aciklama" rows="3" placeholder="Ölçü, tolerans, renk, termin…"></textarea></label>
-    <label class="onay tam"><input type="checkbox" name="onay" required>Bilgilerimin teklif hazırlamak için kullanılmasını kabul ediyorum.</label>
-    <p class="hata" id="hata" role="alert"></p>
-    <button class="btn btn-s tam" type="submit">Teklif iste</button>
-    <div class="sonuc" id="sonuc" hidden aria-live="polite"><b>Talebiniz alındı (örnek).</b> Bu bir örnek tasarım: gerçek sitede talep firmanın e-postasına ve WhatsApp hattına düşer. Burada hiçbir bilgi ya da dosya gönderilmedi.</div>
-  </form>
+<section class="bolum koyu" id="surec"><div class="kap">
+  <div class="bas"><div><p class="mono" data-en="Process">Süreç</p><h2 data-en="From order to shipment in four steps.">Siparişten sevkiyata dört adım.</h2></div><p data-en="You always know where your order is. We send photo updates during production.">Siparişinizin hangi adımda olduğunu her zaman bilirsiniz. Üretim sırasında fotoğraflı durum bilgisi gönderiyoruz.</p></div>
+  <div class="surec">
+    <div><b>01</b><h3 data-en="Drawing">Çizim</h3><p data-en="Send DXF, DWG, STEP or a dimensioned PDF. No drawing? We measure from a sample.">DXF, DWG, STEP ya da ölçülü bir PDF gönderin. Çiziminiz yoksa numuneden ölçü alırız.</p><small data-en="Day 0">Gün 0</small></div>
+    <div><b>02</b><h3 data-en="Quote">Teklif</h3><p data-en="Once material, quantity and finish are clear, we give a written price and delivery date.">Malzeme, adet ve yüzey netleşince fiyatı ve termin tarihini yazılı veririz.</p><small data-en="Within 24 hours">24 saat içinde</small></div>
+    <div><b>03</b><h3 data-en="Production">Üretim</h3><p data-en="We measure the first part, send it for your approval, then run the series.">İlk parçayı ölçüp onayınıza sunar, sonra seriye geçeriz.</p><small data-en="7–15 working days">7–15 iş günü</small></div>
+    <div><b>04</b><h3 data-en="Shipment">Sevkiyat</h3><p data-en="Palletised, protected packing. Our own truck or contracted carrier.">Paletli ve korumalı paketleme. Kendi aracımızla ya da anlaşmalı nakliyeyle teslim.</p><small data-en="Tracking number by SMS">SMS ile takip</small></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="galeri"><div class="kap">
+  <div class="bas"><div><p class="mono" data-en="From the plant">Tesisten</p><h2 data-en="Inside the workshop.">Atölyeden kareler.</h2></div><p data-en="Visits to the plant are welcome by appointment.">Tesisimizi görmek isterseniz randevuyla ziyaret edebilirsiniz.</p></div>
+  <div class="galeri">
+    <figure><img src="img/hero.jpg" alt="Lazer kesim tezgâhı çalışırken" width="1400" height="933" loading="lazy"><figcaption data-en="Fiber laser">Fiber lazer</figcaption></figure>
+    <figure><img src="img/abkant.jpg" alt="Abkant pres kalıpları yakından" width="1400" height="933" loading="lazy"><figcaption data-en="Press brake tooling">Abkant kalıpları</figcaption></figure>
+    <figure><img src="img/kaynak.jpg" alt="Kaynak hattı" width="1400" height="933" loading="lazy"><figcaption data-en="Welding line">Kaynak hattı</figcaption></figure>
+    <figure><img src="img/depo.jpg" alt="Üretim alanı ve stok" width="1400" height="933" loading="lazy"><figcaption data-en="Production floor">Üretim alanı</figcaption></figure>
+    <figure><img src="img/taslama.jpg" alt="Taşlama işlemi" width="1400" height="933" loading="lazy"><figcaption data-en="Grinding">Taşlama</figcaption></figure>
+    <figure><img src="img/boya.jpg" alt="Toz boya kabini" width="1400" height="933" loading="lazy"><figcaption data-en="Paint booth">Boya kabini</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="bolum koyu" id="teklif"><div class="kap">
+  <div class="bas"><div><p class="mono" data-en="Quote">Teklif</p><h2 data-en="Request a quote">Teklif isteyin</h2></div><p data-en="Fill in the form and attach your drawing. Parts you picked from the catalogue are listed below.">Formu doldurun, çiziminizi ekleyin. Katalogdan seçtiğiniz parçalar aşağıda listelenir.</p></div>
+  <div class="teklif-g">
+    <form id="teklif-form" novalidate>
+      <label><span data-en="Company">Firma</span><input name="firma" autocomplete="organization" required></label>
+      <label><span data-en="Full name">Ad soyad</span><input name="ad" autocomplete="name" required></label>
+      <label><span data-en="Phone">Telefon</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label><span data-en="E-mail">E-posta</span><input name="eposta" type="email" autocomplete="email"></label>
+      <label><span data-en="Material">Malzeme</span><select name="malzeme"><option data-en="Mild steel">DKP sac</option><option data-en="Stainless">Paslanmaz</option><option data-en="Aluminium">Alüminyum</option><option data-en="Galvanised">Galvaniz</option><option data-en="Not sure">Emin değilim</option></select></label>
+      <label><span data-en="Quantity">Adet</span><input name="adet" type="number" min="1" inputmode="numeric" placeholder="250"></label>
+      <div class="secili" id="secili"></div>
+      <label class="tam"><span data-en="Drawing file (DXF, DWG, STEP, PDF)">Çizim dosyası (DXF, DWG, STEP, PDF)</span><input name="dosya" type="file" accept=".dxf,.dwg,.step,.stp,.pdf"></label>
+      <label class="tam"><span data-en="Notes">Açıklama</span><textarea name="aciklama" rows="3"></textarea></label>
+      <label class="onay tam"><input type="checkbox" name="onay" required><span data-en="I agree that my details are used to prepare a quote.">Bilgilerimin teklif hazırlamak için kullanılmasını kabul ediyorum.</span></label>
+      <p class="hata" id="hata" role="alert"></p>
+      <button class="btn btn-s tam" type="submit" data-en="Request a quote">Teklif iste</button>
+      <div class="sonuc" id="sonuc" hidden aria-live="polite"><b data-en="Request received (sample).">Talebiniz alındı (örnek).</b> <span data-en="This is a sample design: on the real site the request goes to the company's e-mail and WhatsApp line. No data or file was sent here.">Bu bir örnek tasarım: gerçek sitede talep firmanın e-postasına ve WhatsApp hattına düşer. Burada hiçbir bilgi ya da dosya gönderilmedi.</span></div>
+    </form>
+    <div class="yan">
+      <div><h3 data-en="For a faster quote">Daha hızlı teklif için</h3><ul><li data-en="Drawing with dimensions and tolerances">Ölçü ve toleranslı çizim</li><li data-en="Material and thickness">Malzeme ve kalınlık</li><li data-en="Quantity and repeat frequency">Adet ve tekrar sıklığı</li><li data-en="Surface: paint, galvanised, raw">Yüzey: boya, galvaniz, ham</li><li data-en="Requested delivery date">İstenen teslim tarihi</li></ul></div>
+      <div><h3 data-en="Prefer WhatsApp?">WhatsApp'tan mı?</h3><ul><li data-en="Photo or PDF of the drawing is enough to start.">Çizimin fotoğrafı ya da PDF'i başlamak için yeterli.</li></ul><a class="btn btn-s" href="#iletisim" data-en="WhatsApp sales line">WhatsApp satış hattı</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="bolum" id="sss"><div class="kap">
+  <div class="bas"><div><p class="mono" data-en="FAQ">Sık sorulanlar</p><h2 data-en="Before you order">Sipariş öncesi merak edilenler</h2></div><p></p></div>
+  <div class="sss">
+    <details><summary data-en="Is there a minimum order quantity?">Minimum sipariş adedi var mı?</summary><p data-en="No. We also make single prototypes. Unit price drops as quantity grows because setup cost is shared.">Yok. Tek parça numune de üretiyoruz. Adet arttıkça kurulum maliyeti paylaşıldığı için birim fiyat düşer.</p></details>
+    <details><summary data-en="Which file formats do you accept?">Hangi çizim formatlarını kabul ediyorsunuz?</summary><p data-en="DXF and DWG for flat parts, STEP for bent parts and assemblies. A dimensioned PDF or a sample also works.">Düz parçalar için DXF ve DWG, bükümlü parça ve montajlar için STEP. Ölçülü bir PDF ya da numune de olur.</p></details>
+    <details><summary data-en="Can I supply my own material?">Malzemeyi ben verebilir miyim?</summary><p data-en="Yes. We process customer material too; we only ask for the certificate and correct thickness.">Evet. Müşteri malzemesiyle de çalışıyoruz; sertifikasını ve doğru kalınlıkta olmasını rica ediyoruz.</p></details>
+    <details><summary data-en="How long does production take?">Üretim ne kadar sürer?</summary><p data-en="Usually 7–15 working days depending on quantity and finish. Urgent jobs can be planned; ask us first.">Adet ve yüzeye göre genellikle 7–15 iş günü. Acil işler planlanabilir, önce sorun.</p></details>
+    <details><summary data-en="Do you deliver outside the city?">Şehir dışına teslim ediyor musunuz?</summary><p data-en="Yes. Nearby cities with our own truck, others with contracted carriers. Export shipments are palletised and documented.">Evet. Yakın illere kendi aracımızla, diğerlerine anlaşmalı nakliyeyle. İhracat sevkiyatlarında paletleme ve evrak hazırlanır.</p></details>
+    <details><summary data-en="Will my drawings stay confidential?">Çizimlerim gizli kalır mı?</summary><p data-en="Yes. Drawings are used only for your orders. We sign an NDA on request.">Evet. Çizimleriniz yalnızca sizin siparişleriniz için kullanılır. İsterseniz gizlilik sözleşmesi imzalarız.</p></details>
+  </div>
+</div></section>
+
+<section class="bolum beyaz" id="iletisim"><div class="kap">
+  <div class="bas"><div><p class="mono" data-en="Contact">İletişim</p><h2 data-en="Visit the plant or call us.">Tesise gelin ya da arayın.</h2></div><p data-en="Plant visits by appointment. Sales answers the same day on weekdays.">Tesis ziyaretleri randevuyla. Satış ekibi hafta içi aynı gün dönüş yapar.</p></div>
+  <div class="iletisim">
+    <div class="kanal">
+      <div><small data-en="Sales">Satış</small><b>0 (000) 000 00 00</b><span>satis@ateskulemetal.example</span></div>
+      <div><small data-en="Quotes">Teklif</small><b>0 (000) 000 00 01</b><span>teklif@ateskulemetal.example</span></div>
+      <div><small data-en="Accounting">Muhasebe</small><b>0 (000) 000 00 02</b><span>muhasebe@ateskulemetal.example</span></div>
+      <div><small>WhatsApp</small><b>0 (500) 000 00 00</b><span data-en="Photos and drawings">Fotoğraf ve çizim için</span></div>
+      <div class="gen"><small data-en="Working hours">Çalışma saatleri</small><b data-en="Weekdays 08:00 – 18:00">Hafta içi 08:00 – 18:00</b><span data-en="Saturday 08:00 – 13:00 · Sunday closed">Cumartesi 08:00 – 13:00 · Pazar kapalı</span></div>
+    </div>
+    <div class="harita">
+      <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="360" fill="#E6E4DC"/>
+        <g fill="#DAD7CC"><rect x="30" y="30" width="150" height="90" rx="4"/><rect x="210" y="30" width="170" height="90" rx="4"/><rect x="410" y="30" width="160" height="90" rx="4"/><rect x="30" y="150" width="150" height="80" rx="4"/><rect x="410" y="150" width="160" height="80" rx="4"/><rect x="30" y="260" width="150" height="80" rx="4"/><rect x="210" y="260" width="170" height="80" rx="4"/><rect x="410" y="260" width="160" height="80" rx="4"/></g>
+        <rect x="210" y="150" width="170" height="80" rx="4" fill="#0F1B26"/>
+        <g stroke="#fff" stroke-width="14"><path d="M0 135h600M0 245h600M195 0v360M395 0v360"/></g>
+        <path d="M0 135h600" stroke="#F5B700" stroke-width="4" stroke-dasharray="14 10"/>
+        <circle cx="295" cy="190" r="13" fill="#F5B700"/><circle cx="295" cy="190" r="5" fill="#0F1B26"/>
+      </svg>
+      <div class="adres"><span data-en="Sample OIZ, 3rd Street No: 12">Örnek OSB, 3. Cadde No: 12</span><a href="#iletisim" data-en="Get directions →">Yol tarifi al →</a></div>
+    </div>
+  </div>
 </div></section>
 </main>
 
 <footer><div class="kap">
-  <span><b>Ateşkule Metal</b> · Örnek OSB, 3. Cadde No: 12</span>
-  <span>Hafta içi 08:00 – 18:00 · Cumartesi 08:00 – 13:00</span>
-  <span>0 (000) 000 00 00 · teklif@ateskulemetal.example</span>
+  <div class="alt-g">
+    <div><b style="color:#fff;font-size:17px;letter-spacing:.1em">ATEŞKULE <span style="color:#F5B700">METAL</span></b><p style="margin-top:10px;max-width:34ch" data-en="Sheet metal processing, welded fabrication and powder coating since 2008.">2008'den beri sac işleme, kaynaklı imalat ve toz boya.</p></div>
+    <div><h4 data-en="Company">Kurumsal</h4><ul><li><a href="#hakkimizda" data-en="About">Hakkımızda</a></li><li><a href="#kalite" data-en="Quality">Kalite</a></li><li><a href="#galeri" data-en="Plant">Tesis</a></li><li><a href="#sss" data-en="FAQ">SSS</a></li></ul></div>
+    <div><h4 data-en="Services">Hizmetler</h4><ul><li data-en="Laser cutting">Lazer kesim</li><li data-en="Press brake">Abkant büküm</li><li data-en="Welding">Kaynaklı imalat</li><li data-en="Powder coating">Toz boya</li></ul></div>
+    <div><h4 data-en="Contact">İletişim</h4><ul><li data-en="Sample OIZ, 3rd Street No: 12">Örnek OSB, 3. Cadde No: 12</li><li>0 (000) 000 00 00</li><li>satis@ateskulemetal.example</li></ul></div>
+  </div>
+  <div class="dip"><span>© Ateşkule Metal</span><span data-en="Privacy notice · Cookie policy">KVKK aydınlatma metni · Çerez politikası</span></div>
 </div></footer>
+<a class="wa" href="#iletisim" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.96 1.35-.5.05-.98.23-3.3-.69-2.8-1.1-4.58-3.96-4.71-4.14-.14-.18-1.12-1.49-1.12-2.85 0-1.35.71-2.02.96-2.29.25-.27.55-.34.73-.34l.53.01c.17 0 .4-.06.62.47.24.56.8 1.94.87 2.08.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg></a>
 
 <script>
 (function () {
+  var dil = 'tr';
+  var M = {
+    tr: { ekle: 'Teklif listesine ekle', listede: 'Listede ✓', bos: 'Katalogdan seçili parça yok.', liste: 'Listedeki parçalar', eksik: 'Firma, ad soyad ve telefon gerekli.', onay: 'Devam etmek için onay kutusunu işaretleyin.', aciklama: 'Ölçü, tolerans, renk, termin…' },
+    en: { ekle: 'Add to quote list', listede: 'In list ✓', bos: 'No catalogue parts selected.', liste: 'Parts in your list', eksik: 'Company, name and phone are required.', onay: 'Please tick the consent box to continue.', aciklama: 'Dimensions, tolerance, colour, deadline…' }
+  };
+
+  // Mobil menü
+  var ac = document.querySelector('.ac'), menu = document.getElementById('menu');
+  ac.addEventListener('click', function () { var a = menu.classList.toggle('acik'); ac.setAttribute('aria-expanded', a); });
+  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') { menu.classList.remove('acik'); ac.setAttribute('aria-expanded', 'false'); } });
+
   // Kategori filtresi
   var fb = document.querySelectorAll('.filtre button'), urunler = document.querySelectorAll('.urun');
   fb.forEach(function (b) {
@@ -283,35 +555,52 @@ footer b{color:#fff}
 
   // Teklif listesi
   var secim = [], sayac = document.getElementById('sayac'), kutu = document.getElementById('secili');
+  var urunBtn = document.querySelectorAll('.urun .btn');
   function ciz() {
     sayac.textContent = secim.length;
     kutu.innerHTML = '';
-    if (!secim.length) { kutu.textContent = 'Katalogdan seçili parça yok.'; return; }
-    kutu.textContent = 'Listedeki parçalar (' + secim.length + ')';
+    if (!secim.length) { kutu.textContent = M[dil].bos; return; }
+    kutu.textContent = M[dil].liste + ' (' + secim.length + ')';
     var ul = document.createElement('ul');
     secim.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
     kutu.appendChild(ul);
   }
-  document.querySelectorAll('.urun .btn').forEach(function (b) {
+  function btnYaz() { urunBtn.forEach(function (b) { b.textContent = b.getAttribute('aria-pressed') === 'true' ? M[dil].listede : M[dil].ekle; }); }
+  urunBtn.forEach(function (b) {
     b.addEventListener('click', function () {
       var ad = b.dataset.ad, i = secim.indexOf(ad);
-      if (i < 0) { secim.push(ad); b.setAttribute('aria-pressed', 'true'); b.textContent = 'Listede ✓'; }
-      else { secim.splice(i, 1); b.setAttribute('aria-pressed', 'false'); b.textContent = 'Teklif listesine ekle'; }
-      ciz();
+      if (i < 0) { secim.push(ad); b.setAttribute('aria-pressed', 'true'); }
+      else { secim.splice(i, 1); b.setAttribute('aria-pressed', 'false'); }
+      btnYaz(); ciz();
     });
   });
+
+  // Dil: TR / EN (metinler data-en özniteliğinde)
+  var cevrilen = document.querySelectorAll('[data-en]');
+  cevrilen.forEach(function (el) { el.dataset.tr = el.innerHTML; });
+  function dilSec(d) {
+    dil = d; document.documentElement.lang = d;
+    cevrilen.forEach(function (el) { el.innerHTML = d === 'en' ? el.dataset.en : el.dataset.tr; });
+    document.querySelectorAll('[data-dil]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.dil === d); });
+    document.querySelector('textarea[name=aciklama]').placeholder = M[d].aciklama;
+    btnYaz(); ciz();
+    if (hata.textContent) hata.textContent = '';
+  }
+  document.querySelectorAll('[data-dil]').forEach(function (b) { b.addEventListener('click', function () { dilSec(b.dataset.dil); }); });
 
   // Form: hiçbir yere gönderilmez
   var form = document.getElementById('teklif-form'), hata = document.getElementById('hata');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var eksik = ['firma', 'ad', 'tel'].filter(function (n) { return !form[n].value.trim(); });
-    if (eksik.length) { hata.textContent = 'Firma, ad soyad ve telefon gerekli.'; form[eksik[0]].focus(); return; }
-    if (!form.onay.checked) { hata.textContent = 'Devam etmek için onay kutusunu işaretleyin.'; form.onay.focus(); return; }
+    if (eksik.length) { hata.textContent = M[dil].eksik; form[eksik[0]].focus(); return; }
+    if (!form.onay.checked) { hata.textContent = M[dil].onay; form.onay.focus(); return; }
     hata.textContent = '';
     document.getElementById('sonuc').hidden = false;
     form.querySelector('button[type=submit]').disabled = true;
   });
+
+  dilSec('tr');
 })();
 </script>
 <script src="../ortak/serit.js"></script>
