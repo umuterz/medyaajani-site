@@ -29,16 +29,16 @@
 
   // Kamera ekranı: timecode + 3 sahne (4 sn)
   const ek = document.querySelector('.ekran');
-  if (ek) {
+  if (ek && ek.querySelector('.sahne')) {
     const sh = [...ek.querySelectorAll('.sahne')], tc = ek.querySelector('#tc'), il = ek.querySelector('#il'), sad = ek.querySelector('#sad');
     const adlar = ['01 / Reels', '02 / Reklam', '03 / Kokpit'], SURE = 4000;
     const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const p = n => String(n).padStart(2, '0'); const bas = performance.now(); let i = 0;
     const kare = t => {
-      const g = Math.max(0, t - bas), s = Math.floor(g / 1000), fr = Math.floor((g % 1000) / 40);
+      const g = Math.max(0, (Number.isFinite(t) ? t : performance.now()) - bas), s = Math.floor(g / 1000), fr = Math.floor((g % 1000) / 40);
       tc.textContent = `00:${p(Math.floor(s / 60))}:${p(s % 60)}:${p(fr)}`;
       const yeni = Math.floor(g / SURE) % sh.length;
-      if (yeni !== i) { sh[i].classList.remove('aktif'); i = yeni; sh[i].classList.add('aktif'); sad.textContent = adlar[i]; ek.dataset.s = i; }
+      if (yeni !== i && sh[yeni]) { sh[i].classList.remove('aktif'); i = yeni; sh[i].classList.add('aktif'); sad.textContent = adlar[i]; ek.dataset.s = i; }
       il.style.width = ((g % SURE) / SURE * 100) + '%';
       if (!az) requestAnimationFrame(kare);
     };

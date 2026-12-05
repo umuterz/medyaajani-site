@@ -2,6 +2,8 @@
 // Sayfa medyaajani.com/ornekler.html içindeki önizleme penceresinde açıldıysa şerit gösterilmez (orada zaten yazıyor).
 (function () {
   var ad = (document.querySelector('meta[name="ornek-ad"]') || {}).content || 'Örnek tasarım';
+  // Ziyaretçi sayacı (medyaajani.com/js/sayac.js; token yoksa boş). Kapak görseli çekilirken yüklenmez.
+  if (!/[?&]kapak\b/.test(location.search)) { var sy = document.createElement('script'); sy.defer = true; sy.src = '../../js/sayac.js'; document.head.appendChild(sy); }
   if (window.self !== window.top || /[?&]kapak\b/.test(location.search)) { document.documentElement.classList.add('gomulu'); return; }
   var metin = 'Merhaba, sitenizdeki "' + ad + '" örneği gibi bir site istiyorum.';
   var wa = 'https://wa.me/905316707724?text=' + encodeURIComponent(metin);
