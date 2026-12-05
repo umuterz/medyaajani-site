@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuytu Kahve &amp; Mutfak · Örnek kafe sitesi</title>
+<meta name="description" content="Medya Ajanı örnek tasarımı: kafe ve restoran sitesi. Menü, açık saatler ve WhatsApp rezervasyonu.">
+<meta name="robots" content="noindex">
+<meta name="ornek-ad" content="Kafe / restoran">
+<meta name="theme-color" content="#2B1D14">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<style>
+:root{--krem:#F4ECDF;--kum:#E9DCC7;--kahve:#2B1D14;--kahve2:#4A3426;--kiremit:#C2562F;--zeytin:#6B7346;--gri:#7B6A5C;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--krem);color:var(--kahve);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block}
+.kap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.05}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:999px;font:600 15.5px/1 var(--sans);text-decoration:none;border:1.5px solid var(--kahve);transition:background .2s,color .2s}
+.btn-d{background:var(--kahve);color:var(--krem)}
+.btn-d:hover{background:var(--kahve2)}
+.btn-c:hover{background:var(--kahve);color:var(--krem)}
+
+/* Üst */
+.ust{position:sticky;top:0;z-index:20;background:rgba(244,236,223,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--kum)}
+.ust .kap{display:flex;align-items:center;gap:24px;height:70px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo b{font:italic 600 30px/1 var(--serif);letter-spacing:-.02em}
+.logo small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gri)}
+.ust nav{display:flex;gap:4px;margin-left:auto}
+.ust nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:999px}
+.ust nav a:hover{background:var(--kum)}
+.ust .btn{padding:11px 18px;font-size:14.5px}
+
+/* Hero */
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,90px)}
+.hero .kap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.durum{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--kum);padding:7px 14px;border-radius:999px}
+.durum i{width:9px;height:9px;border-radius:50%;background:var(--zeytin);box-shadow:0 0 0 4px rgba(107,115,70,.18)}
+.durum.kapali i{background:var(--kiremit);box-shadow:0 0 0 4px rgba(194,86,47,.18)}
+.hero h1{font-size:clamp(46px,6.4vw,86px);margin-top:22px}
+.hero h1 em{color:var(--kiremit)}
+.hero p{font-size:clamp(18px,1.5vw,20px);color:var(--kahve2);max-width:40ch;margin-top:22px}
+.bt{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.cizim{position:relative;aspect-ratio:1;max-width:460px;margin-left:auto;width:100%}
+.cizim svg{width:100%;height:auto}
+.etiket{position:absolute;left:-6%;bottom:10%;background:#fff;border:1px solid var(--kum);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -22px rgba(43,29,20,.45);transform:rotate(-3deg)}
+.etiket small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gri)}
+.etiket b{font:600 18px/1.25 var(--serif)}
+
+/* Bölümler */
+.bolum{padding:clamp(64px,8vw,110px) 0}
+.koyu{background:var(--kahve);color:var(--krem)}
+.bas{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.bas h2{font-size:clamp(38px,4.6vw,60px)}
+.bas p{color:var(--gri);max-width:44ch}
+.koyu .bas p{color:#CDBBA6}
+
+/* Menü */
+.sekmeler{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.sekmeler button{font:600 15px var(--sans);padding:10px 18px;border-radius:999px;border:1.5px solid var(--kum);background:transparent;color:var(--kahve);cursor:pointer}
+.sekmeler button[aria-selected=true]{background:var(--kahve);border-color:var(--kahve);color:var(--krem)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 56px}
+.menu[hidden]{display:none}
+.urun{padding:18px 0;border-bottom:1px dashed #D5C4AB}
+.urun .ust-s{display:flex;align-items:baseline;gap:12px}
+.urun b{font:600 21px/1.2 var(--serif)}
+.urun .cizgi{flex:1;border-bottom:1.5px dotted #BFA98C;transform:translateY(-5px)}
+.urun .fiyat{font-weight:600;white-space:nowrap}
+.urun p{color:var(--gri);font-size:15px;margin-top:4px}
+.urun .im{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--zeytin);margin-left:6px}
+.not{font-size:13.5px;color:var(--gri);margin-top:22px}
+
+/* Gün */
+.gun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.saat{border-top:2px solid var(--kiremit);padding-top:18px}
+.saat span{font:600 14px var(--sans);color:#E9A27F;letter-spacing:.06em}
+.saat h3{font-size:28px;margin:8px 0 8px}
+.saat p{color:#CDBBA6;font-size:15.5px}
+
+/* Saatler ve konum */
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.saatler{list-style:none;border-top:1px solid var(--kum)}
+.saatler li{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid var(--kum)}
+.saatler li.bugun{background:#fff;font-weight:600;border-radius:10px;padding-inline:14px}
+.saatler li.bugun span:first-child::after{content:"bugün";margin-left:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--kiremit)}
+.harita{background:var(--kum);border-radius:24px;overflow:hidden;border:1px solid #DCCBB0}
+.harita svg{width:100%;height:auto}
+.adres{padding:18px 22px;background:#fff}
+.adres b{font:600 20px var(--serif)}
+.adres p{color:var(--gri);font-size:15px}
+
+/* Rezervasyon */
+.rez{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+form{background:#fff;border:1px solid var(--kum);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:400 16px var(--sans);padding:12px 14px;border-radius:12px;border:1.5px solid #DCCBB0;background:var(--krem);color:var(--kahve);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--kiremit);outline-offset:1px}
+.tam{grid-column:1/-1}
+form .btn{justify-content:center;cursor:pointer}
+.sonuc{grid-column:1/-1;background:var(--krem);border:1px dashed #C8B293;border-radius:14px;padding:16px;font-size:15px}
+.sonuc[hidden]{display:none}
+.sonuc pre{white-space:pre-wrap;font:500 14px/1.55 ui-monospace,Menlo,monospace;margin:10px 0;color:var(--kahve2)}
+.sonuc small{color:var(--gri)}
+
+/* Alt */
+footer{border-top:1px solid var(--kum);padding:40px 0 48px;color:var(--gri);font-size:14.5px}
+footer .kap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo b{font-size:24px;color:var(--kahve)}
+
+@media (max-width:900px){
+  .ust nav{display:none}
+  .ust .btn{margin-left:auto}
+  .hero .kap,.iki,.rez{grid-template-columns:1fr}
+  .cizim{max-width:360px;margin:0 auto}
+  .menu{grid-template-columns:1fr}
+  .gun{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+}
+@media (max-width:520px){
+  .logo small{display:none}
+  form{grid-template-columns:1fr}
+  .etiket{left:0}
+  .gun{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.buhar{animation:none!important}}
+.buhar{animation:yuksel 4s ease-in-out infinite;transform-origin:center bottom}
+.buhar:nth-of-type(2){animation-delay:1.2s}
+.buhar:nth-of-type(3){animation-delay:2.4s}
+@keyframes yuksel{0%{opacity:0;transform:translateY(10px)}35%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <div class="kap">
+    <a class="logo" href="#"><b>kuytu</b><small>kahve &amp; mutfak</small></a>
+    <nav aria-label="Menü"><a href="#menu">Menü</a><a href="#gun">Gün boyu</a><a href="#saatler">Saatler</a><a href="#rezervasyon">Rezervasyon</a></nav>
+    <a class="btn btn-d" href="#rezervasyon">Masa ayırt</a>
+  </div>
+</header>
+
+<main>
+<section class="hero"><div class="kap">
+  <div>
+    <span class="durum" id="durum"><i></i><span>Açık saatler yükleniyor</span></span>
+    <h1>Sabahın ilk kahvesi, <em>akşamın uzun sofrası.</em></h1>
+    <p>Mahallenin köşesinde küçük bir mutfak. Kahvemiz her gün taze kavruluyor, kahvaltımızı ağır ağır hazırlıyoruz.</p>
+    <div class="bt"><a class="btn btn-d" href="#menu">Menüye bak</a><a class="btn btn-c" href="#rezervasyon">Masa ayırt</a></div>
+  </div>
+  <div class="cizim">
+    <svg viewBox="0 0 400 400" role="img" aria-label="Buharı tüten bir fincan kahve çizimi">
+      <circle cx="200" cy="200" r="180" fill="#E9DCC7"/>
+      <circle cx="200" cy="200" r="132" fill="#C2562F" opacity=".9"/>
+      <g fill="none" stroke="#2B1D14" stroke-width="7" stroke-linecap="round">
+        <path class="buhar" d="M168 118c-14-16 12-26-2-44"/>
+        <path class="buhar" d="M200 112c-14-16 12-26-2-44"/>
+        <path class="buhar" d="M232 118c-14-16 12-26-2-44"/>
+      </g>
+      <ellipse cx="200" cy="296" rx="118" ry="20" fill="#2B1D14" opacity=".2"/>
+      <ellipse cx="200" cy="286" rx="112" ry="22" fill="#F4ECDF" stroke="#2B1D14" stroke-width="6"/>
+      <path d="M126 160h148l-14 104a26 26 0 0 1-26 22h-68a26 26 0 0 1-26-22z" fill="#F4ECDF" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M272 182c34-6 46 34 10 50l-16 6" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="200" cy="162" rx="74" ry="10" fill="#4A3426"/>
+      <path d="M150 206h100" stroke="#6B7346" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <div class="etiket"><small>Bugünün çekirdeği</small><b>Etiyopya, Yirgacheffe</b></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="menu" style="padding-top:0"><div class="kap">
+  <div class="bas"><h2>Menü</h2><p>Mevsime göre değişen kısa bir menü. Ne bulursak onu, en iyi hâliyle.</p></div>
+  <div class="sekmeler" role="tablist" aria-label="Menü bölümleri">
+    <button role="tab" aria-selected="true" aria-controls="m-kahve" id="t-kahve">Kahve</button>
+    <button role="tab" aria-selected="false" aria-controls="m-kahvalti" id="t-kahvalti">Kahvaltı</button>
+    <button role="tab" aria-selected="false" aria-controls="m-mutfak" id="t-mutfak">Mutfak</button>
+    <button role="tab" aria-selected="false" aria-controls="m-tatli" id="t-tatli">Tatlı</button>
+  </div>
+  <div class="menu" role="tabpanel" id="m-kahve" aria-labelledby="t-kahve">
+    <div class="urun"><div class="ust-s"><b>Filtre kahve</b><span class="cizgi"></span><span class="fiyat">₺95</span></div><p>Günün çekirdeği, V60 ile demlenir.</p></div>
+    <div class="urun"><div class="ust-s"><b>Flat white</b><span class="cizgi"></span><span class="fiyat">₺120</span></div><p>Çift shot espresso, ince köpüklü süt.</p></div>
+    <div class="urun"><div class="ust-s"><b>Türk kahvesi</b><span class="cizgi"></span><span class="fiyat">₺85</span></div><p>Közde pişer, yanında lokum.</p></div>
+    <div class="urun"><div class="ust-s"><b>Soğuk demleme</b><span class="cizgi"></span><span class="fiyat">₺125</span></div><p>18 saat demlenir, buzla gelir.</p></div>
+    <div class="urun"><div class="ust-s"><b>Kakaolu yulaf latte</b><span class="im">vegan</span><span class="cizgi"></span><span class="fiyat">₺130</span></div><p>Yulaf sütü, ham kakao, espresso.</p></div>
+    <div class="urun"><div class="ust-s"><b>Demlik çay</b><span class="cizgi"></span><span class="fiyat">₺70</span></div><p>İki kişilik, ince belli bardakla.</p></div>
+  </div>
+  <div class="menu" role="tabpanel" id="m-kahvalti" aria-labelledby="t-kahvalti" hidden>
+    <div class="urun"><div class="ust-s"><b>Serpme kahvaltı</b><span class="cizgi"></span><span class="fiyat">₺720</span></div><p>İki kişilik. Peynirler, reçeller, sıcaklar, sınırsız çay.</p></div>
+    <div class="urun"><div class="ust-s"><b>Menemen</b><span class="cizgi"></span><span class="fiyat">₺210</span></div><p>Bakır sahanda, köy ekmeğiyle.</p></div>
+    <div class="urun"><div class="ust-s"><b>Avokadolu ekşi maya</b><span class="im">vegan</span><span class="cizgi"></span><span class="fiyat">₺260</span></div><p>Ezilmiş avokado, turşu soğan, kavrulmuş çekirdek.</p></div>
+    <div class="urun"><div class="ust-s"><b>Çılbır</b><span class="cizgi"></span><span class="fiyat">₺230</span></div><p>Sarımsaklı yoğurt, kızdırılmış tereyağı.</p></div>
+  </div>
+  <div class="menu" role="tabpanel" id="m-mutfak" aria-labelledby="t-mutfak" hidden>
+    <div class="urun"><div class="ust-s"><b>Fırın karnıyarık</b><span class="cizgi"></span><span class="fiyat">₺340</span></div><p>Pilav ve cacıkla.</p></div>
+    <div class="urun"><div class="ust-s"><b>Mevsim salatası</b><span class="im">vegan</span><span class="cizgi"></span><span class="fiyat">₺240</span></div><p>Pazardan ne geldiyse, nar ekşili sos.</p></div>
+    <div class="urun"><div class="ust-s"><b>Köri soslu tavuk</b><span class="cizgi"></span><span class="fiyat">₺360</span></div><p>Hindistan cevizi sütü, yasemin pirinci.</p></div>
+    <div class="urun"><div class="ust-s"><b>Günün çorbası</b><span class="cizgi"></span><span class="fiyat">₺150</span></div><p>Ekşi maya ekmekle.</p></div>
+  </div>
+  <div class="menu" role="tabpanel" id="m-tatli" aria-labelledby="t-tatli" hidden>
+    <div class="urun"><div class="ust-s"><b>Fırın sütlaç</b><span class="cizgi"></span><span class="fiyat">₺140</span></div><p>Toprak kapta, tarçınla.</p></div>
+    <div class="urun"><div class="ust-s"><b>San Sebastian</b><span class="cizgi"></span><span class="fiyat">₺190</span></div><p>Yanık yüzlü cheesecake, dilim.</p></div>
+    <div class="urun"><div class="ust-s"><b>Hurmalı top</b><span class="im">vegan</span><span class="cizgi"></span><span class="fiyat">₺90</span></div><p>Şekersiz, fındık ve kakao.</p></div>
+  </div>
+  <p class="not">Fiyatlara KDV dahildir. Alerjen bilgisi için ekibimize sorabilirsiniz.</p>
+</div></section>
+
+<section class="bolum koyu" id="gun"><div class="kap">
+  <div class="bas"><h2>Bir gün burada</h2><p>Sabah sessiz bir köşe, öğlen hızlı bir tabak, akşam uzun bir sofra.</p></div>
+  <div class="gun">
+    <div class="saat"><span>08:00</span><h3>Kahvaltı</h3><p>İlk demlik çay ve sıcak ekmek. Hafta sonu serpme kahvaltı.</p></div>
+    <div class="saat"><span>12:00</span><h3>Öğle</h3><p>Günün yemeği ve salata. Çalışanlara hızlı servis.</p></div>
+    <div class="saat"><span>16:00</span><h3>Kahve molası</h3><p>Taze kavrum, ev yapımı tatlılar, pencere kenarı.</p></div>
+    <div class="saat"><span>19:00</span><h3>Akşam</h3><p>Paylaşmalık tabaklar ve uzun sohbetler.</p></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="saatler"><div class="kap iki">
+  <div>
+    <div class="bas"><h2>Saatler</h2></div>
+    <ul class="saatler" id="saat-liste">
+      <li data-g="1"><span>Pazartesi</span><span>08:00 – 23:00</span></li>
+      <li data-g="2"><span>Salı</span><span>08:00 – 23:00</span></li>
+      <li data-g="3"><span>Çarşamba</span><span>08:00 – 23:00</span></li>
+      <li data-g="4"><span>Perşembe</span><span>08:00 – 23:00</span></li>
+      <li data-g="5"><span>Cuma</span><span>08:00 – 00:00</span></li>
+      <li data-g="6"><span>Cumartesi</span><span>09:00 – 00:00</span></li>
+      <li data-g="0"><span>Pazar</span><span>09:00 – 22:00</span></li>
+    </ul>
+  </div>
+  <div class="harita">
+    <svg viewBox="0 0 560 300" role="img" aria-label="Kafenin konumunu gösteren sade harita çizimi">
+      <rect width="560" height="300" fill="#E9DCC7"/>
+      <g stroke="#F4ECDF" stroke-width="18" stroke-linecap="round"><path d="M-10 90h580M-10 210h580M140 -10v320M380 -10v320"/></g>
+      <g stroke="#F4ECDF" stroke-width="8" stroke-linecap="round" opacity=".8"><path d="M260 -10v320M-10 150h580"/></g>
+      <path d="M430 230c40 10 80 0 140 30v50H400z" fill="#C9D0A8"/>
+      <circle cx="260" cy="150" r="30" fill="#C2562F" opacity=".22"/>
+      <path d="M260 104a26 26 0 0 0-26 26c0 20 26 44 26 44s26-24 26-44a26 26 0 0 0-26-26z" fill="#C2562F"/>
+      <circle cx="260" cy="130" r="9" fill="#F4ECDF"/>
+    </svg>
+    <div class="adres"><b>Kuytu Kahve &amp; Mutfak</b><p>Örnek Mah. Kahve Sok. No: 7 · Şehir</p></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="rezervasyon" style="padding-top:0"><div class="kap rez">
+  <div class="bas" style="display:block">
+    <h2>Masa ayırt</h2>
+    <p style="margin-top:16px">Formu doldur, mesajın hazır olsun. Tek dokunuşla WhatsApp'tan gönder, kısa sürede onaylayalım.</p>
+  </div>
+  <form id="rez-form" novalidate>
+    <label>Ad soyad<input name="ad" autocomplete="name" required></label>
+    <label>Kaç kişi<select name="kisi"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+    <label>Tarih<input type="date" name="tarih" required></label>
+    <label>Saat<select name="saat"><option>09:00</option><option>12:30</option><option>16:00</option><option selected>19:30</option><option>21:00</option></select></label>
+    <label class="tam">Not (isteğe bağlı)<textarea name="not" rows="2" placeholder="Pencere kenarı, doğum günü…"></textarea></label>
+    <button class="btn btn-d tam" type="submit">WhatsApp mesajını hazırla</button>
+    <div class="sonuc" id="sonuc" hidden aria-live="polite">
+      <b>Hazırlanan mesaj</b>
+      <pre id="mesaj"></pre>
+      <small>Bu bir örnek tasarım: gerçek sitede bu mesaj işletmenin WhatsApp hattına gider. Burada hiçbir bilgi gönderilmedi.</small>
+    </div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="kap">
+  <span class="logo"><b>kuytu</b></span>
+  <span>Örnek Mah. Kahve Sok. No: 7 · Her gün açık</span>
+  <span>Instagram: @kuytu.ornek</span>
+</div></footer>
+
+<script>
+(function () {
+  // Menü sekmeleri
+  var sekmeler = document.querySelectorAll('[role=tab]');
+  sekmeler.forEach(function (s) {
+    s.addEventListener('click', function () {
+      sekmeler.forEach(function (x) {
+        var sec = x === s;
+        x.setAttribute('aria-selected', sec);
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !sec;
+      });
+    });
+  });
+
+  // Şu an açık mı? (saat listesinden okunur)
+  var simdi = new Date(), g = simdi.getDay();
+  var satirlar = document.querySelectorAll('#saat-liste li');
+  var dk = function (t) { var p = t.split(':'); var d = +p[0] * 60 + +p[1]; return d === 0 ? 1440 : d; };
+  var bugun;
+  satirlar.forEach(function (li) { if (+li.dataset.g === g) { li.classList.add('bugun'); bugun = li; } });
+  var aralik = bugun.lastElementChild.textContent.split('–').map(function (s) { return dk(s.trim()); });
+  var su = simdi.getHours() * 60 + simdi.getMinutes();
+  var durum = document.getElementById('durum');
+  if (su >= aralik[0] && su < aralik[1]) {
+    durum.lastElementChild.textContent = 'Şu an açık · Kapanış ' + bugun.lastElementChild.textContent.split('–')[1].trim();
+  } else {
+    durum.classList.add('kapali');
+    durum.lastElementChild.textContent = 'Şu an kapalı · Açılış ' + bugun.lastElementChild.textContent.split('–')[0].trim();
+  }
+
+  // Rezervasyon: mesajı hazırla, hiçbir yere gönderme
+  var form = document.getElementById('rez-form');
+  form.tarih.min = simdi.toISOString().slice(0, 10);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.ad.value.trim() || !form.tarih.value) { (form.ad.value.trim() ? form.tarih : form.ad).focus(); return; }
+    var t = new Date(form.tarih.value + 'T00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+    var m = 'Merhaba, ' + t + ' saat ' + form.saat.value + ' için ' + form.kisi.value + ' kişilik masa ayırtmak istiyorum.\nAd: ' + form.ad.value.trim();
+    if (form.not.value.trim()) m += '\nNot: ' + form.not.value.trim();
+    document.getElementById('mesaj').textContent = m;
+    document.getElementById('sonuc').hidden = false;
+  });
+})();
+</script>
+<script src="../ortak/serit.js"></script>
+</body>
+</html>

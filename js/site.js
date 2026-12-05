@@ -61,4 +61,33 @@
       fr.src = 'kokpit-demo/?' + Date.now();
     });
   }
+
+  // Örnekler: geniş ekranda önizleme penceresi (masaüstü/telefon), telefonda doğrudan demo sayfası
+  const gos = document.querySelector('.gosterici'), veri = document.getElementById('ornek-veri');
+  if (gos && veri && gos.showModal) {
+    const O = JSON.parse(veri.textContent), genis = matchMedia('(min-width: 761px)');
+    const fr = gos.querySelector('iframe'), boy = [...gos.querySelectorAll('[data-boy]')];
+    const temizHash = () => history.replaceState(null, '', location.pathname + location.search);
+    const boyut = b => { gos.classList.toggle('tel', b === 'tel'); boy.forEach(x => x.setAttribute('aria-pressed', x.dataset.boy === b)); };
+    const ac = slug => {
+      const o = O[slug]; if (!o) return false;
+      gos.querySelector('.g-ad').textContent = o.ad;
+      gos.querySelector('.g-yeni').href = o.yol;
+      const iste = gos.querySelector('.g-iste'); iste.href = o.wa; iste.textContent = o.iste;
+      boyut('masa'); fr.src = o.yol;
+      document.documentElement.classList.add('g-acik');
+      gos.showModal();
+      history.replaceState(null, '', '#' + slug);
+      return true;
+    };
+    document.querySelectorAll('[data-ornek]').forEach(a => a.addEventListener('click', e => {
+      if (genis.matches && ac(a.dataset.ornek)) e.preventDefault();
+    }));
+    boy.forEach(b => b.addEventListener('click', () => boyut(b.dataset.boy)));
+    gos.querySelector('.g-kapat').addEventListener('click', () => gos.close());
+    gos.addEventListener('click', e => { if (e.target === gos) gos.close(); });
+    gos.addEventListener('close', () => { fr.src = 'about:blank'; document.documentElement.classList.remove('g-acik'); temizHash(); });
+    const h = location.hash.slice(1);
+    if (h && O[h] && genis.matches) ac(h);
+  }
 }
