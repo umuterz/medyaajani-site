@@ -3,93 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gündoğru Enerji · Ücretsiz keşif · Örnek reklam açılış sayfası</title>
-<meta name="description" content="Medya Ajanı örnek tasarımı: Meta reklamından gelen ziyaretçiyi forma yönlendiren açılış sayfası.">
+<title>Gündoğru Enerji · Çatınıza güneş paneli · Ücretsiz keşif · Örnek reklam açılış sayfası</title>
+<meta name="description" content="Medya Ajanı örnek tasarımı: reklamdan gelen ziyaretçiyi adım adım forma götüren güneş enerjisi açılış sayfası. İle ve çatı yönüne göre üretim ve tasarruf hesaplayıcı.">
 <meta name="robots" content="noindex">
 <meta name="ornek-ad" content="Reklam açılış sayfası">
 <meta name="theme-color" content="#0E3B2E">
 <link rel="stylesheet" href="../../fontlar/fontlar.css">
 <style>
-:root{--yesil:#0E3B2E;--yesil2:#155A45;--nane:#E7F2EC;--gunes:#FFC83D;--gunes2:#FFD666;--beyaz:#fff;--metin:#13231D;--gri:#5C6B64;--cizgi:#D5E3DB;
+:root{--yesil:#0E3B2E;--yesil2:#155A45;--yesil3:#1F7357;--nane:#E7F2EC;--nane2:#D3E7DC;--gunes:#FFC83D;--gunes2:#FFD666;--beyaz:#fff;--metin:#13231D;--gri:#5C6B64;--cizgi:#D5E3DB;
   --h:Sora,Inter,system-ui,sans-serif;--sans:Inter,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{background:var(--beyaz);color:var(--metin);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-svg{display:block}
-.kap{max-width:1140px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+img,svg{display:block;max-width:100%}
+.kap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.035em;line-height:1.06}
+.etk{display:inline-block;font:700 12.5px/1 var(--h);letter-spacing:.12em;text-transform:uppercase;color:var(--yesil3)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 24px;border-radius:14px;font:700 16px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;background:var(--gunes);color:var(--yesil);transition:background .2s,transform .2s}
 .btn:hover{background:var(--gunes2);transform:translateY(-1px)}
+.btn-y{background:var(--yesil);color:#fff}
+.btn-y:hover{background:var(--yesil2)}
+.btn-c{background:transparent;border:1.5px solid currentColor}
+.btn-c:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:18px;height:18px}
 
-/* Üst ve hero */
-.ust{background:var(--yesil);color:#fff}
-.ust .kap{display:flex;align-items:center;justify-content:space-between;height:64px}
+/* Üst */
+.ust{position:sticky;top:0;z-index:25;background:var(--yesil);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.ust .kap{display:flex;align-items:center;gap:20px;height:66px}
 .logo{display:flex;align-items:center;gap:10px;font:700 19px var(--h);letter-spacing:-.03em;text-decoration:none}
-.logo svg{width:28px;height:28px}
-.ust a.kucuk{font-weight:600;font-size:14.5px;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);padding:9px 14px;border-radius:10px}
-.hero{background:var(--yesil);color:#fff;padding:clamp(36px,5vw,72px) 0 clamp(56px,7vw,96px);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:640px;height:640px;right:-180px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.35),rgba(255,200,61,0) 65%)}
-.hero .kap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
-.rozet{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:7px 12px;border-radius:999px}
+.logo svg{width:30px;height:30px}
+.ust nav{display:flex;gap:4px;margin-left:auto}
+.ust nav a{text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 12px;border-radius:10px;color:#CFE3D8}
+.ust nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.ust .tel{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none}
+.ust .tel svg{width:18px;height:18px;color:var(--gunes)}
+.ust .btn{padding:11px 16px;font-size:14.5px}
+
+/* Hero */
+.hero{position:relative;color:#fff;padding:clamp(40px,5vw,72px) 0 clamp(60px,7vw,96px);overflow:hidden;background:var(--yesil)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,42,33,.96) 0%,rgba(9,42,33,.88) 42%,rgba(9,42,33,.55) 75%,rgba(9,42,33,.35) 100%)}
+.hero .kap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,64px);align-items:start}
+.rozet{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
 .rozet i{width:8px;height:8px;border-radius:50%;background:var(--gunes)}
-.hero h1{font-size:clamp(40px,5.4vw,70px);margin-top:20px}
+.hero h1{font-size:clamp(40px,5.4vw,72px);margin-top:20px}
 .hero h1 span{color:var(--gunes)}
-.hero .alt{color:#CFE3D8;font-size:clamp(17px,1.4vw,19px);max-width:42ch;margin-top:20px}
-.artilar{list-style:none;display:grid;gap:12px;margin-top:28px}
+.hero .alt{color:#D8E8E0;font-size:clamp(17px,1.4vw,19.5px);max-width:42ch;margin-top:20px}
+.artilar{list-style:none;display:grid;gap:12px;margin-top:26px}
 .artilar li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
 .artilar svg{width:22px;height:22px;flex:none;margin-top:2px}
+.guven-s{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:#CFE3D8}
+.guven-s b{color:#fff;font:700 20px/1 var(--h);display:block;margin-bottom:4px}
 
-/* Form */
-.form-kart{background:var(--beyaz);color:var(--metin);border-radius:22px;padding:clamp(22px,3vw,32px);box-shadow:0 30px 70px -30px rgba(0,0,0,.55)}
-.form-kart h2{font-size:26px}
-.form-kart>p{color:var(--gri);font-size:15px;margin-top:6px}
-form{display:grid;gap:12px;margin-top:18px}
-label{display:grid;gap:6px;font-size:14px;font-weight:600}
-input,select{font:400 16px var(--sans);padding:13px 14px;border-radius:12px;border:1.5px solid var(--cizgi);background:#F7FBF9;color:var(--metin);width:100%}
-input:focus,select:focus{outline:2px solid var(--yesil2);outline-offset:1px}
+/* Çok adımlı form */
+.form-kart{background:var(--beyaz);color:var(--metin);border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.form-kart h2{font-size:25px}
+.form-kart>div>p{color:var(--gri);font-size:15px;margin-top:6px}
+.ilerleme{display:flex;gap:6px;margin:18px 0 6px}
+.ilerleme i{flex:1;height:5px;border-radius:3px;background:var(--cizgi);transition:background .3s}
+.ilerleme i.on{background:var(--yesil3)}
+.adim-y{font-size:13px;color:var(--gri);font-weight:600}
+.adim{display:grid;gap:12px;margin-top:14px}
+.adim[hidden]{display:none}
+.adim h3{font-size:19px;letter-spacing:-.02em}
+.secenek{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.secenek label{position:relative;display:block;cursor:pointer}
+.secenek input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.secenek span{display:flex;flex-direction:column;gap:8px;border:1.5px solid var(--cizgi);border-radius:16px;padding:14px;font-weight:600;font-size:15px;background:#F7FBF9;transition:border-color .2s,background .2s}
+.secenek span small{font-weight:400;font-size:12.5px;color:var(--gri)}
+.secenek svg{width:28px;height:28px;color:var(--yesil3)}
+.secenek input:checked+span{border-color:var(--yesil3);background:var(--nane);box-shadow:inset 0 0 0 1px var(--yesil3)}
+.secenek input:focus-visible+span{outline:2px solid var(--yesil3);outline-offset:2px}
+.alan{display:grid;gap:6px;font-size:14px;font-weight:600}
+.alan input,.alan select{font:400 16px var(--sans);padding:13px 14px;border-radius:12px;border:1.5px solid var(--cizgi);background:#F7FBF9;color:var(--metin);width:100%}
+.alan input:focus,.alan select:focus{outline:2px solid var(--yesil3);outline-offset:1px}
 .iki{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.onay{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13.5px;color:var(--gri)}
+.onay{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13.5px;color:var(--gri);cursor:pointer}
 .onay input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--yesil)}
-form .btn{width:100%;padding:18px;font-size:17px}
-.guven{font-size:13px;color:var(--gri);text-align:center}
+.dugmeler{display:flex;gap:10px;margin-top:4px}
+.dugmeler .btn{flex:1;padding:17px}
+.dugmeler .geri{flex:none;background:#F1F6F3;color:var(--metin)}
+.dugmeler .geri:hover{background:var(--nane)}
+.guven{font-size:13px;color:var(--gri);text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+.guven svg{width:14px;height:14px}
 .hata{color:#B3261E;font-size:14px}
 .hata:empty{display:none}
 .tesekkur{text-align:center;padding:18px 4px 6px}
 .tesekkur[hidden]{display:none}
-.tesekkur svg{width:56px;height:56px;margin:0 auto 12px}
+.tesekkur svg{width:60px;height:60px;margin:0 auto 12px}
 .tesekkur h2{font-size:26px}
 .tesekkur p{color:var(--gri);font-size:15px;margin-top:8px}
+.tesekkur .ozet{background:var(--nane);border-radius:14px;padding:14px;margin-top:14px;text-align:left;font-size:14.5px}
+
+/* Rakam bandı */
+.bant{background:var(--gunes);color:var(--yesil)}
+.bant .kap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:26px}
+.bant b{display:block;font:700 clamp(26px,3vw,36px)/1 var(--h);letter-spacing:-.03em}
+.bant span{font-size:14.5px;font-weight:500}
 
 /* Bölümler */
-.bolum{padding:clamp(60px,8vw,100px) 0}
-.bas{max-width:640px;margin-bottom:36px}
-.bas h2{font-size:clamp(32px,4vw,50px)}
+.bolum{padding:clamp(64px,8vw,104px) 0}
+.nane-bg{background:var(--nane)}
+.koyu{background:var(--yesil);color:#fff}
+.koyu .etk{color:var(--gunes)}
+.bas{max-width:680px;margin-bottom:38px}
+.bas h2{font-size:clamp(32px,4vw,52px);margin-top:12px}
 .bas p{color:var(--gri);margin-top:12px}
+.koyu .bas p{color:#CFE3D8}
 
-.hesap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.hesap-giris{background:var(--nane);border-radius:22px;padding:clamp(22px,3vw,32px)}
-.hesap-giris label{font-size:15px}
-.tutar{font:700 clamp(36px,4vw,48px)/1 var(--h);letter-spacing:-.03em;margin:10px 0 16px;color:var(--yesil)}
-input[type=range]{padding:0;border:0;background:none;accent-color:var(--yesil);height:28px}
-.olcek{display:flex;justify-content:space-between;font-size:13px;color:var(--gri)}
-.varsayim{font-size:13px;color:var(--gri);margin-top:18px;border-top:1px dashed #B9D2C4;padding-top:12px}
-.hesap-sonuc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hesap-sonuc div{border:1.5px solid var(--cizgi);border-radius:18px;padding:18px}
-.hesap-sonuc small{display:block;font-size:13.5px;color:var(--gri)}
-.hesap-sonuc b{display:block;font:700 30px/1.1 var(--h);letter-spacing:-.03em;margin-top:6px}
-.hesap-sonuc .vurgu{background:var(--yesil);border-color:var(--yesil);color:#fff}
-.hesap-sonuc .vurgu small{color:#CFE3D8}
-.hesap-sonuc .ornek{grid-column:1/-1;border:0;padding:0;font-size:13px;color:var(--gri)}
+/* Hesaplayıcı */
+.hesap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:stretch}
+.hesap-giris{background:var(--beyaz);border-radius:22px;padding:clamp(22px,3vw,30px);display:grid;gap:18px;align-content:start;border:1px solid var(--cizgi)}
+.tutar{font:700 clamp(34px,4vw,46px)/1 var(--h);letter-spacing:-.03em;color:var(--yesil)}
+input[type=range]{width:100%;accent-color:var(--yesil3);height:28px}
+.olcek{display:flex;justify-content:space-between;font-size:13px;color:var(--gri);margin-top:-6px}
+.yon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.yon label{position:relative;cursor:pointer}
+.yon input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.yon span{display:block;text-align:center;border:1.5px solid var(--cizgi);border-radius:12px;padding:10px 4px;font-weight:600;font-size:14px;background:#F7FBF9}
+.yon input:checked+span{background:var(--yesil);border-color:var(--yesil);color:#fff}
+.yon input:focus-visible+span{outline:2px solid var(--yesil3);outline-offset:2px}
+.varsayim{font-size:12.5px;color:var(--gri);border-top:1px dashed #B9D2C4;padding-top:12px}
+.hesap-sonuc{background:var(--yesil);color:#fff;border-radius:22px;padding:clamp(22px,3vw,30px);display:grid;gap:18px}
+.kutular{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kutular div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px}
+.kutular small{display:block;font-size:12.5px;color:#B8D3C6}
+.kutular b{display:block;font:700 24px/1.1 var(--h);letter-spacing:-.03em;margin-top:6px}
+.kutular .vurgu{background:var(--gunes);border-color:var(--gunes);color:var(--yesil)}
+.kutular .vurgu small{color:var(--yesil2)}
+.grafik{background:rgba(255,255,255,.05);border-radius:16px;padding:16px 16px 10px}
+.grafik-b{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#B8D3C6;margin-bottom:12px}
+.grafik-b span{display:flex;align-items:center;gap:6px}
+.grafik-b i{width:12px;height:12px;border-radius:3px;background:var(--gunes)}
+.grafik-b i.t{background:transparent;border-top:2px dashed #fff;border-radius:0;height:0}
+.cubuklar{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px}
+.cubuklar div{background:var(--gunes);border-radius:5px 5px 2px 2px;min-height:4px;transition:height .35s}
+.tuketim{position:absolute;left:0;right:0;border-top:2px dashed rgba(255,255,255,.75);transition:bottom .35s}
+.aylar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:11px;color:#9FBEB0;text-align:center;margin-top:6px}
+.hesap-sonuc .alt-s{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.hesap-sonuc .alt-s p{font-size:13px;color:#B8D3C6;max-width:44ch}
 
-.adimlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:a}
-.adimlar div{border-top:3px solid var(--gunes);padding-top:18px}
-.adimlar b{font:700 14px var(--h);color:var(--yesil2)}
-.adimlar h3{font-size:22px;margin:8px 0 6px}
-.adimlar p{color:var(--gri);font-size:15.5px}
+/* Nasıl çalışır */
+.akis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.ak{background:var(--beyaz);border-radius:20px;overflow:hidden;border:1px solid var(--cizgi);position:relative}
+.ak img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.ak .ic{padding:16px 18px 20px}
+.ak .no{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--gunes);color:var(--yesil);font:700 15px/34px var(--h);text-align:center}
+.ak h3{font-size:20px}
+.ak p{font-size:14.5px;color:var(--gri);margin-top:6px}
+.ak .ikon{height:auto;aspect-ratio:4/3;background:var(--nane2);display:grid;place-items:center}
+.ak .ikon svg{width:46%;height:auto;color:var(--yesil)}
 
-.yesil-bant{background:var(--nane)}
-.sss{max-width:760px}
+/* Paketler */
+.paketler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.pk{border:1.5px solid var(--cizgi);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:var(--beyaz)}
+.pk img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.pk .ic{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pk .ust-e{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pk .guc{font:700 13px var(--h);background:var(--nane);color:var(--yesil2);padding:6px 10px;border-radius:8px}
+.pk h3{font-size:24px}
+.pk>.ic>p{font-size:15px;color:var(--gri)}
+.pk ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.pk li{display:flex;gap:9px}
+.pk li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--yesil3)}
+.pk .alt-p{margin-top:auto;padding-top:14px;border-top:1px dashed var(--cizgi);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pk .alt-p small{font-size:13px;color:var(--gri)}
+.pk .alt-p b{display:block;font:700 18px var(--h);color:var(--metin)}
+.pk .btn{padding:12px 16px;font-size:14.5px}
+.pk.one{border-color:var(--yesil3);box-shadow:0 24px 50px -30px rgba(14,59,46,.55)}
+.pk .etiket{font:700 11.5px var(--h);letter-spacing:.06em;text-transform:uppercase;background:var(--gunes);color:var(--yesil);padding:6px 10px;border-radius:8px}
+.finans{margin-top:22px;background:var(--nane);border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.finans b{font:700 18px var(--h)}
+.finans p{color:var(--gri);font-size:15px}
+
+/* Kurulumlar */
+.kurulumlar{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.kr{position:relative;border-radius:22px;overflow:hidden;min-height:340px;color:#fff;display:flex;align-items:flex-end}
+.kr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,42,33,0) 35%,rgba(9,42,33,.92))}
+.kr .ic{position:relative;z-index:1;padding:20px}
+.kr small{font-size:13px;color:#CFE3D8}
+.kr h3{font-size:21px;margin-top:4px}
+.kr .veri{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kr .veri span{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px 9px;backdrop-filter:blur(4px)}
+.orn-not{font-size:13px;color:var(--gri);margin-top:14px}
+
+/* Uygulama */
+.uyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.uyg h2{font-size:clamp(32px,4vw,50px);margin-top:12px}
+.uyg>div>p{color:#CFE3D8;margin-top:14px;max-width:46ch}
+.uyg ul{list-style:none;display:grid;gap:12px;margin-top:22px}
+.uyg li{display:flex;gap:12px;align-items:flex-start}
+.uyg li svg{width:22px;height:22px;flex:none;margin-top:1px}
+.telefon{width:min(320px,100%);margin:0 auto;background:#0A1F18;border-radius:42px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 2px rgba(255,255,255,.08)}
+.ekran{background:#F4FAF7;color:var(--metin);border-radius:32px;padding:22px 18px;display:grid;gap:12px}
+.ekran .ust-t{display:flex;justify-content:space-between;font-size:12px;color:var(--gri);font-weight:600}
+.ekran .bugun{background:var(--yesil);color:#fff;border-radius:20px;padding:16px}
+.ekran .bugun small{font-size:12px;color:#B8D3C6}
+.ekran .bugun b{display:block;font:700 34px/1.1 var(--h);letter-spacing:-.03em;margin-top:4px}
+.ekran .bugun span{font-size:12.5px;color:var(--gunes);font-weight:600}
+.egri{background:#fff;border-radius:18px;padding:12px}
+.egri svg{width:100%;height:auto}
+.ekran .ikili{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ekran .ikili div{background:#fff;border-radius:14px;padding:10px 12px}
+.ekran .ikili small{font-size:11px;color:var(--gri);display:block}
+.ekran .ikili b{font:700 17px var(--h)}
+
+/* Garanti */
+.garanti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.malzeme{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.malzeme figure{border-radius:20px;overflow:hidden;position:relative;min-height:220px}
+.malzeme img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.malzeme figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.g-liste{display:grid;gap:12px}
+.g{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;border:1.5px solid var(--cizgi);border-radius:18px;padding:16px 18px}
+.g b{font:700 30px/1 var(--h);letter-spacing:-.03em;color:var(--yesil3);text-align:center}
+.g b small{display:block;font-size:12px;letter-spacing:0;color:var(--gri);margin-top:4px;font-weight:600}
+.g h3{font-size:18px}
+.g p{font-size:14.5px;color:var(--gri);margin-top:2px}
+
+/* Ekip */
+.ekip{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.ekip .foto{border-radius:26px;overflow:hidden;aspect-ratio:4/3.4;position:relative}
+.ekip .foto img{width:100%;height:100%;object-fit:cover}
+.ekip h2{font-size:clamp(30px,3.6vw,46px);margin-top:12px}
+.ekip>div>p{color:var(--gri);margin-top:14px}
+.ekip-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.ekip-s div{background:var(--nane);border-radius:16px;padding:14px}
+.ekip-s b{font:700 24px var(--h);display:block}
+.ekip-s span{font-size:13.5px;color:var(--gri)}
+
+/* SSS */
+.sss{max-width:820px}
 details{border-bottom:1px solid #C4DACE}
 summary{cursor:pointer;list-style:none;font:600 18px/1.35 var(--h);letter-spacing:-.02em;padding:20px 40px 20px 0;position:relative}
 summary::-webkit-details-marker{display:none}
@@ -97,158 +244,398 @@ summary::after{content:"+";position:absolute;right:4px;top:16px;font:400 26px/1 
 details[open] summary::after{content:"–"}
 details p{color:var(--gri);padding:0 0 20px}
 
-.son{text-align:center}
-.son h2{font-size:clamp(32px,4.4vw,54px);max-width:18ch;margin:0 auto}
-.son p{color:var(--gri);margin:14px auto 26px;max-width:46ch}
-footer{border-top:1px solid var(--cizgi);padding:26px 0 40px;font-size:13.5px;color:var(--gri)}
-footer .kap{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+.son{position:relative;overflow:hidden;text-align:center}
+.son::before{content:"";position:absolute;width:640px;height:640px;left:50%;top:-380px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.3),rgba(255,200,61,0) 65%)}
+.son .kap{position:relative}
+.son h2{font-size:clamp(34px,4.6vw,58px);max-width:18ch;margin:0 auto}
+.son p{color:#CFE3D8;margin:14px auto 28px;max-width:46ch}
+.son .bt{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{background:#0A2D23;color:#9FBEB0;padding:34px 0 40px;font-size:13.5px}
+footer .kap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+footer a{text-decoration:none}
 
 /* Telefonda altta sabit buton */
 .yapiskan{display:none}
-@media (max-width:860px){
-  .hero .kap,.hesap{grid-template-columns:1fr}
-  .adimlar{grid-template-columns:1fr}
+@media (max-width:1060px){
+  .ust nav{display:none}
+  .ust .tel{margin-left:auto}
+  .akis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kutular{grid-template-columns:1fr 1fr}
+  .kutular .vurgu,.kutular div:last-child{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .hero .kap,.hesap,.uyg,.garanti,.ekip{grid-template-columns:1fr}
+  .hero::before{background:linear-gradient(180deg,rgba(9,42,33,.9),rgba(9,42,33,.82))}
+  .paketler{grid-template-columns:1fr}
+  .kurulumlar{grid-template-columns:1fr 1fr}
+  .kurulumlar .kr:first-child{grid-column:1/-1}
+  .bant .kap{grid-template-columns:1fr 1fr;gap:18px}
   .yapiskan{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;transition:transform .3s,opacity .3s}
   .yapiskan .btn{width:100%;padding:17px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
   .yapiskan.gizli{transform:translateY(140%);opacity:0;pointer-events:none}
   footer{padding-bottom:100px}
 }
-@media (max-width:420px){.iki,.hesap-sonuc{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.yapiskan{transition:none}}
+@media (max-width:600px){
+  .ust .tel span{display:none}
+  .ust .btn{display:none}
+  .logo{font-size:17px}
+  .akis{grid-template-columns:1fr}
+  .kurulumlar{grid-template-columns:1fr}
+  .kr{min-height:280px}
+  .ekip-s{grid-template-columns:1fr 1fr 1fr}
+  .ekip-s b{font-size:20px}
+  .malzeme figure{min-height:170px}
+  .g{grid-template-columns:60px minmax(0,1fr)}
+  .g b{font-size:26px}
+  .aylar{font-size:9.5px;gap:3px}
+  .cubuklar{gap:3px}
+}
+@media (max-width:420px){.iki{grid-template-columns:1fr}.kutular b{font-size:21px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.yapiskan,.cubuklar div,.tuketim{transition:none}}
 </style>
 </head>
 <body>
 <header class="ust"><div class="kap">
   <a class="logo" href="#"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="#FFC83D"/><g stroke="#FFC83D" stroke-width="2.2" stroke-linecap="round"><path d="M14 2v3M14 23v3M2 14h3M23 14h3M5.5 5.5l2.1 2.1M20.4 20.4l2.1 2.1M5.5 22.5l2.1-2.1M20.4 7.6l2.1-2.1"/></g></svg>Gündoğru Enerji</a>
-  <a class="kucuk" href="#form">Ücretsiz keşif</a>
+  <nav aria-label="Sayfa"><a href="#hesap">Hesapla</a><a href="#paketler">Paketler</a><a href="#kurulumlar">Kurulumlar</a><a href="#sss">SSS</a></nav>
+  <a class="tel" href="#form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0 (000) 000 00 00</span></a>
+  <a class="btn" href="#form">Ücretsiz keşif</a>
 </div></header>
 
 <main>
-<section class="hero"><div class="kap">
-  <div>
-    <span class="rozet"><i></i>Müstakil ev ve villa sahiplerine</span>
-    <h1>Elektrik faturanızı <span>çatınız ödesin.</span></h1>
-    <p class="alt">Evinize uygun güneş paneli sistemini ücretsiz keşifle birlikte belirleyelim. Proje, izinler ve şebeke bağlantı başvurusu bizden.</p>
-    <ul class="artilar">
-      <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#FFC83D"/><path d="m6.5 11.3 3 3 6-6.3" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Keşif ve ön proje ücretsiz, bağlayıcı değil</li>
-      <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#FFC83D"/><path d="m6.5 11.3 3 3 6-6.3" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurulum, izin ve bağlantı başvurusu tek elden</li>
-      <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#FFC83D"/><path d="m6.5 11.3 3 3 6-6.3" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Üretimi telefonunuzdan anlık izleyin</li>
-    </ul>
-  </div>
-
-  <div class="form-kart" id="form">
-    <div id="form-alan">
-      <h2>Ücretsiz keşif isteyin</h2>
-      <p>1 dakikada doldurun, sizi arayıp keşif günü belirleyelim.</p>
-      <form id="kesif" novalidate>
-        <label>Ad soyad<input name="ad" autocomplete="name" required></label>
-        <label>Telefon<input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required></label>
-        <div class="iki">
-          <label>İl<select name="il"><option value="">Seçin</option><option>Ankara</option><option>Antalya</option><option>Bursa</option><option>İstanbul</option><option>İzmir</option><option>Konya</option><option>Diğer</option></select></label>
-          <label>Aylık fatura<select name="fatura"><option value="">Seçin</option><option>₺1.000'den az</option><option>₺1.000 – 2.000</option><option>₺2.000 – 4.000</option><option>₺4.000'den fazla</option></select></label>
-        </div>
-        <label class="onay"><input type="checkbox" name="onay" required>Keşif için aranmayı ve bilgilerimin bu amaçla kullanılmasını kabul ediyorum.</label>
-        <p class="hata" id="hata" role="alert"></p>
-        <button class="btn" type="submit">Ücretsiz keşif iste</button>
-        <p class="guven">Bilgileriniz yalnızca keşif randevusu için kullanılır.</p>
-      </form>
+<section class="hero">
+  <img src="img/hero.jpg" alt="" width="1400" height="1050" fetchpriority="high">
+  <div class="kap">
+    <div>
+      <span class="rozet"><i></i>Müstakil ev, villa ve işletmelere</span>
+      <h1>Elektrik faturanızı <span>çatınız ödesin.</span></h1>
+      <p class="alt">Evinize uygun güneş paneli sistemini ücretsiz keşifle belirleyelim. Proje, izinler, kurulum ve şebeke bağlantısı tek elden; siz sadece üretimi izleyin.</p>
+      <ul class="artilar">
+        <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#FFC83D"/><path d="m6.5 11.3 3 3 6-6.3" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Keşif ve ön proje ücretsiz, sizi bağlamaz</li>
+        <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#FFC83D"/><path d="m6.5 11.3 3 3 6-6.3" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurulum çoğu evde 2 günde biter</li>
+        <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#FFC83D"/><path d="m6.5 11.3 3 3 6-6.3" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>12 aya varan taksit seçenekleri</li>
+      </ul>
+      <div class="guven-s">
+        <div><b>1.250+</b>çatıda kurulum</div>
+        <div><b>25 yıl</b>panel performans garantisi</div>
+        <div><b>48 saat</b>içinde keşif randevusu</div>
+      </div>
     </div>
-    <div class="tesekkur" id="tesekkur" hidden aria-live="polite">
-      <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#E7F2EC"/><path d="m17 28.5 7.5 7.5L39.5 21" fill="none" stroke="#0E3B2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h2>Talebiniz alındı</h2>
-      <p>Bu bir örnek tasarım: gerçek sayfada talep firmanın satış ekibine düşer ve reklam paneline "dönüşüm" olarak işlenir. Burada hiçbir bilgi gönderilmedi.</p>
+
+    <div class="form-kart" id="form">
+      <div id="form-alan">
+        <h2>Ücretsiz keşif isteyin</h2>
+        <p>3 kısa adım, yaklaşık 1 dakika.</p>
+        <div class="ilerleme" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <span class="adim-y" id="adim-y">Adım 1 / 3</span>
+        <form id="kesif" novalidate>
+          <div class="adim" data-adim="1">
+            <h3>Panel nereye kurulacak?</h3>
+            <div class="secenek">
+              <label><input type="radio" name="tur" value="Müstakil ev" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Müstakil ev<small>3–6 kWp</small></span></label>
+              <label><input type="radio" name="tur" value="Villa"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 9 6l7 6"/><path d="M4 11v9h10v-9"/><path d="M14 9h7v11h-7"/><path d="M17 13h1M17 16h1"/></svg>Villa<small>6–12 kWp</small></span></label>
+              <label><input type="radio" name="tur" value="İşyeri / fabrika"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9l6 4V9l6 4V5h6v15z"/><path d="M7 17h2M12 17h2M17 17h1"/></svg>İşyeri / fabrika<small>10–500 kWp</small></span></label>
+              <label><input type="radio" name="tur" value="Tarım / sulama"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10"/><path d="M12 14c-4 0-6-3-6-7 4 0 6 3 6 7z"/><path d="M12 12c0-4 2-7 6-7 0 4-2 7-6 7z"/><path d="M4 21h16"/></svg>Tarım / sulama<small>Arazi tipi kurulum</small></span></label>
+            </div>
+          </div>
+          <div class="adim" data-adim="2" hidden>
+            <h3>Faturanız ve konumunuz</h3>
+            <div class="iki">
+              <label class="alan">İl<select name="il"><option value="">Seçin</option><option>Antalya</option><option>Muğla</option><option>İzmir</option><option>Konya</option><option>Ankara</option><option>Bursa</option><option>İstanbul</option><option>Diğer</option></select></label>
+              <label class="alan">Aylık fatura<select name="fatura"><option value="">Seçin</option><option>₺1.500'den az</option><option>₺1.500 – 3.000</option><option>₺3.000 – 6.000</option><option>₺6.000 – 15.000</option><option>₺15.000'den fazla</option></select></label>
+            </div>
+            <label class="alan">Çatı tipi<select name="cati"><option>Kiremit</option><option>Beton / teras</option><option>Sandviç panel / sac</option><option>Bilmiyorum</option></select></label>
+          </div>
+          <div class="adim" data-adim="3" hidden>
+            <h3>Sizi nereden arayalım?</h3>
+            <label class="alan">Ad soyad<input name="ad" autocomplete="name" required></label>
+            <label class="alan">Telefon<input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required></label>
+            <label class="onay"><input type="checkbox" name="onay" required>Keşif için aranmayı ve bilgilerimin bu amaçla kullanılmasını kabul ediyorum.</label>
+          </div>
+          <p class="hata" id="hata" role="alert"></p>
+          <div class="dugmeler"><button class="btn geri" type="button" id="geri" hidden>Geri</button><button class="btn" type="submit" id="ileri">Devam et</button></div>
+          <p class="guven"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bilgileriniz yalnızca keşif randevusu için kullanılır.</p>
+        </form>
+      </div>
+      <div class="tesekkur" id="tesekkur" hidden aria-live="polite">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#E7F2EC"/><path d="m17 28.5 7.5 7.5L39.5 21" fill="none" stroke="#0E3B2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>Talebiniz alındı</h2>
+        <p>Keşif ekibimiz 48 saat içinde sizi arayıp uygun günü belirleyecek.</p>
+        <div class="ozet" id="ozet"></div>
+        <p style="font-size:13px">Bu bir örnek tasarım: gerçek sayfada talep firmanın satış ekibine düşer ve reklam paneline "dönüşüm" olarak işlenir. Burada hiçbir bilgi gönderilmedi.</p>
+      </div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="bolum" id="hesap"><div class="kap">
-  <div class="bas"><h2>Evinize kaç panel gerekir?</h2><p>Aylık faturanızı seçin, kabaca bir fikir edinin. Kesin hesap, çatınız görüldükten sonra yapılır.</p></div>
+<div class="bant"><div class="kap">
+  <div><b>1.250+</b><span>çatı ve arazide kurulum</span></div>
+  <div><b>14 MW</b><span>toplam kurulu güç</span></div>
+  <div><b>2 gün</b><span>ortalama ev kurulumu</span></div>
+  <div><b>7/24</b><span>uzaktan üretim izleme</span></div>
+</div></div>
+
+<section class="bolum nane-bg" id="hesap"><div class="kap">
+  <div class="bas"><span class="etk">Ön hesap</span><h2>Evinize kaç panel gerekir, ne kadar kazanırsınız?</h2><p>Faturanızı, ilinizi ve çatı yönünü seçin. Kesin hesap, çatınız görüldükten sonra yapılır.</p></div>
   <div class="hesap">
     <div class="hesap-giris">
-      <label for="fatura-kaydir">Aylık elektrik faturanız</label>
-      <div class="tutar" id="tutar">₺2.000</div>
-      <input type="range" id="fatura-kaydir" min="500" max="6000" step="100" value="2000">
-      <div class="olcek"><span>₺500</span><span>₺6.000</span></div>
-      <p class="varsayim">Örnek hesap varsayımları: 1 kWh ≈ ₺3, 1 kWp sistem yılda ≈ 1.400 kWh üretir, panel başına 450 W ve ≈ 2,2 m².</p>
+      <div>
+        <label for="fatura-kaydir" style="font-weight:600;font-size:15px">Aylık ortalama elektrik faturanız</label>
+        <div class="tutar" id="tutar" style="margin-top:8px">₺3.000</div>
+      </div>
+      <input type="range" id="fatura-kaydir" min="500" max="15000" step="100" value="3000" aria-describedby="tutar">
+      <div class="olcek"><span>₺500</span><span>₺15.000</span></div>
+      <label class="alan">İl<select id="h-il">
+        <option value="1600">Antalya</option><option value="1580">Muğla</option><option value="1540" selected>Konya</option><option value="1500">İzmir</option><option value="1450">Ankara</option><option value="1360">Bursa</option><option value="1300">İstanbul</option>
+      </select></label>
+      <div>
+        <span style="font-weight:600;font-size:14px;display:block;margin-bottom:8px">Çatınız hangi yöne bakıyor?</span>
+        <div class="yon">
+          <label><input type="radio" name="yon" value="1" checked><span>Güney</span></label>
+          <label><input type="radio" name="yon" value=".88"><span>Doğu / Batı</span></label>
+          <label><input type="radio" name="yon" value=".95"><span>Düz çatı</span></label>
+        </div>
+      </div>
+      <p class="varsayim">Örnek hesap varsayımları: 1 kWh ≈ ₺3,6 · panel başına 550 W ve ≈ 2,6 m² · yıllık üretim ile göre 1.300–1.600 kWh/kWp.</p>
     </div>
     <div class="hesap-sonuc" aria-live="polite">
-      <div class="vurgu"><small>Önerilen sistem gücü</small><b id="s-guc">5 kWp</b></div>
-      <div><small>Panel sayısı</small><b id="s-panel">12 adet</b></div>
-      <div><small>Gereken çatı alanı</small><b id="s-alan">27 m²</b></div>
-      <div><small>Aylık tüketim</small><b id="s-tuketim">667 kWh</b></div>
-      <p class="ornek">Bu sonuçlar örnek amaçlıdır; çatı yönü, gölge ve bölgenize göre değişir.</p>
+      <div class="kutular">
+        <div class="vurgu"><small>Tahmini yıllık tasarruf</small><b id="s-tasarruf">₺36.000</b></div>
+        <div><small>Sistem gücü</small><b id="s-guc">7 kWp</b></div>
+        <div><small>Panel sayısı</small><b id="s-panel">13 adet</b></div>
+        <div><small>Çatı alanı</small><b id="s-alan">34 m²</b></div>
+        <div><small>Yıllık üretim</small><b id="s-uretim">10.800 kWh</b></div>
+        <div><small>Karşılama</small><b id="s-oran">%100</b></div>
+      </div>
+      <div class="grafik">
+        <div class="grafik-b"><b style="color:#fff;font:600 14px var(--h)">Aylara göre üretim</b><span><i></i>Üretim</span><span><i class="t"></i>Tüketiminiz</span></div>
+        <div class="cubuklar" id="cubuklar"><span class="tuketim" id="tuketim-cizgi"></span></div>
+        <div class="aylar"><span>Oca</span><span>Şub</span><span>Mar</span><span>Nis</span><span>May</span><span>Haz</span><span>Tem</span><span>Ağu</span><span>Eyl</span><span>Eki</span><span>Kas</span><span>Ara</span></div>
+      </div>
+      <div class="alt-s"><p>Yazın fazla üretilen elektrik şebekeye verilir, kışın eksik kalan kısım şebekeden alınır. Sonuçlar örnektir.</p><a class="btn" href="#form" id="hesap-kesif">Bu hesapla keşif iste</a></div>
     </div>
   </div>
 </div></section>
 
-<section class="bolum" style="padding-top:0"><div class="kap">
-  <div class="bas"><h2>Nasıl ilerliyor?</h2></div>
-  <div class="adimlar">
-    <div><b>1</b><h3>Keşif</h3><p>Çatınızı ölçer, gölge ve yön analizini yaparız. Faturalarınıza bakıp ihtiyacınızı hesaplarız.</p></div>
-    <div><b>2</b><h3>Proje ve izinler</h3><p>Sisteminizi projelendirir, dağıtım şirketine bağlantı başvurusunu sizin adınıza yaparız.</p></div>
-    <div><b>3</b><h3>Kurulum</h3><p>Paneller ve invertör kurulur, sayaç bağlanır. Üretiminizi uygulamadan izlemeye başlarsınız.</p></div>
+<section class="bolum"><div class="kap">
+  <div class="bas"><span class="etk">Nasıl çalışır?</span><h2>Güneşten prize dört adım.</h2><p>Gündüz panelleriniz üretir, eviniz önce kendi ürettiğini kullanır. Fazlası şebekeye gider, faturanızdan düşülür.</p></div>
+  <div class="akis">
+    <div class="ak"><span class="no">1</span><img src="img/panel.jpg" alt="Çatıdaki güneş panelleri yakından" width="1400" height="2100" loading="lazy"><div class="ic"><h3>Panel üretir</h3><p>Güneş ışığı panellerde doğru akım elektriğe dönüşür. Bulutlu günde de üretim durmaz, azalır.</p></div></div>
+    <div class="ak"><span class="no">2</span><img src="img/invertor.jpg" alt="Duvara monte invertör ve depolama ünitesi" width="1400" height="1050" loading="lazy"><div class="ic"><h3>İnvertör çevirir</h3><p>Doğru akımı evinizde kullanılan alternatif akıma çevirir, üretimi kaydeder.</p></div></div>
+    <div class="ak"><span class="no">3</span><div class="ikon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 32 10l24 20"/><path d="M14 26v28h36V26"/><path d="M34 32l-6 10h8l-6 10"/></svg></div><div class="ic"><h3>Eviniz kullanır</h3><p>Buzdolabı, klima, ısı pompası önce kendi ürettiğiniz elektrikle çalışır.</p></div></div>
+    <div class="ak"><span class="no">4</span><img src="img/sayac.jpg" alt="Teknisyen çift yönlü sayacı bağlıyor" width="1400" height="788" loading="lazy"><div class="ic"><h3>Fazlası şebekeye</h3><p>Çift yönlü sayaç verdiğinizi ve aldığınızı ölçer; mahsuplaşma faturaya yansır.</p></div></div>
   </div>
 </div></section>
 
-<section class="bolum yesil-bant"><div class="kap">
-  <div class="bas"><h2>Sık sorulanlar</h2></div>
+<section class="bolum nane-bg" id="paketler"><div class="kap">
+  <div class="bas"><span class="etk">Paketler</span><h2>Çatınıza göre üç başlangıç noktası.</h2><p>Her pakette panel, invertör, taşıyıcı sistem, kablolama, proje ve bağlantı başvurusu vardır. Net fiyat keşiften sonra yazılı verilir.</p></div>
+  <div class="paketler">
+    <article class="pk">
+      <img src="img/ev.jpg" alt="Çatısında güneş paneli olan müstakil ev" width="1400" height="788" loading="lazy">
+      <div class="ic">
+        <div class="ust-e"><h3>Ev</h3><span class="guc">3–6 kWp</span></div>
+        <p>Aylık ₺1.500–4.000 faturası olan müstakil evler için.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>6–11 adet 550 W panel</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tek faz invertör, uygulamadan izleme</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Kurulum 1–2 gün</li>
+        </ul>
+        <div class="alt-p"><div><small>Örnek fiyat</small><b>₺165.000'den</b></div><a class="btn btn-y" href="#form" data-tur="Müstakil ev">Keşif iste</a></div>
+      </div>
+    </article>
+    <article class="pk one">
+      <img src="img/hero.jpg" alt="Deniz kenarında çatısı güneş panelli villalar" width="1400" height="1050" loading="lazy">
+      <div class="ic">
+        <div class="ust-e"><h3>Villa</h3><span class="etiket">En çok tercih edilen</span></div>
+        <p>Havuz, ısı pompası ya da elektrikli araç şarjı olan evler için.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>6–12 kWp, üç faz invertör</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>İsteğe bağlı batarya (5–10 kWh)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Elektrikli araç şarj altyapısı</li>
+        </ul>
+        <div class="alt-p"><div><small>Örnek fiyat</small><b>₺290.000'den</b></div><a class="btn btn-y" href="#form" data-tur="Villa">Keşif iste</a></div>
+      </div>
+    </article>
+    <article class="pk">
+      <img src="img/isletme.jpg" alt="Tarım arazisinde güneş paneli tarlası" width="1400" height="933" loading="lazy">
+      <div class="ic">
+        <div class="ust-e"><h3>İşletme ve tarım</h3><span class="guc">10–500 kWp</span></div>
+        <p>Fabrika çatısı, depo, otel ya da tarımsal sulama için.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Statik hesap ve çatı güçlendirme</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Lisanssız üretim başvurusu</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Yıllık bakım ve panel yıkama</li>
+        </ul>
+        <div class="alt-p"><div><small>Fiyat</small><b>Projeye göre</b></div><a class="btn btn-y" href="#form" data-tur="İşyeri / fabrika">Keşif iste</a></div>
+      </div>
+    </article>
+  </div>
+  <div class="finans"><div><b>12 aya varan taksit</b><p>Anlaşmalı bankaların kredi kartlarına taksit ya da yeşil enerji kredisi. Detaylar keşifte.</p></div><a class="btn btn-y" href="#form">Ücretsiz keşif iste</a></div>
+</div></section>
+
+<section class="bolum" id="kurulumlar"><div class="kap">
+  <div class="bas"><span class="etk">Son kurulumlar</span><h2>Bu ay bağladığımız çatılardan.</h2></div>
+  <div class="kurulumlar">
+    <article class="kr"><img src="img/cati.jpg" alt="Kiremit çatılı evlerden birinin çatısında güneş panelleri" width="1400" height="1867" loading="lazy"><div class="ic"><small>Muğla · Bodrum</small><h3>Kiremit çatılı müstakil ev</h3><div class="veri"><span>6,6 kWp</span><span>12 panel</span><span>2 günde kurulum</span></div></div></article>
+    <article class="kr"><img src="img/ev2.jpg" alt="Tuğla evin çatısında güneş panelleri" width="1400" height="948" loading="lazy"><div class="ic"><small>Antalya · Döşemealtı</small><h3>Isı pompalı ev</h3><div class="veri"><span>8,8 kWp</span><span>16 panel</span></div></div></article>
+    <article class="kr"><img src="img/isletme.jpg" alt="Arazide kurulu güneş paneli sistemi" width="1400" height="933" loading="lazy"><div class="ic"><small>Konya · Karatay</small><h3>Tarımsal sulama</h3><div class="veri"><span>60 kWp</span><span>110 panel</span></div></div></article>
+  </div>
+  <p class="orn-not">Kurulum bilgileri örnektir.</p>
+</div></section>
+
+<section class="bolum koyu"><div class="kap uyg">
+  <div>
+    <span class="etk">Uygulamadan izleyin</span>
+    <h2>Çatınızın ne ürettiğini cebinizden görün.</h2>
+    <p>Kurulumla birlikte invertörünüzü uygulamaya bağlıyoruz. Anlık üretimi, aylık tasarrufu ve olası arızaları telefonunuzdan takip edersiniz.</p>
+    <ul>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#FFC83D"/><path d="m6.5 11.3 3 3 6-6.3" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Üretim düşerse size ve bize aynı anda bildirim gelir.</li>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#FFC83D"/><path d="m6.5 11.3 3 3 6-6.3" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Aylık rapor: ne ürettiniz, ne kadar tasarruf ettiniz.</li>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#FFC83D"/><path d="m6.5 11.3 3 3 6-6.3" fill="none" stroke="#0E3B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Panel yıkama zamanını uygulama hatırlatır.</li>
+    </ul>
+  </div>
+  <div class="telefon" aria-label="Üretim izleme uygulaması örnek ekranı" role="img">
+    <div class="ekran">
+      <div class="ust-t"><span>Gündoğru · Evim</span><span id="saat-t">12:40</span></div>
+      <div class="bugun"><small>Bugünkü üretim</small><b>27,4 kWh</b><span>▲ dünden %8 fazla</span></div>
+      <div class="egri">
+        <svg viewBox="0 0 260 90" aria-hidden="true"><defs><linearGradient id="eg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFC83D" stop-opacity=".55"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></linearGradient></defs><path d="M0 86C30 86 40 80 60 64S95 18 130 12s55 30 70 50 40 24 60 24V90H0z" fill="url(#eg)"/><path d="M0 86C30 86 40 80 60 64S95 18 130 12s55 30 70 50 40 24 60 24" fill="none" stroke="#E0A800" stroke-width="2.5"/><g font-family="Inter,sans-serif" font-size="9" fill="#8AA197"><text x="2" y="80">06</text><text x="122" y="80">12</text><text x="240" y="80">19</text></g></svg>
+      </div>
+      <div class="ikili"><div><small>Bu ay tasarruf</small><b>₺2.940</b></div><div><small>Şebekeye verilen</small><b>186 kWh</b></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="bolum"><div class="kap garanti">
+  <div>
+    <div class="bas" style="margin-bottom:24px"><span class="etk">Malzeme ve garanti</span><h2>Yıllarca düşünmeyeceğiniz bir sistem.</h2></div>
+    <div class="g-liste">
+      <div class="g"><b>25<small>yıl</small></b><div><h3>Panel performans garantisi</h3><p>25. yılın sonunda bile ilk gücünün en az %84'ü.</p></div></div>
+      <div class="g"><b>10<small>yıl</small></b><div><h3>İnvertör garantisi</h3><p>Arızada yerinde değişim, uzaktan arıza takibi.</p></div></div>
+      <div class="g"><b>5<small>yıl</small></b><div><h3>İşçilik garantisi</h3><p>Montaj, kablolama ve çatı su yalıtımı bizden.</p></div></div>
+      <div class="g"><b>1<small>yıl</small></b><div><h3>Ücretsiz sigorta</h3><p>Dolu, fırtına ve hırsızlığa karşı ilk yıl hediye.</p></div></div>
+    </div>
+  </div>
+  <div class="malzeme">
+    <figure style="grid-column:1/-1"><img src="img/kurulum.jpg" alt="Kasklı teknisyen panelleri kontrol ediyor" width="1400" height="933" loading="lazy"><figcaption>Monokristal 550 W paneller</figcaption></figure>
+    <figure><img src="img/invertor.jpg" alt="Duvara monte invertör" width="1400" height="1050" loading="lazy"><figcaption>Hibrit invertör</figcaption></figure>
+    <figure><img src="img/kurulum2.jpg" alt="İki teknisyen çatıda panel montajı yapıyor" width="1400" height="788" loading="lazy"><figcaption>Alüminyum taşıyıcı</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="bolum nane-bg"><div class="kap ekip">
+  <div class="foto"><img src="img/usta.jpg" alt="Çatıda çalışan kurulum ekibi üyesi" width="1400" height="1893" loading="lazy"></div>
+  <div>
+    <span class="etk">Ekibimiz</span>
+    <h2>Kendi ekibimiz kurar, taşeron yok.</h2>
+    <p>Keşfe gelen mühendis, projenizi çizen ve çatınıza çıkan ekip aynı firmadan. Kurulumdan sonra da tek bir numarayı ararsınız.</p>
+    <div class="ekip-s">
+      <div><b>6</b><span>elektrik mühendisi</span></div>
+      <div><b>18</b><span>kurulum ustası</span></div>
+      <div><b>4</b><span>bölge ofisi</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="bolum" id="sss"><div class="kap">
+  <div class="bas"><span class="etk">Sık sorulanlar</span><h2>Aklınızdakiler</h2></div>
   <div class="sss">
     <details><summary>Çatım güneş paneline uygun mu?</summary><p>Güneye, doğuya ya da batıya bakan, gölgesi az olan çatıların çoğu uygundur. Keşifte yön, eğim ve taşıma kapasitesini kontrol ediyoruz.</p></details>
     <details><summary>Keşif gerçekten ücretsiz mi?</summary><p>Evet. Keşif ve ön proje ücretsizdir, sizi hiçbir şeye bağlamaz. Teklifi beğenirseniz devam ederiz.</p></details>
-    <details><summary>Bulutlu ya da kışın ne oluyor?</summary><p>Üretim azalır ama durmaz. Eksik kalan elektriği şebekeden alırsınız, fazla ürettiğinizde şebekeye verirsiniz.</p></details>
+    <details><summary>Kendini ne kadar sürede amorti eder?</summary><p>Faturanıza, ilinize ve çatı yönüne göre değişir; keşiften sonra size yazılı bir geri ödeme tablosu veriyoruz.</p></details>
+    <details><summary>Bulutlu ya da kışın ne oluyor?</summary><p>Üretim azalır ama durmaz. Eksik kalan elektriği şebekeden alırsınız, yazın fazla ürettiğinizde şebekeye verirsiniz.</p></details>
     <details><summary>İzin ve başvuru işlerini kim yapıyor?</summary><p>Proje, dağıtım şirketi başvurusu ve sayaç işlemlerini biz yürütüyoruz. Sizden sadece birkaç imza istiyoruz.</p></details>
+    <details><summary>Elektrik kesildiğinde evim elektriksiz kalır mı?</summary><p>Standart sistemlerde güvenlik gereği invertör de durur. Kesintide de elektrik istiyorsanız bataryalı hibrit sistem öneriyoruz.</p></details>
+    <details><summary>Bakım gerekiyor mu?</summary><p>Yılda bir panel yıkama ve genel kontrol yeterlidir. İlk yıl bakımı pakete dahildir.</p></details>
   </div>
 </div></section>
 
-<section class="bolum son"><div class="kap">
+<section class="bolum koyu son"><div class="kap">
   <h2>Çatınız boşta durmasın.</h2>
-  <p>Ücretsiz keşif için formu doldurun, size uygun bir gün belirleyelim.</p>
-  <a class="btn" href="#form">Ücretsiz keşif iste</a>
+  <p>Ücretsiz keşif için formu doldurun ya da arayın; 48 saat içinde size uygun bir gün belirleyelim.</p>
+  <div class="bt"><a class="btn" href="#form">Ücretsiz keşif iste</a><a class="btn btn-c" href="#form">0 (000) 000 00 00</a></div>
 </div></section>
 </main>
 
 <footer><div class="kap">
-  <span>Gündoğru Enerji · Örnek Mah. Güneş Cad. No: 3</span>
-  <span>0 (000) 000 00 00</span>
+  <span>Gündoğru Enerji Sistemleri · Örnek Mah. Güneş Cad. No: 3 · Antalya</span>
+  <span>bilgi@gundogru.example · 0 (000) 000 00 00</span>
+  <span>KVKK aydınlatma metni · Çerez tercihleri</span>
 </div></footer>
 
 <div class="yapiskan" id="yapiskan"><a class="btn" href="#form">Ücretsiz keşif iste</a></div>
 
 <script>
 (function () {
-  var tl = function (n) { return '₺' + n.toLocaleString('tr-TR'); };
+  var tl = function (n) { return '₺' + Math.round(n).toLocaleString('tr-TR'); };
+  var sayi = function (n, b) { return n.toLocaleString('tr-TR', { maximumFractionDigits: b || 0 }); };
 
-  // Örnek hesap
-  var k = document.getElementById('fatura-kaydir');
+  // Ön hesap
+  var AY = [.045, .055, .08, .09, .105, .112, .118, .112, .095, .078, .062, .048];
+  var k = document.getElementById('fatura-kaydir'), il = document.getElementById('h-il'), cub = document.getElementById('cubuklar'), cizgi = document.getElementById('tuketim-cizgi');
+  AY.forEach(function () { cub.appendChild(document.createElement('div')); });
+  var cubuklar = [].slice.call(cub.querySelectorAll('div'));
   function hesapla() {
-    var f = +k.value, kwhAy = f / 3, kwp = Math.max(1, Math.round((kwhAy * 12 / 1400) * 2) / 2);
-    var panel = Math.ceil(kwp * 1000 / 450);
+    var f = +k.value, kwhAy = f / 3.6, verim = +il.value * +document.querySelector('[name=yon]:checked').value;
+    var kwp = Math.max(1, Math.round((kwhAy * 12 / verim) * 2) / 2), panel = Math.ceil(kwp * 1000 / 550);
+    kwp = panel * .55;
+    var uretim = kwp * verim, yillikTuk = kwhAy * 12, oran = Math.min(1, uretim / yillikTuk);
     document.getElementById('tutar').textContent = tl(f);
-    document.getElementById('s-guc').textContent = kwp.toLocaleString('tr-TR') + ' kWp';
+    document.getElementById('s-guc').textContent = sayi(kwp, 1) + ' kWp';
     document.getElementById('s-panel').textContent = panel + ' adet';
-    document.getElementById('s-alan').textContent = Math.ceil(panel * 2.2) + ' m²';
-    document.getElementById('s-tuketim').textContent = Math.round(kwhAy).toLocaleString('tr-TR') + ' kWh';
+    document.getElementById('s-alan').textContent = Math.ceil(panel * 2.6) + ' m²';
+    document.getElementById('s-uretim').textContent = sayi(Math.round(uretim / 10) * 10) + ' kWh';
+    document.getElementById('s-oran').textContent = '%' + Math.round(oran * 100);
+    document.getElementById('s-tasarruf').textContent = tl(Math.round(Math.min(uretim, yillikTuk) * 3.6 / 500) * 500);
+    var aylik = AY.map(function (a) { return uretim * a; }), ust = Math.max(Math.max.apply(null, aylik), kwhAy) * 1.1;
+    cubuklar.forEach(function (c, i) { c.style.height = (aylik[i] / ust * 100) + '%'; c.title = Math.round(aylik[i]) + ' kWh'; });
+    cizgi.style.bottom = (kwhAy / ust * 100) + '%';
   }
-  k.addEventListener('input', hesapla); hesapla();
+  k.addEventListener('input', hesapla); il.addEventListener('change', hesapla);
+  document.querySelectorAll('[name=yon]').forEach(function (r) { r.addEventListener('change', hesapla); });
+  hesapla();
 
-  // Form: hiçbir yere gönderilmez
-  var form = document.getElementById('kesif'), hata = document.getElementById('hata');
+  // Çok adımlı form: hiçbir yere gönderilmez
+  var form = document.getElementById('kesif'), hata = document.getElementById('hata'), adim = 1;
+  var adimlar = [].slice.call(form.querySelectorAll('.adim')), cizgiler = [].slice.call(document.querySelectorAll('.ilerleme i'));
+  var geri = document.getElementById('geri'), ileri = document.getElementById('ileri');
+  function goster(n, odak) {
+    adim = n; hata.textContent = '';
+    adimlar.forEach(function (a) { a.hidden = +a.dataset.adim !== n; });
+    cizgiler.forEach(function (c, i) { c.classList.toggle('on', i < n); });
+    document.getElementById('adim-y').textContent = 'Adım ' + n + ' / 3';
+    geri.hidden = n === 1; ileri.textContent = n === 3 ? 'Ücretsiz keşif iste' : 'Devam et';
+    if (odak) { var el = adimlar[n - 1].querySelector('select,input:not([type=radio])'); if (el) el.focus(); }
+  }
+  geri.addEventListener('click', function () { goster(adim - 1, true); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (adim === 2 && (!form.il.value || !form.fatura.value)) { hata.textContent = 'İl ve fatura aralığını seçin.'; (form.il.value ? form.fatura : form.il).focus(); return; }
+    if (adim < 3) { goster(adim + 1, true); return; }
     if (!form.ad.value.trim() || form.tel.value.replace(/\D/g, '').length < 10) { hata.textContent = 'Ad soyad ve geçerli bir telefon numarası gerekli.'; (form.ad.value.trim() ? form.tel : form.ad).focus(); return; }
     if (!form.onay.checked) { hata.textContent = 'Devam etmek için onay kutusunu işaretleyin.'; form.onay.focus(); return; }
+    document.getElementById('ozet').innerHTML = '<b>' + form.ad.value.trim().replace(/</g, '&lt;') + '</b><br>' + form.tur.value + ' · ' + form.il.value + ' · ' + form.fatura.value + ' · ' + form.cati.value + ' çatı';
     document.getElementById('form-alan').hidden = true;
     document.getElementById('tesekkur').hidden = false;
   });
 
+  // Paket ve hesap butonları formu önceden doldurur
+  document.querySelectorAll('[data-tur]').forEach(function (b) {
+    b.addEventListener('click', function () { var r = form.querySelector('[name=tur][value="' + b.dataset.tur + '"]'); if (r) r.checked = true; goster(1); });
+  });
+  document.getElementById('hesap-kesif').addEventListener('click', function () {
+    var f = +k.value, s = f < 1500 ? 1 : f < 3000 ? 2 : f < 6000 ? 3 : f < 15000 ? 4 : 5;
+    form.fatura.selectedIndex = s; form.il.value = il.options[il.selectedIndex].text; goster(2);
+  });
+
   // Telefonda form görünürken alttaki sabit butonu gizle
-  var y = document.getElementById('yapiskan'), hedefler = [document.getElementById('form'), document.querySelector('.son')], gorunen = new Set();
+  var y = document.getElementById('yapiskan'), gorunen = new Set();
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.isIntersecting ? gorunen.add(e.target) : gorunen.delete(e.target); });
       y.classList.toggle('gizli', gorunen.size > 0);
     }, { threshold: .15 });
-    hedefler.forEach(function (h) { io.observe(h); });
+    [document.getElementById('form'), document.querySelector('.son')].forEach(function (h) { io.observe(h); });
   }
 })();
 </script>
