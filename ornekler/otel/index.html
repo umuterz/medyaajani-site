@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kekik Taş Ev · Alaçatı butik otel · Örnek otel sitesi</title>
+<meta name="description" content="Medya Ajanı örnek tasarımı: butik otel sitesi. Türkçe/İngilizce, oda tipleri, tarih ve kişiye göre fiyat hesaplayan direkt rezervasyon talebi, Alaçatı rehberi.">
+<meta name="robots" content="noindex">
+<meta name="ornek-ad" content="Butik otel">
+<meta name="theme-color" content="#1F2A33">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<style>
+:root{--kirec:#F6F1E9;--tas:#E7DECF;--tas2:#D6C9B4;--murekkep:#1F2A33;--ege:#2F5C7A;--ege2:#244A63;--begonvil:#A8326E;--zeytin:#6E7A4E;--gri:#6B6B66;--beyaz:#FFFDFA;
+  --serif:"Hoefler Text",Baskerville,"Libre Baskerville","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--kirec);color:var(--murekkep);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.kap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.08}
+.etk{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--begonvil)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:2px;font:600 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--murekkep);background:transparent;color:var(--murekkep);cursor:pointer;transition:background .2s,color .2s}
+.btn-d{background:var(--murekkep);color:var(--kirec)}
+.btn-d:hover{background:var(--ege2);border-color:var(--ege2)}
+.btn-c:hover{background:var(--murekkep);color:var(--kirec)}
+.btn-b{background:var(--begonvil);border-color:var(--begonvil);color:#fff}
+.btn-b:hover{background:#8E2A5D;border-color:#8E2A5D}
+
+/* Üst */
+.ust{position:sticky;top:0;z-index:25;background:rgba(246,241,233,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--tas)}
+.ust .kap{display:flex;align-items:center;gap:22px;height:74px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:34px;height:34px;color:var(--zeytin)}
+.logo b{display:block;font:400 24px/1 var(--serif);letter-spacing:.01em}
+.logo small{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gri);margin-top:4px}
+.ust nav{display:flex;gap:2px;margin-left:auto}
+.ust nav a{text-decoration:none;font-size:14.5px;padding:8px 12px}
+.ust nav a:hover{color:var(--begonvil)}
+.dil{display:flex;border:1px solid var(--tas2);border-radius:2px;overflow:hidden}
+.dil button{font:600 12.5px var(--sans);letter-spacing:.06em;padding:7px 10px;border:0;background:transparent;color:var(--gri);cursor:pointer}
+.dil button[aria-pressed=true]{background:var(--murekkep);color:var(--kirec)}
+.ust .btn{padding:12px 18px;font-size:13px}
+
+/* Hero */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,28,34,.15) 0%,rgba(20,28,34,.05) 35%,rgba(20,28,34,.75) 100%)}
+.hero .kap{position:relative;z-index:2;width:100%;padding-bottom:clamp(110px,12vw,140px)}
+.hero .etk{color:#F3C9DD}
+.hero h1{font-size:clamp(42px,6.2vw,88px);max-width:16ch;margin-top:16px}
+.hero p{font-size:clamp(17px,1.4vw,19.5px);max-width:46ch;margin-top:16px;color:#F1ECE4}
+.arama{position:relative;z-index:3;margin-top:-70px}
+.arama form{background:var(--beyaz);border:1px solid var(--tas);box-shadow:0 30px 60px -34px rgba(31,42,51,.55);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:stretch}
+.arama label{display:grid;gap:4px;padding:16px 20px;border-right:1px solid var(--tas);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gri)}
+.arama input,.arama select{font:400 17px var(--sans);letter-spacing:0;text-transform:none;color:var(--murekkep);border:0;background:transparent;padding:2px 0;width:100%}
+.arama input:focus,.arama select:focus{outline:2px solid var(--ege);outline-offset:2px}
+.arama .btn{border-radius:0;padding:0 30px}
+
+/* Şerit */
+.serit{padding:30px 0 0}
+.serit ul{list-style:none;display:flex;justify-content:center;gap:12px 36px;flex-wrap:wrap;font-size:14.5px;color:var(--gri)}
+.serit li{display:flex;align-items:center;gap:8px}
+.serit svg{width:18px;height:18px;color:var(--zeytin)}
+
+/* Bölümler */
+.bolum{padding:clamp(72px,9vw,120px) 0}
+.tas-bg{background:var(--tas)}
+.koyu{background:var(--murekkep);color:var(--kirec)}
+.koyu .etk{color:#E9A6C6}
+.bas{max-width:640px;margin-bottom:44px}
+.bas h2{font-size:clamp(36px,4.4vw,58px);margin-top:14px}
+.bas p{color:var(--gri);margin-top:14px}
+.koyu .bas p{color:#B9C2C9}
+
+/* Ev */
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.ev .fotolar{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:end}
+.ev .fotolar img{width:100%;height:auto;object-fit:cover}
+.ev .fotolar img:first-child{aspect-ratio:3/4}
+.ev .fotolar img:last-child{aspect-ratio:3/4.4;margin-bottom:-40px}
+.ev h2{font-size:clamp(36px,4.2vw,56px);margin-top:14px}
+.ev>div>p{color:var(--gri);margin-top:16px;max-width:50ch}
+.rakam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px;border-top:1px solid var(--tas2);padding-top:22px}
+.rakam b{display:block;font:400 40px/1 var(--serif)}
+.rakam span{font-size:14px;color:var(--gri)}
+
+/* Odalar */
+.odalar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.oda{background:var(--beyaz);border:1px solid var(--tas2);display:flex;flex-direction:column}
+.oda img{width:100%;height:auto;aspect-ratio:16/10.5;object-fit:cover}
+.oda .ic{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.oda h3{font-size:30px}
+.oda .bilgi{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--gri)}
+.oda .bilgi span{display:flex;align-items:center;gap:6px}
+.oda .bilgi svg{width:16px;height:16px;color:var(--zeytin)}
+.oda p{color:var(--gri);font-size:15.5px}
+.oda .alt{margin-top:auto;padding-top:16px;border-top:1px solid var(--tas);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.oda .alt small{display:block;font-size:12.5px;color:var(--gri)}
+.oda .alt b{font:400 26px/1 var(--serif)}
+.oda .btn{padding:12px 16px;font-size:12.5px}
+.dahil{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14.5px;color:var(--gri);justify-content:center}
+.dahil span{display:flex;align-items:center;gap:7px}
+.dahil svg{width:17px;height:17px;color:var(--zeytin)}
+
+/* Rezervasyon aracı */
+.rez{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
+.rez-sol{background:var(--beyaz);border:1px solid var(--tas2);padding:clamp(22px,3vw,34px);display:grid;gap:18px}
+.alan{display:grid;gap:6px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gri)}
+.alan input,.alan select,.alan textarea{font:400 16px var(--sans);letter-spacing:0;text-transform:none;padding:12px 14px;border:1px solid var(--tas2);background:var(--kirec);color:var(--murekkep);width:100%;border-radius:2px}
+.alan input:focus,.alan select:focus,.alan textarea:focus{outline:2px solid var(--ege);outline-offset:1px}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.oda-sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.oda-sec label{position:relative;cursor:pointer;display:block}
+.oda-sec input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.oda-sec span{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:center;border:1px solid var(--tas2);padding:8px;background:var(--kirec);transition:border-color .2s}
+.oda-sec img{grid-row:1/3;width:56px;height:56px;object-fit:cover}
+.oda-sec b{font:400 18px/1.15 var(--serif)}
+.oda-sec small{font-size:12.5px;color:var(--gri)}
+.oda-sec small.az{color:var(--begonvil);font-weight:600}
+.oda-sec small.dolu{color:#9A3B2A;font-weight:600}
+.oda-sec input:checked+span{border-color:var(--murekkep);background:var(--beyaz);box-shadow:inset 0 0 0 1px var(--murekkep)}
+.oda-sec input:focus-visible+span{outline:2px solid var(--ege);outline-offset:2px}
+.oda-sec input:disabled+span{opacity:.5;cursor:not-allowed}
+.ozet{background:var(--murekkep);color:var(--kirec);padding:clamp(22px,3vw,34px);display:grid;gap:14px;position:sticky;top:96px}
+.ozet h3{font-size:28px}
+.ozet .satir{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#C7CED3;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px}
+.ozet .satir b{color:#fff;font-weight:600}
+.ozet .ota{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:#9FAAB2}
+.ozet .ota s{color:#9FAAB2}
+.ozet .toplam{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ozet .toplam span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C7CED3}
+.ozet .toplam b{font:400 40px/1 var(--serif)}
+.kazanc{background:var(--begonvil);color:#fff;padding:10px 14px;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.uyari{background:rgba(255,255,255,.08);padding:12px 14px;font-size:14.5px;color:#F3C9DD}
+.ozet .not{font-size:12.5px;color:#9FAAB2}
+.ozet .btn{border-color:var(--kirec)}
+.hata{color:#9A3B2A;font-size:14px}
+.hata:empty{display:none}
+.sonuc{background:var(--kirec);border:1px dashed var(--tas2);padding:16px;font-size:15px}
+.sonuc pre{white-space:pre-wrap;font:500 13.5px/1.55 ui-monospace,Menlo,monospace;margin:10px 0;color:var(--ege2)}
+.sonuc small{color:var(--gri)}
+
+/* Kahvaltı */
+.kahvalti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.kahvalti img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover}
+.kahvalti h2{font-size:clamp(36px,4.2vw,56px);margin-top:14px}
+.kahvalti>div>p{color:#B9C2C9;margin-top:16px;max-width:48ch}
+.kahvalti ul{list-style:none;margin-top:24px;display:grid;gap:0}
+.kahvalti li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15.5px}
+.kahvalti li span:last-child{color:#B9C2C9;text-align:right}
+
+/* Galeri */
+.galeri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px}
+.galeri figure{position:relative;overflow:hidden}
+.galeri img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.galeri figure:hover img{transform:scale(1.04)}
+.galeri .b{grid-column:span 2;grid-row:span 2}
+.galeri .u{grid-row:span 2}
+.galeri figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,253,250,.94);padding:5px 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+
+/* Alaçatı */
+.rehber{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.mesafe{list-style:none;border-top:1px solid var(--tas2)}
+.mesafe li{display:flex;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid var(--tas2)}
+.mesafe li b{font-weight:600}
+.mesafe li span{color:var(--gri);white-space:nowrap}
+.oneri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.on{background:var(--beyaz);border:1px solid var(--tas2);padding:20px}
+.on small{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--begonvil)}
+.on h3{font-size:23px;margin:8px 0 6px}
+.on p{font-size:14.5px;color:var(--gri)}
+.transfer{margin-top:14px;grid-column:1/-1;background:var(--ege);color:#fff;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.transfer b{font:400 24px var(--serif)}
+.transfer p{color:#D4E2EC;font-size:14.5px}
+.transfer .btn{border-color:#fff;color:#fff}
+.transfer .btn:hover{background:#fff;color:var(--ege)}
+
+/* Politikalar */
+.politika{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pol{border-top:1px solid var(--murekkep);padding-top:16px}
+.pol b{display:block;font:400 22px var(--serif)}
+.pol p{font-size:14.5px;color:var(--gri);margin-top:6px}
+
+/* SSS */
+.sss-iz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px)}
+details{border-bottom:1px solid var(--tas2)}
+summary{cursor:pointer;list-style:none;font:400 22px/1.3 var(--serif);padding:20px 44px 20px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font:300 28px/1 var(--sans);color:var(--begonvil)}
+details[open] summary::after{content:"–"}
+details p{color:var(--gri);padding:0 0 20px}
+
+/* İletişim */
+.iletisim{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:stretch}
+.kanallar{display:grid;gap:12px;align-content:start}
+.kanal{display:flex;gap:14px;align-items:center;background:var(--beyaz);border:1px solid var(--tas2);padding:16px 18px;text-decoration:none}
+.kanal svg{width:22px;height:22px;color:var(--ege);flex:none}
+.kanal small{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gri)}
+.kanal b{font-weight:600}
+.harita{border:1px solid var(--tas2);background:#E9E2D4;overflow:hidden}
+.harita svg{width:100%;height:100%;min-height:300px;object-fit:cover}
+
+footer{background:var(--murekkep);color:#9FAAB2;padding:56px 0 40px;font-size:14px}
+.alt-iz{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+footer .logo b{color:var(--kirec);font-size:28px}
+footer h4{font:600 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#E9A6C6;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.telif{border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.alt-bar{display:none}
+
+@media (max-width:1080px){
+  .ust nav{display:none}
+  .dil{margin-left:auto}
+  .galeri{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .galeri .b{grid-column:span 3}
+  .politika{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .alt-iz{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .arama form{grid-template-columns:1fr 1fr}
+  .arama label:nth-child(2){border-right:0}
+  .arama label{border-bottom:1px solid var(--tas)}
+  .arama .btn{grid-column:1/-1;padding:18px}
+  .ev,.rez,.kahvalti,.rehber,.sss-iz,.iletisim{grid-template-columns:1fr}
+  .odalar{grid-template-columns:1fr}
+  .ozet{position:static}
+  .ev .fotolar img:last-child{margin-bottom:0}
+  .alt-bar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:30;background:var(--murekkep);padding:6px;gap:6px;box-shadow:0 14px 34px -12px rgba(0,0,0,.5)}
+  .alt-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--kirec);text-decoration:none;font-weight:600;font-size:14px;padding:13px 6px}
+  .alt-bar a:last-child{background:var(--begonvil)}
+  .alt-bar svg{width:17px;height:17px}
+  footer{padding-bottom:100px}
+}
+@media (max-width:600px){
+  .ust .btn{display:none}
+  .logo small{display:none}
+  .logo b{font-size:21px}
+  .hero{min-height:560px}
+  .uc{grid-template-columns:1fr 1fr}
+  .uc .alan:last-child{grid-column:1/-1}
+  .iki,.oda-sec,.oneri{grid-template-columns:1fr}
+  .galeri{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .galeri .b{grid-column:span 2}
+  .galeri .u{grid-row:span 1}
+  .politika{grid-template-columns:1fr}
+  .alt-iz{grid-template-columns:1fr}
+  .rakam b{font-size:32px}
+  .oda h3{font-size:26px}
+  .arama label{padding:12px 14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.galeri img{transition:none}}
+</style>
+</head>
+<body>
+<header class="ust"><div class="kap">
+  <a class="logo" href="#"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M17 31V9"/><path d="M17 13c-3-1-6-3.5-6-7 3 0 6 2.5 6 7zM17 13c3-1 6-3.5 6-7-3 0-6 2.5-6 7zM17 20c-3.5-1-7-4-7-8 3.5 0 7 3 7 8zM17 20c3.5-1 7-4 7-8-3.5 0-7 3-7 8zM17 27c-3.5-1-7-4-7-8 3.5 0 7 3 7 8zM17 27c3.5-1 7-4 7-8-3.5 0-7 3-7 8z"/></svg><span><b>Kekik Taş Ev</b><small data-en="Boutique hotel · Alaçatı">Butik otel · Alaçatı</small></span></a>
+  <nav aria-label="Menü"><a href="#odalar" data-en="Rooms">Odalar</a><a href="#ev" data-en="The house">Ev</a><a href="#kahvalti" data-en="Breakfast">Kahvaltı</a><a href="#alacati" data-en="Alaçatı">Alaçatı</a><a href="#sss" data-en="FAQ">SSS</a></nav>
+  <div class="dil" role="group" aria-label="Dil / Language"><button type="button" data-dil="tr" aria-pressed="true">TR</button><button type="button" data-dil="en" aria-pressed="false">EN</button></div>
+  <a class="btn btn-d" href="#rezervasyon" data-en="Book direct">Rezervasyon</a>
+</div></header>
+
+<main>
+<section class="hero">
+  <img src="img/hero.jpg" alt="" width="1400" height="933" fetchpriority="high">
+  <div class="kap">
+    <span class="etk" data-en="Alaçatı · Çeşme · Since 2014">Alaçatı · Çeşme · 2014'ten beri</span>
+    <h1 data-en="A 130-year-old stone house with nine rooms.">130 yıllık bir taş evde, dokuz oda.</h1>
+    <p data-en="Two minutes' walk from the old bazaar, a quiet courtyard with a pool, homemade Aegean breakfast and mornings that start slowly.">Eski çarşıya iki dakika yürüme mesafesinde; havuzlu sessiz bir avlu, ev yapımı Ege kahvaltısı ve yavaş başlayan sabahlar.</p>
+  </div>
+</section>
+
+<div class="arama"><div class="kap">
+  <form id="arama-form" aria-label="Müsaitlik">
+    <label><span data-en="Check-in">Giriş</span><input type="date" id="a-giris"></label>
+    <label><span data-en="Check-out">Çıkış</span><input type="date" id="a-cikis"></label>
+    <label><span data-en="Guests">Misafir</span><select id="a-kisi"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+    <button class="btn btn-b" type="submit" data-en="Check availability">Müsaitlik</button>
+  </form>
+</div></div>
+
+<div class="serit"><div class="kap"><ul>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20l-8-8V4h8z"/><circle cx="8" cy="8" r="1.5"/></svg><span data-en="10% off when you book direct">Direkt rezervasyonda %10 indirim</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-en="Free cancellation up to 7 days before">7 gün öncesine kadar ücretsiz iptal</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4"/></svg><span data-en="Breakfast included">Kahvaltı dahil</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 12l4-4M3 12l4 4"/><path d="M21 6v12"/></svg><span data-en="Airport transfer on request">İsteğe bağlı havalimanı transferi</span></li>
+</ul></div></div>
+
+<section class="bolum" id="ev"><div class="kap ev">
+  <div class="fotolar">
+    <img src="img/kapi.jpg" alt="Taş duvarlı evin ahşap kapısı" width="1400" height="788" loading="lazy">
+    <img src="img/begonvil.jpg" alt="Taş duvardan sarkan begonviller" width="1400" height="2488" loading="lazy">
+  </div>
+  <div>
+    <span class="etk" data-en="The house">Ev</span>
+    <h2 data-en="We restored it stone by stone.">Taşını taşına, aslına uygun onardık.</h2>
+    <p data-en="The house was built in the 1890s by a Greek tobacco merchant. We spent two years restoring its stone walls, wooden ceilings and the old cistern in the courtyard, which is now our pool.">Ev, 1890'larda bir tütün tüccarı tarafından yaptırılmış. Taş duvarlarını, ahşap tavanlarını ve avludaki eski sarnıcı iki yılda onardık; sarnıç bugün havuzumuz.</p>
+    <p data-en="We are a family: Selin runs the house, her mother bakes for breakfast, and we are always around to suggest a beach or a dinner table.">Bir aile işletmesiyiz: evi Selin yönetiyor, kahvaltının hamur işleri annesinden. Hangi koya gidilir, akşam nerede yenir; sormanız yeterli.</p>
+    <div class="rakam">
+      <div><b>9</b><span data-en="rooms">oda</span></div>
+      <div><b>2</b><span data-en="min to the bazaar">dk çarşıya</span></div>
+      <div><b>1890</b><span data-en="year built">yapım yılı</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="bolum tas-bg" id="odalar"><div class="kap">
+  <div class="bas"><span class="etk" data-en="Rooms">Odalar</span><h2 data-en="Four room types, nine rooms.">Dört oda tipi, dokuz oda.</h2><p data-en="Every room has stone walls, linen sheets, air conditioning and a rain shower. Prices are per night for two, breakfast included.">Her odada taş duvar, keten çarşaf, klima ve yağmur duşu var. Fiyatlar iki kişilik gecelik ve kahvaltı dahildir.</p></div>
+  <div class="odalar">
+    <article class="oda">
+      <img src="img/oda-bahce.jpg" alt="Sade, aydınlık bahçe odası" width="1400" height="1050" loading="lazy">
+      <div class="ic">
+        <h3 data-en="Garden Room">Bahçe Oda</h3>
+        <div class="bilgi"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/></svg>22 m²</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span data-en="2 guests">2 kişi</span></span><span data-en="Queen bed · Garden view">Çift kişilik yatak · Bahçe manzarası</span></div>
+        <p data-en="On the ground floor, opening onto the lemon tree in the courtyard. Our quietest rooms.">Zemin katta, avludaki limon ağacına açılan odalar. Evin en sessiz köşesi.</p>
+        <div class="alt"><div><small data-en="per night from">gecelik</small><b data-fiyat="bahce">₺5.600</b></div><a class="btn btn-c" href="#rezervasyon" data-oda="bahce" data-en="Select">Seç</a></div>
+      </div>
+    </article>
+    <article class="oda">
+      <img src="img/oda-deluxe.jpg" alt="Taş duvarlı, ahşap tavanlı oda" width="1400" height="1050" loading="lazy">
+      <div class="ic">
+        <h3 data-en="Stone Deluxe">Taş Deluxe</h3>
+        <div class="bilgi"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/></svg>28 m²</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span data-en="2 guests">2 kişi</span></span><span data-en="King bed · Wooden ceiling">Geniş çift kişilik · Ahşap tavan</span></div>
+        <p data-en="Original stone walls and a 130-year-old wooden ceiling, with a reading corner by the window.">Orijinal taş duvarlar, 130 yıllık ahşap tavan ve pencere kenarında okuma köşesi.</p>
+        <div class="alt"><div><small data-en="per night from">gecelik</small><b data-fiyat="deluxe">₺6.900</b></div><a class="btn btn-c" href="#rezervasyon" data-oda="deluxe" data-en="Select">Seç</a></div>
+      </div>
+    </article>
+    <article class="oda">
+      <img src="img/oda-aile.jpg" alt="İki yataklı, renkli kilimli aile odası" width="1400" height="1473" loading="lazy">
+      <div class="ic">
+        <h3 data-en="Family Room">Aile Odası</h3>
+        <div class="bilgi"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/></svg>34 m²</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span data-en="up to 4 guests">4 kişiye kadar</span></span><span data-en="Double + two singles">Çift + iki tek yatak</span></div>
+        <p data-en="Arched alcove, two beds and a large window to the street. Baby cot available on request.">Kemerli nişi, iki yatağı ve sokağa bakan büyük penceresiyle. İstenirse bebek yatağı eklenir.</p>
+        <div class="alt"><div><small data-en="per night from">gecelik</small><b data-fiyat="aile">₺8.400</b></div><a class="btn btn-c" href="#rezervasyon" data-oda="aile" data-en="Select">Seç</a></div>
+      </div>
+    </article>
+    <article class="oda">
+      <img src="img/oda-suit.jpg" alt="Geniş pencereli, teraslı süit" width="1400" height="933" loading="lazy">
+      <div class="ic">
+        <h3 data-en="Terrace Suite">Teraslı Süit</h3>
+        <div class="bilgi"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/></svg>40 m²</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span data-en="2 + 1 guests">2 + 1 kişi</span></span><span data-en="Private terrace · Bathtub">Özel teras · Küvet</span></div>
+        <p data-en="The top floor, with a private terrace over the rooftops and the windmills. Breakfast can be served on your terrace.">Evin en üst katı; çatıların ve yel değirmenlerinin üzerine bakan özel teras. Kahvaltı terasınıza servis edilebilir.</p>
+        <div class="alt"><div><small data-en="per night from">gecelik</small><b data-fiyat="suit">₺10.400</b></div><a class="btn btn-c" href="#rezervasyon" data-oda="suit" data-en="Select">Seç</a></div>
+      </div>
+    </article>
+  </div>
+  <div class="dahil">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/></svg><span data-en="Fast Wi-Fi">Hızlı Wi-Fi</span></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg><span data-en="Air conditioning">Klima</span></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4h10v8a5 5 0 0 1-10 0z"/><path d="M12 17v4M8 21h8"/></svg><span data-en="Minibar with local wines">Yerel şaraplı minibar</span></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20c4-1 6-4 8-8s4-7 8-8"/><path d="M4 4c4 1 6 4 8 8"/></svg><span data-en="Natural toiletries">Doğal banyo ürünleri</span></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18h18M5 18V8l7-4 7 4v10"/></svg><span data-en="Beach towels and bags">Plaj havlusu ve çanta</span></span>
+  </div>
+</div></section>
+
+<section class="bolum" id="rezervasyon"><div class="kap">
+  <div class="bas"><span class="etk" data-en="Book direct">Direkt rezervasyon</span><h2 data-en="Choose your dates, see your price.">Tarihinizi seçin, fiyatınızı görün.</h2><p data-en="Booking with us directly is 10% cheaper than online platforms. We confirm by phone or e-mail within a few hours; no payment is taken on this page.">Bizden direkt ayırtmak online platformlardan %10 daha ucuz. Talebinizi birkaç saat içinde telefon ya da e-postayla onaylıyoruz; bu sayfada ödeme alınmaz.</p></div>
+  <div class="rez">
+    <form class="rez-sol" id="rez-form" novalidate>
+      <div class="uc">
+        <label class="alan"><span data-en="Check-in">Giriş</span><input type="date" id="giris" required></label>
+        <label class="alan"><span data-en="Check-out">Çıkış</span><input type="date" id="cikis" required></label>
+        <label class="alan"><span data-en="Guests">Misafir</span><select id="kisi"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+      </div>
+      <div>
+        <span class="alan" style="margin-bottom:8px" data-en="Room">Oda</span>
+        <div class="oda-sec" id="oda-sec">
+          <label><input type="radio" name="oda" value="bahce" checked><span><img src="img/oda-bahce.jpg" alt=""><b data-en="Garden Room">Bahçe Oda</b><small data-durum="bahce"></small></span></label>
+          <label><input type="radio" name="oda" value="deluxe"><span><img src="img/oda-deluxe.jpg" alt=""><b data-en="Stone Deluxe">Taş Deluxe</b><small data-durum="deluxe"></small></span></label>
+          <label><input type="radio" name="oda" value="aile"><span><img src="img/oda-aile.jpg" alt=""><b data-en="Family Room">Aile Odası</b><small data-durum="aile"></small></span></label>
+          <label><input type="radio" name="oda" value="suit"><span><img src="img/oda-suit.jpg" alt=""><b data-en="Terrace Suite">Teraslı Süit</b><small data-durum="suit"></small></span></label>
+        </div>
+      </div>
+      <div class="iki">
+        <label class="alan"><span data-en="Full name">Ad soyad</span><input name="ad" autocomplete="name" required></label>
+        <label class="alan"><span data-en="Phone or e-mail">Telefon ya da e-posta</span><input name="iletisim" autocomplete="email" required></label>
+      </div>
+      <label class="alan"><span data-en="Note (optional)">Not (isteğe bağlı)</span><textarea name="not" rows="2" id="not"></textarea></label>
+      <p class="hata" id="hata" role="alert"></p>
+      <button class="btn btn-d" type="submit" data-en="Send booking request">Rezervasyon talebi gönder</button>
+      <div class="sonuc" id="sonuc" hidden aria-live="polite"><b data-en="Your request">Talebiniz</b><pre id="mesaj"></pre><small data-en="This is a sample design: on a real site this request goes to the hotel by e-mail and WhatsApp. Nothing was sent.">Bu bir örnek tasarım: gerçek sitede talep otele e-posta ve WhatsApp ile düşer. Burada hiçbir bilgi gönderilmedi.</small></div>
+    </form>
+    <aside class="ozet" aria-live="polite">
+      <h3 id="o-oda">Bahçe Oda</h3>
+      <div class="satir"><span data-en="Dates">Tarih</span><b id="o-tarih">—</b></div>
+      <div class="satir"><span data-en="Nights">Gece</span><b id="o-gece">—</b></div>
+      <div class="satir"><span data-en="Average per night">Ortalama gecelik</span><b id="o-gecelik">—</b></div>
+      <div class="ota"><span data-en="On online platforms">Online platformlarda</span><s id="o-ota">—</s></div>
+      <div class="toplam"><span data-en="Direct price">Direkt fiyat</span><b id="o-toplam">—</b></div>
+      <div class="kazanc" id="o-kazanc"><span data-en="You save">Kazancınız</span><b id="o-fark">—</b></div>
+      <p class="uyari" id="o-uyari" hidden></p>
+      <p class="not" data-en="Breakfast and taxes included. Sample prices; final price is confirmed by the hotel.">Kahvaltı ve vergiler dahil. Örnek fiyatlardır; kesin fiyat otel tarafından onaylanır.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="bolum koyu" id="kahvalti"><div class="kap kahvalti">
+  <img src="img/kahvalti.jpg" alt="Meyve ve hamur işleriyle kurulmuş kahvaltı masası" width="1400" height="933" loading="lazy">
+  <div>
+    <span class="etk" data-en="Breakfast">Kahvaltı</span>
+    <h2 data-en="Breakfast in the courtyard, until noon.">Avluda, öğlene kadar kahvaltı.</h2>
+    <p data-en="Everything on the table comes from within 20 kilometres: herbs from the village market, cheeses from Urla, olive oil from our own trees and pastries from Selin's mother.">Masadaki her şey 20 kilometre içinden: otlar köy pazarından, peynirler Urla'dan, zeytinyağı kendi ağaçlarımızdan, hamur işleri Selin'in annesinden.</p>
+    <ul>
+      <li><span data-en="Served">Servis</span><span data-en="08:30 – 12:00, every day">08:30 – 12:00, her gün</span></li>
+      <li><span data-en="Where">Nerede</span><span data-en="Courtyard, or your terrace in the suite">Avluda ya da süitte terasınızda</span></li>
+      <li><span data-en="Diets">Diyet</span><span data-en="Vegan and gluten-free on request">Vegan ve glutensiz seçenek, önceden haber verin</span></li>
+      <li><span data-en="Also">Ayrıca</span><span data-en="Picnic basket for the beach">Plaj için piknik sepeti</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="bolum"><div class="kap">
+  <div class="bas"><span class="etk" data-en="Gallery">Galeri</span><h2 data-en="Courtyard, pool and the streets around.">Avlu, havuz ve etraftaki sokaklar.</h2></div>
+  <div class="galeri">
+    <figure class="b"><img src="img/havuz.jpg" alt="Yeşillikler içinde havuzlu avlu" width="1400" height="788" loading="lazy"><figcaption data-en="Courtyard pool">Avlu havuzu</figcaption></figure>
+    <figure class="u"><img src="img/sokak.jpg" alt="Begonvilli taş sokak ve beyaz bank" width="1400" height="2099" loading="lazy"><figcaption data-en="Our street">Sokağımız</figcaption></figure>
+    <figure><img src="img/teras.jpg" alt="Deniz manzaralı beyaz teras" width="1400" height="933" loading="lazy"><figcaption data-en="Terrace">Teras</figcaption></figure>
+    <figure><img src="img/banyo.jpg" alt="Taş banyoda küvet" width="1400" height="2100" loading="lazy"><figcaption data-en="Suite bathroom">Süit banyosu</figcaption></figure>
+    <figure class="u"><img src="img/havuz2.jpg" alt="Havuz başındaki şezlonglar" width="1400" height="2100" loading="lazy"><figcaption data-en="Sun loungers">Şezlonglar</figcaption></figure>
+    <figure><img src="img/cephe.jpg" alt="Taş evlerle dolu güneşli sokak" width="1400" height="788" loading="lazy"><figcaption data-en="Old town">Eski Alaçatı</figcaption></figure>
+    <figure><img src="img/oda-deluxe.jpg" alt="Taş Deluxe oda" width="1400" height="1050" loading="lazy"><figcaption data-en="Stone Deluxe">Taş Deluxe</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="bolum tas-bg" id="alacati"><div class="kap rehber">
+  <div>
+    <div class="bas" style="margin-bottom:26px"><span class="etk" data-en="Around us">Çevremiz</span><h2 data-en="Leave the car, walk to everything.">Arabayı bırakın, her yere yürüyün.</h2></div>
+    <ul class="mesafe">
+      <li><b data-en="Old bazaar and restaurants">Eski çarşı ve restoranlar</b><span data-en="2 min walk">2 dk yürüme</span></li>
+      <li><b data-en="Windmills hill">Yel değirmenleri</b><span data-en="8 min walk">8 dk yürüme</span></li>
+      <li><b data-en="Windsurf beach">Sörf plajı</b><span data-en="approx. 4 km">yaklaşık 4 km</span></li>
+      <li><b data-en="Ilıca beach">Ilıca plajı</b><span data-en="approx. 6 km">yaklaşık 6 km</span></li>
+      <li><b data-en="Çeşme marina">Çeşme marina</b><span data-en="approx. 10 km">yaklaşık 10 km</span></li>
+      <li><b data-en="İzmir Airport (ADB)">İzmir Havalimanı (ADB)</b><span data-en="approx. 1 hr drive">yaklaşık 1 saat</span></li>
+    </ul>
+  </div>
+  <div class="oneri">
+    <div class="on"><small data-en="Morning">Sabah</small><h3 data-en="Quiet coves">Sakin koylar</h3><p data-en="Before 11, the small coves towards Ildırı are almost empty. We pack your picnic basket.">Saat 11'den önce Ildırı tarafındaki küçük koylar neredeyse boş. Piknik sepetinizi biz hazırlarız.</p></div>
+    <div class="on"><small data-en="Afternoon">Öğleden sonra</small><h3 data-en="Wind and water">Rüzgâr ve su</h3><p data-en="Beginner windsurf lessons at the surf beach. We can book a lesson with a school we trust.">Sörf plajında başlangıç dersleri. Güvendiğimiz bir okulla ders ayarlayabiliriz.</p></div>
+    <div class="on"><small data-en="Evening">Akşam</small><h3 data-en="Dinner tables">Akşam sofraları</h3><p data-en="Our list of meyhanes and restaurants, with the ones locals go to. Ask us to reserve.">Mahallelinin gittikleri dahil meyhane ve restoran listemiz. Yer ayırtmayı bize bırakın.</p></div>
+    <div class="on"><small data-en="Spring">Bahar</small><h3 data-en="Herb festival">Ot festivali</h3><p data-en="Every April the town celebrates wild Aegean herbs. Rooms fill early, book ahead.">Her nisan Alaçatı Ege otlarını kutluyor. Odalar erken doluyor, önceden ayırtın.</p></div>
+    <div class="transfer"><div><b data-en="Airport transfer">Havalimanı transferi</b><p data-en="Private car from İzmir Airport, waiting with your name.">İzmir Havalimanı'ndan, isminizle karşılayan özel araç.</p></div><a class="btn" href="#rezervasyon" id="transfer-btn" data-en="Add to my request">Talebime ekle</a></div>
+  </div>
+</div></section>
+
+<section class="bolum"><div class="kap">
+  <div class="bas"><span class="etk" data-en="Good to know">Bilmeniz gerekenler</span><h2 data-en="House rules">Ev kuralları</h2></div>
+  <div class="politika">
+    <div class="pol"><b data-en="Check-in 14:00">Giriş 14:00</b><p data-en="Check-out 11:00. Luggage can stay with us; the courtyard is yours until evening.">Çıkış 11:00. Bavulunuz bizde kalabilir, akşama kadar avlu sizin.</p></div>
+    <div class="pol"><b data-en="Children">Çocuklar</b><p data-en="Children of all ages are welcome. Under 6 stay free in the parents' room.">Her yaştan çocuk kabul ediyoruz. 6 yaş altı ebeveyn odasında ücretsiz.</p></div>
+    <div class="pol"><b data-en="Pets">Evcil hayvan</b><p data-en="Small dogs are welcome in Garden Rooms; please let us know in advance.">Küçük köpekler Bahçe Odalarda kalabilir; önceden haber verin.</p></div>
+    <div class="pol"><b data-en="Season">Sezon</b><p data-en="Open 1 April – 31 October. Off-season stays for groups on request.">1 Nisan – 31 Ekim arası açığız. Kış aylarında grup talepleri için yazın.</p></div>
+  </div>
+</div></section>
+
+<section class="bolum tas-bg" id="sss"><div class="kap sss-iz">
+  <div class="bas"><span class="etk" data-en="FAQ">SSS</span><h2 data-en="Before you come">Gelmeden önce</h2><p data-en="Can't find your answer? Write to us on WhatsApp, we reply fast.">Cevabını bulamadınız mı? WhatsApp'tan yazın, hızlı döneriz.</p></div>
+  <div>
+    <details><summary data-en="Why is booking direct cheaper?">Direkt rezervasyon neden daha ucuz?</summary><p data-en="Online platforms take a commission of around 15–20%. When you book with us, we share that saving with you as a 10% discount.">Online platformlar her rezervasyondan yaklaşık %15–20 komisyon alıyor. Bize direkt yazdığınızda bu farkı %10 indirim olarak sizinle paylaşıyoruz.</p></details>
+    <details><summary data-en="How do I pay?">Ödemeyi nasıl yapıyorum?</summary><p data-en="After we confirm, we send a secure payment link for a 30% deposit. The rest is paid at check-in by card or cash.">Onayladıktan sonra %30 ön ödeme için güvenli bir ödeme bağlantısı gönderiyoruz. Kalanı girişte kartla ya da nakit ödenir.</p></details>
+    <details><summary data-en="Is there parking?">Otopark var mı?</summary><p data-en="The old town is car-free in summer evenings. There is a paid car park 3 minutes away; we help with your bags.">Eski çarşı yaz akşamları araç trafiğine kapalı. 3 dakika ötede ücretli otopark var; bavullarınızı biz taşıyoruz.</p></details>
+    <details><summary data-en="Is it noisy in summer?">Yazın gürültülü olur mu?</summary><p data-en="Our street is a quiet side street. Garden Rooms face the courtyard and are the quietest; we provide earplugs in every room.">Sokağımız ara bir sokak. Bahçe Odalar avluya baktığı için en sessiz odalar; her odada kulak tıkacı da var.</p></details>
+    <details><summary data-en="Can I cancel?">İptal edebilir miyim?</summary><p data-en="Free cancellation up to 7 days before arrival. After that the deposit is kept, or you can move your dates once.">Girişten 7 gün öncesine kadar ücretsiz. Sonrasında ön ödeme iade edilmez, ancak tarihinizi bir kez değiştirebilirsiniz.</p></details>
+  </div>
+</div></section>
+
+<section class="bolum" id="iletisim"><div class="kap iletisim">
+  <div>
+    <div class="bas" style="margin-bottom:24px"><span class="etk" data-en="Contact">İletişim</span><h2 data-en="Find us">Bize ulaşın</h2></div>
+    <div class="kanallar">
+      <a class="kanal" href="#rezervasyon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span><small>WhatsApp</small><b>0 (000) 000 00 00</b></span></a>
+      <a class="kanal" href="#rezervasyon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small data-en="E-mail">E-posta</small><b>merhaba@kekiktasev.example</b></span></a>
+      <a class="kanal" href="#iletisim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small data-en="Address">Adres</small><b>Hacımemiş Mah. Örnek Sok. No: 12, Alaçatı · Çeşme / İzmir</b></span></a>
+    </div>
+  </div>
+  <div class="harita">
+    <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Otelin Alaçatı'daki konumunu gösteren sade harita">
+      <rect width="640" height="420" fill="#E9E2D4"/>
+      <path d="M0 330c90-20 160 10 250-8s170-40 260-20 100 18 130 14V420H0z" fill="#BFD2DE"/>
+      <g stroke="#F6F1E9" stroke-width="14" stroke-linecap="round"><path d="M-10 120c120 10 250-10 400 0s180 20 260 10M180 -10c10 90-10 200 10 330M420 -10c-10 120 10 220-10 320"/></g>
+      <g stroke="#F6F1E9" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M60 200h500M300 -10v320M100 60l120 80M480 60l-80 120"/></g>
+      <g fill="#D6C9B4"><rect x="230" y="150" width="40" height="30"/><rect x="330" y="140" width="50" height="26"/><rect x="220" y="215" width="44" height="30"/><rect x="340" y="220" width="36" height="34"/></g>
+      <g fill="#6E7A4E"><circle cx="520" cy="80" r="7"/><circle cx="540" cy="96" r="7"/><circle cx="560" cy="74" r="7"/></g>
+      <text x="540" y="56" font-family="Inter,sans-serif" font-size="12" fill="#6B6B66" text-anchor="middle" data-harita="degirmen">Yel değirmenleri</text>
+      <text x="380" y="370" font-family="Inter,sans-serif" font-size="13" fill="#4F6F84" font-style="italic" data-harita="koy">Alaçatı Koyu</text>
+      <rect x="320" y="186" width="70" height="26" fill="#FFFDFA"/><text x="355" y="203" font-family="Inter,sans-serif" font-size="11.5" fill="#1F2A33" text-anchor="middle" data-harita="carsi">Eski çarşı</text>
+      <circle cx="270" cy="190" r="30" fill="#A8326E" opacity=".18"/>
+      <path d="M270 142a24 24 0 0 0-24 24c0 18 24 40 24 40s24-22 24-40a24 24 0 0 0-24-24z" fill="#A8326E"/>
+      <circle cx="270" cy="166" r="8" fill="#F6F1E9"/>
+    </svg>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="kap">
+  <div class="alt-iz">
+    <div><span class="logo"><span><b>Kekik Taş Ev</b></span></span><p style="margin-top:12px;max-width:34ch" data-en="A nine-room stone house hotel in the old town of Alaçatı.">Alaçatı'nın eski çarşısında dokuz odalı bir taş ev otel.</p></div>
+    <div><h4 data-en="Stay">Konaklama</h4><ul><li><a href="#odalar" data-en="Rooms">Odalar</a></li><li><a href="#rezervasyon" data-en="Book direct">Direkt rezervasyon</a></li><li><a href="#kahvalti" data-en="Breakfast">Kahvaltı</a></li></ul></div>
+    <div><h4 data-en="Explore">Keşfet</h4><ul><li><a href="#alacati" data-en="Around us">Çevremiz</a></li><li><a href="#alacati" data-en="Airport transfer">Havalimanı transferi</a></li><li><a href="#sss" data-en="FAQ">SSS</a></li></ul></div>
+    <div><h4 data-en="Contact">İletişim</h4><ul><li>0 (000) 000 00 00</li><li>merhaba@kekiktasev.example</li><li>Instagram · @kekiktasev.ornek</li></ul></div>
+  </div>
+  <div class="telif"><span data-en="© Kekik Taş Ev · sample business · Tourism certificate no: 00000 (sample)">© Kekik Taş Ev · örnek işletme · Turizm işletme belgesi no: 00000 (örnek)</span><span data-en="Prices and content are samples.">Fiyatlar ve içerikler örnektir.</span></div>
+</div></footer>
+
+<nav class="alt-bar" aria-label="Hızlı işlemler">
+  <a href="#iletisim"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a>
+  <a href="#rezervasyon" data-en="Check prices">Fiyat gör</a>
+</nav>
+
+<script>
+(function () {
+  var dil = 'tr';
+  var M = {
+    tr: { odalar: { bahce: 'Bahçe Oda', deluxe: 'Taş Deluxe', aile: 'Aile Odası', suit: 'Teraslı Süit' }, musait: 'Müsait', az: 'Son 1 oda', dolu: 'Bu tarihlerde dolu', fazla: 'Bu oda en fazla {n} kişi', gece: ' gece', kapali: 'Kış döneminde kapalıyız (1 Nisan – 31 Ekim arası açığız). Grup talepleri için yazabilirsiniz.', tarihHata: 'Çıkış tarihi girişten sonra olmalı.', uzun: 'Online talep en fazla 21 gece için; daha uzun konaklama için bize yazın.', eksik: 'Adınızı ve size ulaşabileceğimiz telefon ya da e-postayı yazın.', doluHata: 'Seçtiğiniz oda bu tarihlerde dolu, başka bir oda seçin.', not: 'Erken giriş, doğum günü, alerji…', transfer: 'Havalimanı transferi istiyorum.', mesaj: function (o) { return 'Merhaba, ' + o.tarih + ' (' + o.gece + ' gece) için ' + o.kisi + ' kişi ' + o.oda + ' rezervasyonu yapmak istiyorum.\nAd: ' + o.ad + '\nİletişim: ' + o.il + '\nDirekt fiyat: ' + o.toplam + (o.not ? '\nNot: ' + o.not : ''); }, yer: 'tr-TR', harita: { degirmen: 'Yel değirmenleri', koy: 'Alaçatı Koyu', carsi: 'Eski çarşı' } },
+    en: { odalar: { bahce: 'Garden Room', deluxe: 'Stone Deluxe', aile: 'Family Room', suit: 'Terrace Suite' }, musait: 'Available', az: 'Last room', dolu: 'Full on these dates', fazla: 'Max {n} guests in this room', gece: ' nights', kapali: 'We are closed in winter (open 1 April – 31 October). Group requests are welcome.', tarihHata: 'Check-out must be after check-in.', uzun: 'Online requests are for up to 21 nights; write to us for longer stays.', eksik: 'Please write your name and a phone number or e-mail.', doluHata: 'This room is full on your dates, please choose another.', not: 'Early check-in, birthday, allergies…', transfer: 'I would like an airport transfer.', mesaj: function (o) { return 'Hello, I would like to book the ' + o.oda + ' for ' + o.kisi + ' guests, ' + o.tarih + ' (' + o.gece + ' nights).\nName: ' + o.ad + '\nContact: ' + o.il + '\nDirect price: ' + o.toplam + (o.not ? '\nNote: ' + o.not : ''); }, yer: 'en-GB', harita: { degirmen: 'Windmills', koy: 'Alaçatı Bay', carsi: 'Old bazaar' } }
+  };
+  // Sezona göre gecelik (2 kişi, kahvaltı dahil): [orta sezon, yüksek sezon]
+  var FIYAT = { bahce: [5600, 7800], deluxe: [6900, 9600], aile: [8400, 11800], suit: [10400, 14500] };
+  var KAPASITE = { bahce: 2, deluxe: 2, aile: 4, suit: 3 };
+  var tl = function (n) { return '₺' + Math.round(n).toLocaleString('tr-TR'); };
+  var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var gunEkle = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  function sezon(d) { var m = d.getMonth(), g = d.getDate(); if (m < 3 || m > 9) return -1; if ((m === 5 && g >= 15) || m === 6 || m === 7 || (m === 8 && g <= 15)) return 1; return 0; }
+
+  var giris = document.getElementById('giris'), cikis = document.getElementById('cikis'), kisi = document.getElementById('kisi');
+  var bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+  var bas = gunEkle(bugun, 21); if (sezon(bas) < 0) bas = new Date((bas.getMonth() > 9 ? bas.getFullYear() + 1 : bas.getFullYear()) + '-06-12T00:00');
+  giris.min = cikis.min = iso(bugun); giris.value = iso(bas); cikis.value = iso(gunEkle(bas, 3));
+
+  function hesapla() {
+    var g = new Date(giris.value + 'T00:00'), c = new Date(cikis.value + 'T00:00'), k = +kisi.value, T = M[dil];
+    var uyari = document.getElementById('o-uyari'), oda = (document.querySelector('[name=oda]:checked') || {}).value;
+    uyari.hidden = true;
+    var gece = Math.round((c - g) / 864e5), kapali = false, tohum = g.getDate() * 3 + g.getMonth() * 7 + gece;
+    // Oda müsaitliği (örnek)
+    Object.keys(FIYAT).forEach(function (o, i) {
+      var r = (tohum + i * 4) % 9, el = document.querySelector('[data-durum="' + o + '"]'), inp = document.querySelector('[name=oda][value="' + o + '"]');
+      var sigmaz = k > KAPASITE[o], dolu = r === 0 && o !== 'bahce';
+      el.className = sigmaz || dolu ? 'dolu' : r < 3 ? 'az' : '';
+      el.textContent = sigmaz ? T.fazla.replace('{n}', KAPASITE[o]) : dolu ? T.dolu : (r < 3 ? T.az : T.musait) + ' · ' + tl(FIYAT[o][sezon(g) === 1 ? 1 : 0]);
+      inp.disabled = sigmaz || dolu;
+    });
+    var secili = document.querySelector('[name=oda]:checked');
+    if (!secili || secili.disabled) { var ilk = document.querySelector('[name=oda]:not(:disabled)'); if (ilk) { ilk.checked = true; secili = ilk; } }
+    oda = secili ? secili.value : 'bahce';
+    document.getElementById('o-oda').textContent = T.odalar[oda];
+    if (isNaN(gece) || gece < 1 || gece > 21) { ['o-gece', 'o-gecelik', 'o-ota', 'o-toplam', 'o-fark'].forEach(function (id) { document.getElementById(id).textContent = '—'; }); uyari.textContent = gece > 21 ? T.uzun : T.tarihHata; uyari.hidden = false; return null; }
+    var toplam = 0;
+    for (var i = 0; i < gece; i++) { var s = sezon(gunEkle(g, i)); if (s < 0) kapali = true; toplam += FIYAT[oda][s === 1 ? 1 : 0]; }
+    if (k > 2) toplam += (k - 2) * 1500 * gece;
+    var ota = toplam / .9;
+    var f = { day: 'numeric', month: 'short' };
+    document.getElementById('o-tarih').textContent = g.toLocaleDateString(T.yer, f) + ' – ' + c.toLocaleDateString(T.yer, f);
+    document.getElementById('o-gece').textContent = gece;
+    document.getElementById('o-gecelik').textContent = tl(toplam / gece);
+    document.getElementById('o-ota').textContent = tl(ota);
+    document.getElementById('o-toplam').textContent = tl(toplam);
+    document.getElementById('o-fark').textContent = tl(ota - toplam);
+    if (kapali) { uyari.textContent = T.kapali; uyari.hidden = false; }
+    return { gece: gece, toplam: tl(toplam), oda: T.odalar[oda], kapali: kapali, g: g, c: c };
+  }
+  [giris, cikis, kisi].forEach(function (el) { el.addEventListener('change', function () { if (el === giris && (cikis.value <= giris.value || (new Date(cikis.value) - new Date(giris.value)) / 864e5 > 21)) cikis.value = iso(gunEkle(new Date(giris.value + 'T00:00'), 2)); hesapla(); }); });
+  document.querySelectorAll('[name=oda]').forEach(function (r) { r.addEventListener('change', hesapla); });
+
+  // Üstteki arama çubuğu ve oda kartları
+  var aG = document.getElementById('a-giris'), aC = document.getElementById('a-cikis'), aK = document.getElementById('a-kisi');
+  aG.min = aC.min = giris.min; aG.value = giris.value; aC.value = cikis.value;
+  document.getElementById('arama-form').addEventListener('submit', function (e) {
+    e.preventDefault(); giris.value = aG.value; cikis.value = aC.value > aG.value ? aC.value : iso(gunEkle(new Date(aG.value + 'T00:00'), 2)); kisi.value = aK.value; hesapla();
+    document.getElementById('rezervasyon').scrollIntoView();
+  });
+  document.querySelectorAll('[data-oda]').forEach(function (b) {
+    b.addEventListener('click', function () { var r = document.querySelector('[name=oda][value="' + b.dataset.oda + '"]'); if (r && !r.disabled) { r.checked = true; hesapla(); } });
+  });
+  var not = document.getElementById('not');
+  document.getElementById('transfer-btn').addEventListener('click', function () { if (not.value.indexOf(M[dil].transfer) < 0) not.value = (not.value ? not.value + ' ' : '') + M[dil].transfer; });
+
+  // Talep: hiçbir yere gönderilmez
+  var form = document.getElementById('rez-form'), hata = document.getElementById('hata');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); hata.textContent = '';
+    var s = hesapla(); if (!s) return;
+    if (s.kapali) { hata.textContent = M[dil].kapali; return; }
+    if (!form.ad.value.trim() || !form.iletisim.value.trim()) { hata.textContent = M[dil].eksik; (form.ad.value.trim() ? form.iletisim : form.ad).focus(); return; }
+    var f = { day: 'numeric', month: 'long' };
+    document.getElementById('mesaj').textContent = M[dil].mesaj({ tarih: s.g.toLocaleDateString(M[dil].yer, f) + ' – ' + s.c.toLocaleDateString(M[dil].yer, f), gece: s.gece, kisi: kisi.value, oda: s.oda, ad: form.ad.value.trim(), il: form.iletisim.value.trim(), toplam: s.toplam, not: not.value.trim() });
+    document.getElementById('sonuc').hidden = false;
+  });
+
+  // Dil: TR / EN
+  var cevrilen = document.querySelectorAll('[data-en]');
+  cevrilen.forEach(function (el) { el.dataset.tr = el.innerHTML; });
+  function dilSec(d) {
+    dil = d; document.documentElement.lang = d;
+    cevrilen.forEach(function (el) { el.innerHTML = d === 'en' ? el.dataset.en : el.dataset.tr; });
+    document.querySelectorAll('[data-dil]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.dil === d); });
+    document.querySelectorAll('[data-harita]').forEach(function (t) { t.textContent = M[d].harita[t.dataset.harita]; });
+    not.placeholder = M[d].not; hata.textContent = '';
+    hesapla();
+  }
+  document.querySelectorAll('[data-dil]').forEach(function (b) { b.addEventListener('click', function () { dilSec(b.dataset.dil); }); });
+  dilSec('tr');
+})();
+</script>
+<script src="../ortak/serit.js"></script>
+</body>
+</html>

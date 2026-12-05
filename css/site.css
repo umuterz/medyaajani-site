@@ -443,6 +443,7 @@ body.kokpit .ag ul a{color:var(--ks)}
 .ornek-m h2{font-size:clamp(28px,2.6vw,38px);margin:10px 0 10px}
 .ornek-m>p:not(.mono){color:#BDB8AE;max-width:50ch}
 .ornek-m .bt{margin-top:22px}
+@media (min-width:761px){.ornekler>.orn-kart:nth-child(odd):last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:center}.ornekler>.orn-kart:nth-child(odd):last-child .ornek-m{padding-top:0}}
 .ornek-not{margin-top:56px;text-align:center}
 
 .gosterici{width:min(1400px,calc(100vw - 40px));height:calc(100dvh - 40px);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--c);border-radius:16px;background:var(--k);color:var(--p);overflow:hidden}
