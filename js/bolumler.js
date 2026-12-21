@@ -139,6 +139,10 @@
   addEventListener('scroll', () => { if (!bekle) { bekle = true; requestAnimationFrame(kaydir); } }, { passive: true });
   addEventListener('resize', kaydir); addEventListener('load', kaydir); kaydir();
 
+  // ── Hizmet ikonları: kart ekrana girince iki tur oynar, sonra durur (fare üstündeyken sürer)
+  const ikG = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ik-gor'); ikG.unobserve(e.target); } }), { threshold: .6 });
+  document.querySelectorAll('.hs a').forEach(a => ikG.observe(a));
+
   // ── Hizmet şeridi okları
   const hs = document.querySelector('.hs');
   document.querySelectorAll('[data-hs]').forEach(b => b.addEventListener('click', () => hs.scrollBy({ left: b.dataset.hs * 532, behavior: az ? 'auto' : 'smooth' })));

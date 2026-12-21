@@ -269,11 +269,12 @@ body.kokpit .sayfa-bas h1{max-width:15ch;font-size:clamp(42px,5.8vw,86px)}
 @keyframes ac{from{opacity:0;transform:translate(0,90px) rotate(0) scale(.86)}}
 
 /* İsim şeridi */
-.isimler{display:flex;align-items:baseline;gap:14px 40px;margin-top:-34px;margin-bottom:clamp(70px,8vw,110px)}
+.isimler{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-top:-34px;margin-bottom:clamp(70px,8vw,110px)}
 .isimler p{white-space:nowrap;font-size:15px;color:#6A6670}
-.isimler ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;flex:1;justify-content:space-between}
-.isimler a{font:800 clamp(20px,1.6vw,23px)/1.2 var(--h);letter-spacing:-.03em;border-bottom:2px solid transparent;transition:border-color .2s}
-.isimler a:hover{border-color:var(--r)}
+.isimler ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;list-style:none}
+.isimler a{display:grid;place-items:center;height:104px;padding:18px 20px;border-radius:18px;background:#1A1A22;border:1px solid #2A2A33;transition:border-color .25s,translate .35s var(--e)}
+.isimler img{max-width:100%;max-height:66px;width:auto;height:auto;object-fit:contain;transition:scale .35s var(--e)}
+.isimler a:hover{border-color:var(--r);translate:0 -3px}.isimler a:hover img{scale:1.05}
 
 /* Tik listesi */
 .tik{list-style:none;display:grid;gap:10px}
@@ -500,11 +501,12 @@ body.kokpit .sayfa-bas h1{max-width:15ch;font-size:clamp(42px,5.8vw,86px)}
   .mut:nth-of-type(even) .mu-y{order:0}
   .yazilar{grid-template-columns:1fr 1fr}
   .icin{position:static}
-  .isimler{flex-direction:column}.isimler ul{justify-content:flex-start}
+  .isimler ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .isimler a{padding:14px 12px}
 }
 @media (max-width:640px){
   .sayfa-bas{padding-top:116px}
-  .isimler{margin-top:-20px}.isimler ul{gap:6px 24px}
+  .isimler{margin-top:-20px}.isimler ul{gap:10px}.isimler a{height:78px;padding:12px 14px;border-radius:14px}
   .yazilar,.yazilar.iki-y,.projeler,.hk,.fk,.hzler,.iki-a{grid-template-columns:minmax(0,1fr)}
   .ilk-g{grid-template-columns:minmax(0,1fr);gap:10px}.ilk-k{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 14px;padding:20px}.ilk-k>svg{grid-row:1/4;margin:4px 0 0}
   .hk{gap:10px}.hk ul{display:none}.hk a{flex-direction:row;align-items:center;justify-content:space-between;padding:16px 18px}.hk i{margin:0;align-self:center}.hk b{font-size:21px}
@@ -537,3 +539,52 @@ body.kokpit .sayfa-bas h1{max-width:15ch;font-size:clamp(42px,5.8vw,86px)}
 .is:not(.genis) .sesli{padding:9px}.is:not(.genis) .sesli span{display:none}
 .b11 img{object-position:50% 74%}
 .b169 img{height:auto;width:62%;aspect-ratio:9/16;object-fit:cover;top:-64%;right:4%}
+/* Hizmet şeridi ikonları: yalnızca küçük parçalar, transform/opacity; ekranda yokken .uyku ile durur */
+.hs-alt{display:flex;align-items:flex-end;justify-content:space-between}
+.hs .hs-ik{width:64px;height:64px;fill:none;stroke:var(--m);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.hs-ik .r{stroke:var(--r)}.hs-ik .d{fill:var(--r);stroke:none}
+.hs-ik *{transform-box:fill-box;transform-origin:center}
+.hs-ik [class*="a-"]{animation:var(--an) var(--sure,2.4s) var(--g,0s) ease-in-out 2;animation-play-state:paused}
+.hs a.ik-gor .hs-ik [class*="a-"]{animation-play-state:running}
+.hs a:hover .hs-ik [class*="a-"]{animation-iteration-count:infinite;animation-play-state:running}
+.a-ok{--an:ik-ok;transform-origin:0 100%}
+.a-ciz{--an:ik-ciz;--sure:3.2s;stroke-dasharray:1;stroke-dashoffset:1}
+.a-kalem{--an:ik-kalem;--sure:3.2s}
+.a-kagit{--an:ik-kagit;--sure:2.8s}
+.a-isik{--an:ik-yanson}
+.a-kayit{--an:ik-yanson;--sure:1.4s}
+.a-lens{--an:ik-don;--sure:4s;transform-origin:50% 100%}
+.a-flas{--an:ik-flas;--sure:2.6s}
+.a-dalga{--an:ik-dalga;--sure:1.1s}
+.a-satir{--an:ik-satir;--sure:2.2s;transform-origin:0 50%}
+.a-cubuk{--an:ik-cubuk;--sure:1.8s;transform-origin:50% 100%}
+.a-yuksel{--an:ik-yuksel;--sure:2.6s}
+.a-kalp{--an:ik-kalp;--sure:2.4s}
+@keyframes ik-ok{0%,100%{translate:0 0}45%{translate:-4px 4px}55%{translate:1px -1px}}
+@keyframes ik-ciz{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes ik-kalem{0%,100%{translate:0 0}50%{translate:-3px 3px}}
+@keyframes ik-kagit{0%,100%{translate:0 0}50%{translate:0 5px}}
+@keyframes ik-yanson{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes ik-don{to{rotate:360deg}}
+@keyframes ik-flas{0%,60%{opacity:.5;scale:1}72%{opacity:1;scale:1.8}100%{opacity:1;scale:1}}
+@keyframes ik-dalga{0%,100%{scale:1 .45}50%{scale:1 1}}
+@keyframes ik-satir{0%{scale:0 1}50%,100%{scale:1 1}}
+@keyframes ik-cubuk{0%,100%{scale:1 .5}50%{scale:1 1.5}}
+@keyframes ik-yuksel{0%,100%{translate:0 3px}50%{translate:0 -3px}}
+@keyframes ik-kalp{0%{translate:0 8px;opacity:0;scale:.6}40%{translate:0 0;opacity:1;scale:1.15}60%,100%{translate:0 0;opacity:1;scale:1}}
+@media (max-width:640px){.hs .hs-ik{width:54px;height:54px}}
+@media (max-width:640px){.isimler ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.isimler img{max-height:52px}}
+.hs .hs-ik{will-change:transform;contain:strict}
+.isimler a.tam{padding:0;overflow:hidden}.isimler a.tam img{width:100%;height:100%;max-height:none;object-fit:cover}
+.isimler a.beyaz{background:#fff;border-color:#E0D9CB}
+.isimler a.sigdir{background:#FFAD02;border-color:#FFAD02}.isimler a.sigdir img{object-fit:contain}
+.isimler a.tam{position:relative}.isimler a.tam img{position:absolute;inset:0}
+/* Proje sayfasında web sitesi görünümü */
+.site-g{position:relative;padding-right:clamp(60px,12vw,170px)}
+.site-m{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--c);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.site-t{position:absolute;right:0;bottom:-30px;width:clamp(120px,22%,250px);height:auto;border-radius:26px;border:8px solid #050507;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.isimler ul{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-width:980px){.isimler ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.isimler ul{grid-template-columns:repeat(2,minmax(0,1fr))}.isimler li:last-child:nth-child(odd){grid-column:span 2;justify-self:center;width:calc(50% - 5px)}}
+.isimler a.mavi{background:radial-gradient(120% 90% at 50% 40%,#1A3AA0,#06176A);border-color:#1A3AA0}
