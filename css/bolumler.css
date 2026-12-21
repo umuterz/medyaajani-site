@@ -40,7 +40,7 @@ html:not(.js) .yay{overflow-x:auto}
 .yb.koyu{border-color:#cfc7b7}
 .dur-b svg:last-child,.dur-b[aria-pressed=true] svg:first-child{display:none}
 .dur-b[aria-pressed=true] svg:last-child{display:block}
-.dur *,.dur *::before,.dur *::after{animation-play-state:paused!important}
+.uyku *,.uyku *::before,.uyku *::after,.dur *,.dur *::before,.dur *::after{animation-play-state:paused!important}
 .serit.tek{padding-bottom:26px}
 
 /* Kral Şakir turnesi */

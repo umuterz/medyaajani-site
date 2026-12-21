@@ -7,6 +7,22 @@
   const oynat = v => { if (duruyor || acik) return; if (!v.src) v.src = v.dataset.src; v.play().then(() => v.classList.add('oynuyor')).catch(() => {}); };
   const durdur = v => { v.pause(); };
 
+  // Aynı anda az video: ekranın ortasına (ya da imlece) en yakın olanlar oynar, yenisi kaydırma durunca başlar
+  const gorunen = new Set(), EN_COK = matchMedia('(max-width:760px)').matches ? 1 : 2;
+  let kayiyor = 0, ustunde = null;
+  const hepsi = () => [...new Set([...gorunen, ...(yayKlip() ? [yayKlip()] : [])])];
+  const sirala = () => {
+    if (duruyor || acik || kayiyor) return;
+    const uz = v => { if (v === ustunde) return -1; const r = v.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - innerWidth / 2, r.top + r.height / 2 - innerHeight / 2); };
+    hepsi().map(v => [uz(v), v]).sort((a, b) => a[0] - b[0]).forEach(([, v], i) => i < EN_COK ? v.paused && oynat(v) : durdur(v));
+  };
+  addEventListener('scroll', () => { clearTimeout(kayiyor); kayiyor = setTimeout(() => { kayiyor = 0; sirala(); }, 180); }, { passive: true });
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const v = e.target.closest?.('[data-is]')?.querySelector('video[data-gorunce]') || null;
+    if (v !== ustunde) { ustunde = v; if (v) sirala(); }
+  });
+
   // ── İş yayı: konum sürekli bir sayı; kartlar en yakın uzaklığa göre dizilir, uçlar birleşir
   if (yay) {
   const kartlar = [...yay.querySelectorAll('.yk')], N = kartlar.length, adEl = document.querySelector('.yay-ad'), turEl = document.querySelector('.yay-tur');
@@ -31,13 +47,13 @@
   };
   const adim = () => {
     const f = hedef - konum;
-    if (!tut && Math.abs(f) < .002) { konum = hedef; yerlestir(); kare = 0; yay.classList.remove('gecis'); if (yayGorunur) oynat(kartlar[secili].querySelector('video')); return; }
+    if (!tut && Math.abs(f) < .002) { konum = hedef; yerlestir(); kare = 0; yay.classList.remove('gecis'); sirala(); return; }
     konum = az ? hedef : konum + f * (tut ? .35 : .085);
     yerlestir(); kare = requestAnimationFrame(adim);
   };
   const git = h => { hedef = h; yay.classList.add('gecis'); if (!kare) kare = requestAnimationFrame(adim); };
   const elle = h => { sonDokunus = performance.now(); git(h); };
-  yayKlip = () => yayGorunur ? kartlar[secili].querySelector('video') : null;
+  yayKlip = () => yayGorunur && !kare ? kartlar[secili].querySelector('video') : null;
   yayBasla = () => { sonDokunus = performance.now(); };
   yerlestir(); git(0);
   addEventListener('resize', yerlestir);
@@ -74,25 +90,29 @@
     sonDokunus = performance.now(); git(Math.round(hedef) + 1);
   }, 400);
   new IntersectionObserver(es => es.forEach(e => {
-    yayGorunur = e.isIntersecting; const v = kartlar[secili].querySelector('video'); yayGorunur && !kare ? oynat(v) : durdur(v);
+    yayGorunur = e.isIntersecting; yayGorunur ? sirala() : durdur(kartlar[secili].querySelector('video'));
   }), { threshold: .25 }).observe(yay);
   }
 
   // ── Görününce oynayan klipler
-  const klipler = [...document.querySelectorAll('video[data-gorunce]')], gorunen = new Set();
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    e.isIntersecting ? (gorunen.add(e.target), oynat(e.target)) : (gorunen.delete(e.target), durdur(e.target));
-  }), { threshold: .25 });
+  const klipler = document.querySelectorAll('video[data-gorunce]');
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { e.isIntersecting ? gorunen.add(e.target) : (gorunen.delete(e.target), durdur(e.target)); });
+    sirala();
+  }, { threshold: .25 });
   klipler.forEach(v => io.observe(v));
-  const hepsi = () => [...gorunen, ...(yayKlip() ? [yayKlip()] : [])];
 
   const durum = d => {
     duruyor = d; document.documentElement.classList.toggle('dur', d);
     if (durB) durB.setAttribute('aria-pressed', d), durB.setAttribute('aria-label', d ? 'Hareketi başlat' : 'Hareketi durdur');
-    hepsi().forEach(d ? durdur : oynat);
+    d ? hepsi().forEach(durdur) : sirala();
   };
   if (az) durum(true);
   durB?.addEventListener('click', () => durum(!duruyor));
+
+  // ── Ekranda olmayan bölümün animasyonları uyur
+  const uyku = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('uyku', !e.isIntersecting)), { rootMargin: '120px' });
+  document.querySelectorAll('main > section, main > div').forEach(b => uyku.observe(b));
 
   // ── Kaydırmayla akan afişler ve dolan süreç çizgisi
   const afis = document.querySelector('.afis-s'), yollar = [...document.querySelectorAll('.akan .yol')], yan = document.querySelector('.yan'), kelime = yan ? [...yan.children] : [];
@@ -141,7 +161,7 @@
   });
   pen.querySelector('.oy-k').addEventListener('click', () => pen.close());
   pen.addEventListener('click', e => { if (e.target === pen) pen.close(); });
-  pen.addEventListener('close', () => { acik = false; pv.pause(); pv.removeAttribute('src'); pv.load(); yayBasla(); hepsi().forEach(oynat); });
+  pen.addEventListener('close', () => { acik = false; pv.pause(); pv.removeAttribute('src'); pv.load(); yayBasla(); sirala(); });
   }
 
   // ── Aylık plan seçici: takvim karelerini pakete göre boyar
