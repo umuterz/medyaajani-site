@@ -1,6 +1,10 @@
 // v3 bölümleri (bütün sayfalar): iş yayı, görününce oynayan klipler, kaydırmayla akan bölümler, plan seçici, teklif mesajı, video penceresi
 {
   const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // İngilizce sayfalar (en/) için: dosya kökü ve kısa metinler
+  const KOK = document.documentElement.dataset.kok || '', EN = document.documentElement.lang === 'en';
+  const Y = EN ? { baslat: 'Resume motion', durdur: 'Pause motion', ses: 'sound on', yuk: 'loading', gonderi: 'posts', kopya: 'Copied', kopyaYok: "Couldn't copy" }
+               : { baslat: 'Hareketi başlat', durdur: 'Hareketi durdur', ses: 'sesi açık', yuk: 'yükleniyor', gonderi: 'gönderi', kopya: 'Kopyalandı', kopyaYok: 'Kopyalanamadı' };
   const durB = document.querySelector('.dur-b'), yay = document.querySelector('.yay');
   let duruyor = az, acik = false, yayKlip = () => null, yayBasla = () => {};
 
@@ -104,7 +108,7 @@
 
   const durum = d => {
     duruyor = d; document.documentElement.classList.toggle('dur', d);
-    if (durB) durB.setAttribute('aria-pressed', d), durB.setAttribute('aria-label', d ? 'Hareketi başlat' : 'Hareketi durdur');
+    if (durB) durB.setAttribute('aria-pressed', d), durB.setAttribute('aria-label', d ? Y.baslat : Y.durdur);
     d ? hepsi().forEach(durdur) : sirala();
   };
   if (az) durum(true);
@@ -149,8 +153,8 @@
 
   // ── Video penceresi
   const pen = document.querySelector('.oynat'), pv = pen?.querySelector('video'), durumY = pen?.querySelector('.rec');
-  pv?.addEventListener('playing', () => { durumY.textContent = 'sesi açık'; });
-  pv?.addEventListener('waiting', () => { durumY.textContent = 'yükleniyor'; });
+  pv?.addEventListener('playing', () => { durumY.textContent = Y.ses; });
+  pv?.addEventListener('waiting', () => { durumY.textContent = Y.yuk; });
   if (pen) {
   document.addEventListener('click', e => {
     const k = e.target.closest('[data-is]'); if (!k) return;
@@ -158,9 +162,9 @@
     acik = true; hepsi().forEach(durdur);
     // İnmesi bitmemiş kesitleri bırak ki hat sesli videoya kalsın; pencere kapanınca yeniden yüklenirler
     document.querySelectorAll('video[data-src][src]').forEach(v => { if (v.networkState === 2 || v.readyState < 4) { v.classList.remove('oynuyor'); v.removeAttribute('src'); v.load(); } });
-    durumY.textContent = 'yükleniyor'; pv.poster = `img/isler/${is}.webp`; pv.src = `video/sesli/${is}.mp4`; pv.muted = false;
+    durumY.textContent = Y.yuk; pv.poster = `${KOK}img/isler/${is}.webp`; pv.src = `${KOK}video/sesli/${is}.mp4`; pv.muted = false;
     pen.querySelector('h3').textContent = ad; pen.querySelector('p').textContent = tur;
-    pen.querySelector('a').href = 'https://wa.me/' + pen.dataset.wa + '?text=' + encodeURIComponent(`Merhaba, sitenizdeki "${ad} · ${tur}" işi gibi bir iş istiyorum.`);
+    pen.querySelector('a').href = 'https://wa.me/' + pen.dataset.wa + '?text=' + encodeURIComponent(EN ? `Hi, I'd like something like the "${ad} · ${tur}" project on your website.` : `Merhaba, sitenizdeki "${ad} · ${tur}" işi gibi bir iş istiyorum.`);
     pen.showModal(); pv.play().catch(() => {}); // tıklama sesli oynatmaya izin verir; engellenirse oynat düğmesi görünür
   });
   pen.querySelector('.oy-k').addEventListener('click', () => pen.close());
@@ -178,7 +182,7 @@
       document.querySelectorAll('[data-plan-ic]').forEach(x => { x.hidden = x.dataset.planIc !== b.dataset.plan; });
       const reels = new Set(Array.from({ length: r }, (_, i) => Math.floor((i + .5) * n / r)));
       kareler.forEach((k, i) => { k.style.setProperty('--n', i); k.className = i >= n ? 'yok-i' : reels.has(i) ? 'r' : ''; });
-      ozet.textContent = `${n} gönderi · ${r} Reels`;
+      ozet.textContent = `${n} ${Y.gonderi} · ${r} Reels`;
     };
     planlar.forEach(b => b.addEventListener('click', () => sec(b)));
     sec(planlar.find(b => b.getAttribute('aria-pressed') === 'true') || planlar[0]);
@@ -191,12 +195,13 @@
     if (h) form.querySelectorAll('[data-h]').forEach(x => { if (x.dataset.h === h) x.checked = true; });
     const yaz = () => {
       const f = new FormData(form), al = k => (f.get(k) || '').trim();
-      const s = ['Merhaba, teklif almak istiyorum.'], ek = (a, v) => { if (v) s.push(`${a}: ${v}`); };
-      ek('İhtiyacım', f.getAll('is').join(', ')); ek('Markam', al('marka')); ek('Adresim', al('link'));
-      ek('Bütçem', al('butce')); ek('Başlangıç', al('zaman')); ek('Not', al('not'));
+      const s = [EN ? "Hi, I'd like to get a quote." : 'Merhaba, teklif almak istiyorum.'], ek = (a, v) => { if (v) s.push(`${a}: ${v}`); };
+      const B = EN ? ['I need', 'Brand', 'Link', 'Budget', 'Start', 'Note'] : ['İhtiyacım', 'Markam', 'Adresim', 'Bütçem', 'Başlangıç', 'Not'];
+      ek(B[0], f.getAll('is').join(', ')); ek(B[1], al('marka')); ek(B[2], al('link'));
+      ek(B[3], al('butce')); ek(B[4], al('zaman')); ek(B[5], al('not'));
       const m = s.join('\n'); kutu.textContent = m;
       form.querySelector('.tek-wa').href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(m)}`;
-      form.querySelector('.tek-mail').href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Teklif talebi')}&body=${encodeURIComponent(m)}`;
+      form.querySelector('.tek-mail').href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(EN ? 'Quote request' : 'Teklif talebi')}&body=${encodeURIComponent(m)}`;
     };
     form.addEventListener('input', yaz); form.addEventListener('submit', e => e.preventDefault()); yaz();
   }
@@ -204,7 +209,7 @@
   // ── Kopyala düğmeleri
   document.querySelectorAll('[data-kopya]').forEach(b => b.addEventListener('click', async () => {
     const s = b.querySelector('span');
-    try { await navigator.clipboard.writeText(b.dataset.kopya); s.textContent = 'Kopyalandı'; } catch { s.textContent = 'Kopyalanamadı'; }
+    try { await navigator.clipboard.writeText(b.dataset.kopya); s.textContent = Y.kopya; } catch { s.textContent = Y.kopyaYok; }
     setTimeout(() => { s.textContent = ''; }, 1800);
   }));
 }

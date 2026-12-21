@@ -11,7 +11,8 @@
       const acik = menu.classList.toggle('acik');
       ust.classList.toggle('acik-m', acik);
       ac.setAttribute('aria-expanded', acik ? 'true' : 'false');
-      ac.setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç');
+      const en = document.documentElement.lang === 'en';
+      ac.setAttribute('aria-label', acik ? (en ? 'Close the menu' : 'Menüyü kapat') : (en ? 'Open the menu' : 'Menüyü aç'));
     });
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
       menu.classList.remove('acik'); ust.classList.remove('acik-m'); ac.setAttribute('aria-expanded', 'false');
@@ -81,5 +82,21 @@
     gos.addEventListener('close', () => { fr.src = 'about:blank'; document.documentElement.classList.remove('g-acik'); temizHash(); });
     const h = location.hash.slice(1);
     if (h && O[h] && genis.matches) ac(h);
+  }
+}
+
+// Yukarı çık butonu: bir ekran aşağı inince belirir
+{
+  const y = document.querySelector('.yukari');
+  if (y) {
+    let bekle = false;
+    const bak = () => { bekle = false; y.classList.toggle('gorun', scrollY > innerHeight * 0.9); };
+    addEventListener('scroll', () => { if (!bekle) { bekle = true; requestAnimationFrame(bak); } }, { passive: true });
+    bak();
+    y.addEventListener('click', () => {
+      const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: 0, behavior: az ? 'auto' : 'smooth' });
+      document.querySelector('.logo')?.focus({ preventScroll: true });
+    });
   }
 }
