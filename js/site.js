@@ -18,6 +18,16 @@
     }));
   }
 
+  // Geniş ekranda hizmet paneli: üstüne gelince ya da okla açılır, Esc ile kapanır
+  const mg = document.querySelector('.mg'), mgA = mg && mg.querySelector('.mg-a');
+  if (mg) {
+    const ayar = a => { mg.classList.toggle('acik', a); mgA.setAttribute('aria-expanded', a); };
+    mgA.addEventListener('click', () => ayar(!mg.classList.contains('acik')));
+    mg.addEventListener('keydown', e => { if (e.key === 'Escape') { ayar(false); mgA.focus(); } });
+    mg.addEventListener('focusout', e => { if (!mg.contains(e.relatedTarget)) ayar(false); });
+    document.addEventListener('click', e => { if (!mg.contains(e.target)) ayar(false); });
+  }
+
   // Kaydırınca görünme
   const els = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window) {
@@ -26,24 +36,6 @@
     }), { threshold: .1 });
     els.forEach(el => io.observe(el));
   } else els.forEach(el => el.classList.add('gor'));
-
-  // Kamera ekranı: timecode + 3 sahne (4 sn)
-  const ek = document.querySelector('.ekran');
-  if (ek && ek.querySelector('.sahne')) {
-    const sh = [...ek.querySelectorAll('.sahne')], tc = ek.querySelector('#tc'), il = ek.querySelector('#il'), sad = ek.querySelector('#sad');
-    const adlar = ['01 / Reels', '02 / Reklam', '03 / Kokpit'], SURE = 4000;
-    const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const p = n => String(n).padStart(2, '0'); const bas = performance.now(); let i = 0;
-    const kare = t => {
-      const g = Math.max(0, (Number.isFinite(t) ? t : performance.now()) - bas), s = Math.floor(g / 1000), fr = Math.floor((g % 1000) / 40);
-      tc.textContent = `00:${p(Math.floor(s / 60))}:${p(s % 60)}:${p(fr)}`;
-      const yeni = Math.floor(g / SURE) % sh.length;
-      if (yeni !== i && sh[yeni]) { sh[i].classList.remove('aktif'); i = yeni; sh[i].classList.add('aktif'); sad.textContent = adlar[i]; ek.dataset.s = i; }
-      il.style.width = ((g % SURE) / SURE * 100) + '%';
-      if (!az) requestAnimationFrame(kare);
-    };
-    requestAnimationFrame(kare);
-  }
 
   // Kokpit canlı önizleme: geniş ekranda sayfanın içinde açılır, telefonda tam sayfa (bağlantı) kalır
   const oz = document.querySelector('.onizle');
