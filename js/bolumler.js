@@ -162,7 +162,8 @@
     acik = true; hepsi().forEach(durdur);
     // İnmesi bitmemiş kesitleri bırak ki hat sesli videoya kalsın; pencere kapanınca yeniden yüklenirler
     document.querySelectorAll('video[data-src][src]').forEach(v => { if (v.networkState === 2 || v.readyState < 4) { v.classList.remove('oynuyor'); v.removeAttribute('src'); v.load(); } });
-    durumY.textContent = Y.yuk; pv.poster = `${KOK}img/isler/${is}.webp`; pv.src = `${KOK}video/sesli/${is}.mp4`; pv.muted = false;
+    const yatay = 'yatay' in k.dataset; pen.classList.toggle('yatay', yatay);
+    durumY.textContent = Y.yuk; pv.poster = `${KOK}img/isler/${yatay ? 'yatay-' : ''}${is}.webp`; pv.src = `${KOK}video/sesli/${is}.mp4`; pv.muted = false;
     pen.querySelector('h3').textContent = ad; pen.querySelector('p').textContent = tur;
     pen.querySelector('a').href = 'https://wa.me/' + pen.dataset.wa + '?text=' + encodeURIComponent(EN ? `Hi, I'd like something like the "${ad} · ${tur}" project on your website.` : `Merhaba, sitenizdeki "${ad} · ${tur}" işi gibi bir iş istiyorum.`);
     pen.showModal(); pv.play().catch(() => {}); // tıklama sesli oynatmaya izin verir; engellenirse oynat düğmesi görünür

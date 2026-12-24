@@ -588,3 +588,26 @@ body.kokpit .sayfa-bas h1{max-width:15ch;font-size:clamp(42px,5.8vw,86px)}
 @media (max-width:980px){.isimler ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:640px){.isimler ul{grid-template-columns:repeat(2,minmax(0,1fr))}.isimler li:last-child:nth-child(odd){grid-column:span 2;justify-self:center;width:calc(50% - 5px)}}
 .isimler a.mavi{background:radial-gradient(120% 90% at 50% 40%,#1A3AA0,#06176A);border-color:#1A3AA0}
+
+/* Yatay (16:9) işler: çizgi film */
+.is.yat{width:100%;aspect-ratio:16/9}
+.klipler.yat{grid-template-columns:minmax(0,960px);justify-content:center}
+.kareler.yat{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ps-yat .is-m{position:absolute;inset:auto;left:50%;top:50%;width:82%;aspect-ratio:16/9;transform:translate(-50%,-50%);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);transition:scale .7s var(--e)}
+.ps-yat .is-m img,.ps-yat .is-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ps-yat .is-m video{opacity:0;transition:opacity .5s}.ps-yat .is-m video.oynuyor{opacity:1}
+.ps-buyuk .ps-yat .is-m{width:76%}
+.pk-k:hover .ps-yat .is-m{scale:1.03}
+.oynat.yatay{width:min(1120px,calc(100vw - 32px),calc((100dvh - 210px)*16/9))}
+.oynat.yatay[open]{grid-template-columns:minmax(0,1fr)}
+.oynat.yatay .oy-v{height:auto;width:100%;aspect-ratio:16/9}
+.oynat.yatay .oy-y{padding:22px 28px 26px}.oynat.yatay .oy-y h3{font-size:clamp(24px,2.6vw,34px);margin:8px 0 4px;padding-right:56px}.oynat.yatay .oy-y p{margin-bottom:14px}
+.kareler img.tek-afis{width:min(440px,100%);margin:0 auto}
+/* Kurduğumuz siteler */
+.alt-b{font:800 clamp(28px,3vw,42px)/1.1 var(--h);letter-spacing:-.035em;margin:clamp(56px,6vw,88px) 0 26px}
+.siteler.dort{grid-template-columns:repeat(4,minmax(0,1fr))}
+.siteler.dort .sit{grid-column:auto}.siteler.dort .sit-y{display:grid;gap:4px}.siteler.dort .sit-y small{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:980px){.siteler.dort{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}}
+@media (max-width:640px){.kareler.yat{grid-template-columns:1fr 1fr}.siteler.dort .sit-g{border-radius:14px}.siteler.dort .sit-y{padding:10px 2px 0}.siteler.dort .sit-y small{font-size:13px}.ps-yat .is-m,.ps-buyuk .ps-yat .is-m{width:90%}}
+.isimler a.mor{background:#7F60DA;border-color:#7F60DA}
+@media (min-width:981px){.isimler ul{grid-template-columns:repeat(6,minmax(0,1fr))}}
