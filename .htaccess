@@ -1,0 +1,12 @@
+# Hostinger (LiteSpeed) ayarları. Önceden bunları GitHub Pages kendisi yapıyordu.
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+# Sertifika doğrulama yolu yönlendirilmez
+RewriteRule ^\.well-known/ - [L]
+# www ve http → https://medyaajani.com
+RewriteCond %{HTTP_HOST} ^www\.medyaajani\.com$ [NC]
+RewriteRule ^ https://medyaajani.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://medyaajani.com%{REQUEST_URI} [R=301,L]
